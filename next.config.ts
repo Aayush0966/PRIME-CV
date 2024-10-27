@@ -1,14 +1,80 @@
-import type { NextConfig } from "next";
+import { NextConfig } from 'next'
+import { PHASE_PRODUCTION_BUILD } from 'next/constants'
+import { Configuration as WebpackConfig, WebpackPluginInstance } from 'webpack'
+
+interface WebpackConfigContext {
+  buildId: string
+  dev: boolean
+  isServer: boolean
+  defaultLoaders: {
+    babel: any
+  }
+  webpack: any
+}
 
 const nextConfig: NextConfig = {
+  reactStrictMode: true,
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
         hostname: 'img.icons8.com',
+        protocol: 'https',
       },
     ],
   },
-};
+  headers: async () => [
+    {
+      source: '/:path*',
+      headers: [
+        {
+          key: 'Cache-Control',
+          value: 's-maxage=1, stale-while-revalidate',
+        },
+      ],
+    },
+  ],
+}
 
-export default nextConfig;
+module.exports = (phase: string): NextConfig => {
+  if (phase === PHASE_PRODUCTION_BUILD) {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const withBundleAnalyzer = require('@next/bundle-analyzer')({
+      enabled: process.env.ANALYZE === 'true',
+    })
+
+    return withBundleAnalyzer({
+      ...nextConfig,
+      webpack: (config: WebpackConfig, context: WebpackConfigContext): WebpackConfig => {
+        config.optimization = config.optimization || {}
+        config.optimization.minimizer = config.optimization.minimizer || []
+        config.optimization.minimizer.push(
+          // eslint-disable-next-line @typescript-eslint/no-var-requires
+          new (require('terser-webpack-plugin'))({
+            terserOptions: {
+              compress: {
+                drop_console: true,
+              },
+              output: {
+                comments: false,
+              },
+            },
+          }) as WebpackPluginInstance
+        )
+
+        // Add any additional webpack configurations here
+        // For example, you might want to adjust how WebSockets are handled
+        if (config.externals) {
+          config.externals = Array.isArray(config.externals) ? config.externals : [config.externals];
+          config.externals.push({
+            'isomorphic-ws': 'isomorphic-ws',
+          });
+        }
+
+        // Important: return the modified config
+        return config
+      },
+    })
+  }
+
+  return nextConfig
+}
