@@ -65,14 +65,16 @@ function HeroSection() {
             {/* Right Content - Adjusted for dark mode */}
             <div className="flex-1 relative w-full max-w-xl lg:max-w-2xl mt-8 lg:mt-0">
               <div className="relative w-full aspect-square">
-                <Image 
-                  src="/cv.svg" 
-                  alt="Professional Resume" 
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
-                  style={{ objectFit: 'contain' }}
-                  className="drop-shadow-2xl animate-float dark:brightness-90"
-                />
+              <Image 
+                src="/cv.svg" 
+                alt="Professional Resume" 
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+                style={{ objectFit: 'contain' }}
+                className="drop-shadow-2xl animate-float dark:brightness-90"
+                priority // Add this line
+              />
+
                 {/* Decorative elements - adjusted for dark mode */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-purple-500/20 dark:from-primary/10 dark:to-purple-500/10 rounded-full filter blur-3xl opacity-30 animate-pulse" />
                 <div className="absolute -top-8 -left-8 w-72 sm:w-96 h-72 sm:h-96 bg-primary/5 dark:bg-primary/3 rounded-full animate-pulse" />
