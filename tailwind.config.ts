@@ -9,6 +9,30 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      animation: {
+    scroll: 'scroll 40s linear infinite',
+    blob: 'blob 7s infinite',
+  },
+  keyframes: {
+    scroll: {
+      '0%': { transform: 'translateX(0)' },
+      '100%': { transform: 'translateX(-50%)' },
+    },
+    blob: {
+      '0%': {
+        transform: 'translate(0px, 0px) scale(1)',
+      },
+      '33%': {
+        transform: 'translate(30px, -50px) scale(1.1)',
+      },
+      '66%': {
+        transform: 'translate(-20px, 20px) scale(0.9)',
+      },
+      '100%': {
+        transform: 'translate(0px, 0px) scale(1)',
+      },
+    },
+  },
       colors: {
         primary: "#FF5C00", 
         secondary: "#3A3A3A", 
@@ -53,7 +77,13 @@ const config: Config = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       }
-    }
+    },
+    variants: {
+      extend: {
+        animation: ['hover', 'group-hover'],
+      },
+    },  
+
   },
   plugins: [require("tailwindcss-animate")],
 };

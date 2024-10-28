@@ -2,22 +2,22 @@ import React from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { BookOpen, Users, Gift, Sparkles } from 'lucide-react';
+import { BookOpen, Users, Gift, Sparkles, Code } from 'lucide-react';
 
 function AboutSection() {
   return (
     <div className="relative py-12 sm:py-16 md:py-20 lg:py-28 bg-gradient-to-b from-background via-background/95 to-background/90 dark:from-[#1A1A1A] dark:via-[#1A1A1A]/95 dark:to-[#1A1A1A]/90 overflow-hidden">
-      {/* Enhanced animated background patterns */}
+      {/* Background Patterns */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-primary/10 dark:bg-primary/5 rounded-full mix-blend-multiply dark:mix-blend-overlay filter blur-3xl animate-blob" />
-        <div className="absolute top-3/4 right-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-purple-300/10 dark:bg-purple-500/5 rounded-full mix-blend-multiply dark:mix-blend-overlay filter blur-3xl animate-blob animation-delay-2000" />
-        <div className="absolute bottom-1/4 left-1/2 w-64 sm:w-96 h-64 sm:h-96 bg-pink-300/10 dark:bg-pink-500/5 rounded-full mix-blend-multiply dark:mix-blend-overlay filter blur-3xl animate-blob animation-delay-4000" />
+        <div className="absolute top-1/4 left-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-primary/10 dark:bg-primary/5 rounded-full blur-3xl animate-blob" />
+        <div className="absolute top-3/4 right-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-purple-300/10 dark:bg-purple-500/5 rounded-full blur-3xl animate-blob animation-delay-2000" />
+        <div className="absolute bottom-1/4 left-1/2 w-64 sm:w-96 h-64 sm:h-96 bg-pink-300/10 dark:bg-pink-500/5 rounded-full blur-3xl animate-blob animation-delay-4000" />
       </div>
 
       <div className="relative max-w-[1800px] mx-auto px-6 sm:px-6 lg:px-8">
-        {/* Cool FutureResume Header */}
+        {/* Header */}
         <div className="text-center mb-10 sm:mb-16">
-          <h2 className="inline-flex items-center justify-center text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600 dark:from-primary dark:to-purple-400">
+          <h2 className="inline-flex items-center justify-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600 dark:from-primary dark:to-purple-400">
             <Sparkles className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 mr-2 sm:mr-3 md:mr-4 text-primary" />
             FutureResume
           </h2>
@@ -37,10 +37,10 @@ function AboutSection() {
             </h3>
             
             <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-secondary/80 dark:text-gray-300 leading-relaxed">
-              As a passionate developer on a journey of continuous growth, I've created FutureResume to revolutionize the way job seekers present themselves. Our platform combines cutting-edge technology with user-centric design to democratize access to professional CV creation tools, ensuring everyone has the opportunity to shine in their job search.
+              As a passionate developer, I created FutureResume to simplify professional resume creation. Built with Next.js, Node.js, Tailwind CSS, Shadcn UI, and TypeScript, this tool blends technology with user-focused design, giving every job seeker a chance to stand out.
             </p>
 
-            <div className="mt-10 sm:mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-secondary/80 dark:text-gray-300">
+            <div className="mt-10 sm:mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 text-secondary/80 dark:text-gray-300">
               <div className="flex flex-col items-center lg:items-start gap-2 p-3 sm:p-4 rounded-xl bg-white/50 dark:bg-white/5 backdrop-blur-sm transition-all hover:scale-105">
                 <BookOpen className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
                 <span className="text-sm sm:text-base font-semibold">AI-Powered Updates</span>
@@ -55,6 +55,11 @@ function AboutSection() {
                 <Gift className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
                 <span className="text-sm sm:text-base font-semibold">Always Free</span>
                 <p className="text-xs sm:text-sm text-center lg:text-left">Access all features at no cost, forever.</p>
+              </div>
+              <div className="flex flex-col items-center lg:items-start gap-2 p-3 sm:p-4 rounded-xl bg-white/50 dark:bg-white/5 backdrop-blur-sm transition-all hover:scale-105">
+                <Code className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+                <span className="text-sm sm:text-base font-semibold">Built with Next.js</span>
+                <p className="text-xs sm:text-sm text-center lg:text-left">Modern, efficient, and built to scale.</p>
               </div>
             </div>
 
@@ -76,10 +81,9 @@ function AboutSection() {
                 style={{ objectFit: 'contain' }}
                 className="drop-shadow-2xl animate-float dark:brightness-90"
               />
-              {/* Enhanced decorative elements */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-purple-500/20 dark:from-primary/10 dark:to-purple-500/10 rounded-full filter blur-3xl opacity-30 animate-pulse" />
-              <div className="absolute -top-4 -left-4 w-16 sm:w-24 h-16 sm:h-24 bg-yellow-300/30 dark:bg-yellow-500/20 rounded-full mix-blend-multiply dark:mix-blend-overlay animate-pulse" />
-              <div className="absolute -bottom-4 -right-4 w-20 sm:w-32 h-20 sm:h-32 bg-pink-300/30 dark:bg-pink-500/20 rounded-full mix-blend-multiply dark:mix-blend-overlay animate-pulse delay-300" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-purple-500/20 dark:from-primary/10 dark:to-purple-500/10 rounded-full blur-3xl opacity-30 animate-pulse" />
+              <div className="absolute -top-4 -left-4 w-16 sm:w-24 h-16 sm:h-24 bg-yellow-300/30 dark:bg-yellow-500/20 rounded-full animate-pulse" />
+              <div className="absolute -bottom-4 -right-4 w-20 sm:w-32 h-20 sm:h-32 bg-pink-300/30 dark:bg-pink-500/20 rounded-full animate-pulse delay-300" />
             </div>
           </div>
         </div>
