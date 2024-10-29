@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { TemplateProvider } from '@/lib/TemplateContext';
+import { UserProvider } from '@/lib/UserContext';
 
 export const metadata: Metadata = {
   title: 'Dashboard',
@@ -14,7 +15,9 @@ interface DashboardLayoutProps {
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
     <TemplateProvider>
-      {children}
+      <UserProvider>
+        {children}
+      </UserProvider>
     </TemplateProvider>
   );
 }

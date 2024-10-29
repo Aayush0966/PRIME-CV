@@ -1,113 +1,93 @@
-import { Plus, X, Edit2, Save } from 'lucide-react';
+import { Plus, X, Save } from 'lucide-react';
+import { useUser } from '@/lib/UserContext';
 
-interface Skill {
-  id: string;
-  name: string;
-  category: string;
-  proficiency: number; // 1-5
-  yearsOfExperience?: number;
-}
+const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
+  const { user, updateUser } = useUser();
 
-const SkillForm = () => (
-  <div className="space-y-3 sm:space-y-4 p-4 sm:p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-      <div>
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Skill Name
-        </label>
-        <input
-          type="text"
-          name="name"
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="e.g., React.js"
-        />
-      </div>
+  const handleAddSkill = (skill: string) => {
+    if (skill.trim()) {
+      updateUser({
+        skills: [...user.skills, skill.trim()]
+      });
+    }
+  };
 
-      <div>
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Category
-        </label>
-        <select
-          name="category"
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-        >
-          <option value="">Select a category</option>
-          <option value="frontend">Frontend Development</option>
-          <option value="backend">Backend Development</option>
-          <option value="database">Database</option>
-          <option value="devops">DevOps</option>
-          <option value="mobile">Mobile Development</option>
-          <option value="other">Other</option>
-        </select>
-      </div>
+  const handleRemoveSkill = (skillToRemove: string) => {
+    updateUser({
+      skills: user.skills.filter(skill => skill !== skillToRemove)
+    });
+  };
 
-      <div>
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Proficiency Level
-        </label>
-        <select
-          name="proficiency"
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-        >
-          <option value="1">Beginner</option>
-          <option value="2">Elementary</option>
-          <option value="3">Intermediate</option>
-          <option value="4">Advanced</option>
-          <option value="5">Expert</option>
-        </select>
-      </div>
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const newSkill = formData.get('skill') as string;
+    
+    if (newSkill.trim()) {
+      handleAddSkill(newSkill.trim());
+      (e.target as HTMLFormElement).reset();
+    }
+  };
 
-      <div>
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Years of Experience
-        </label>
-        <input
-          type="number"
-          name="yearsOfExperience"
-          min="0"
-          step="0.5"
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="e.g., 2.5"
-        />
-      </div>
-    </div>
-  </div>
-);
-
-const SkillSection = () => {
   return (
     <div className="p-6 max-w-4xl mx-auto">
       <h1 className="text-3xl font-bold text-primary mb-2">
         Skills
       </h1>
       <p className="text-secondary dark:text-gray-400 mb-6">
-        Add your technical skills and expertise levels.
+        Add your technical skills and expertise.
       </p>
 
-      {/* Skills List will be populated from server-side data */}
-      <div className="space-y-4">
-        {/* Skill items will go here */}
+      {/* Skills List */}
+      <div className="mb-6">
+        <div className="flex flex-wrap gap-2">
+          {user.skills.map((skill, index) => (
+            <div
+              key={index}
+              className="flex items-center bg-background dark:bg-darkBackground px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700"
+            >
+              <span className="text-secondary dark:text-gray-300 text-sm">
+                {skill}
+              </span>
+              <button
+                onClick={() => handleRemoveSkill(skill)}
+                className="ml-2 text-gray-500 hover:text-red-500"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Add New Skill Form */}
-      <div className="mt-6">
-        <button className="flex items-center px-4 py-2 bg-primary text-white rounded-md hover:bg-lightAccent mb-4">
-          <Plus className="w-4 h-4 mr-2" />
-          Add Skill
-        </button>
-
-        <SkillForm />
-        
-        <div className="mt-4 flex justify-end space-x-2">
-          <button className="flex items-center px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600">
-            <Save className="w-4 h-4 mr-2" />
-            Save
-          </button>
-          <button className="flex items-center px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600">
-            <X className="w-4 h-4 mr-2" />
-            Cancel
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="flex gap-2">
+          <input
+            type="text"
+            name="skill"
+            className="flex-1 px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+            placeholder="Enter a skill (e.g., React.js)"
+          />
+          <button
+            type="submit"
+            className="flex items-center px-4 py-2 bg-primary text-white rounded-md hover:bg-lightAccent"
+          >
+            <Plus className="w-4 h-4 mr-2" />
+            Add
           </button>
         </div>
+      </form>
+
+      {/* Navigation Buttons */}
+      <div className="mt-6 flex justify-end space-x-2">
+        <button
+          onClick={() => changeMenu(6)}
+          className="flex items-center px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600"
+        >
+          <Save className="w-4 h-4 mr-2" />
+          Next
+        </button>
       </div>
     </div>
   );
