@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 function StepsSection() {
   const steps = [
@@ -86,6 +87,7 @@ function StepsSection() {
 
         {/* Enhanced CTA section */}
         <div className="mt-32 text-center">
+          <Link href="/signup">
           <button className="group relative px-10 py-5 bg-primary text-white text-xl font-semibold rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-primary/20 overflow-hidden">
             <span className="relative z-10 flex items-center justify-center">
               Start Building Now
@@ -93,6 +95,7 @@ function StepsSection() {
             </span>
             <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary/80 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </button>
+          </Link>
         </div>
       </div>
     </section>
