@@ -8,7 +8,7 @@ const Gallery = () => {
   );
 
   return (
-    <div className="relative min-h-[700px] bg-gradient-to-b from-background via-background/95 to-background/90 dark:from-[#1A1A1A] dark:via-[#1A1A1A]/95 dark:to-[#1A1A1A]/90 overflow-hidden py-32 sm:py-32">
+    <div id='templates' className="relative min-h-[700px] bg-gradient-to-b from-background via-background/95 to-background/90 dark:from-[#1A1A1A] dark:via-[#1A1A1A]/95 dark:to-[#1A1A1A]/90 overflow-hidden py-32 sm:py-32">
       {/* Background elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-40 -right-40 w-[300px] sm:w-[600px] h-[300px] sm:h-[600px] bg-purple-500/10 dark:bg-purple-500/5 rounded-full mix-blend-multiply dark:mix-blend-overlay filter blur-3xl animate-blob animation-delay-2000" />

@@ -4,10 +4,11 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Users, Star, Briefcase, ArrowRight } from 'lucide-react';
 import Header from './Header';
+import Link from 'next/link';
 
 function HeroSection() {
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-background to-background/80 dark:from-[#1A1A1A] dark:to-[#1A1A1A]/80 overflow-hidden">
+    <div  className="relative min-h-screen bg-gradient-to-b from-background to-background/80 dark:from-[#1A1A1A] dark:to-[#1A1A1A]/80 overflow-hidden">
       {/* Animated background patterns - adjusted for dark mode */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-20 -left-20 w-96 h-96 bg-primary/10 dark:bg-primary/5 rounded-full mix-blend-multiply dark:mix-blend-overlay filter blur-xl animate-blob" />
@@ -37,13 +38,17 @@ function HeroSection() {
               </p>
 
               <div className="mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-6">
+                <Link href="/signup">
                 <Button className="w-full sm:w-auto px-8 sm:px-10 py-6 sm:py-7 bg-primary text-white text-lg sm:text-xl font-semibold rounded-full hover:bg-primary/90 transition-all transform hover:scale-105">
                   Get started free
                   <ArrowRight className="ml-2 h-5 w-5 sm:h-6 sm:w-6" />
                 </Button>
+                </Link>
+                <a href="#templates">
                 <Button variant="outline" className="w-full text-gray-800 sm:w-auto px-8 sm:px-10 py-6 sm:py-7 text-lg sm:text-xl rounded-full dark:border-white/20 dark:hover:bg-white/10">
                   View templates
                 </Button>
+                </a>
               </div>
 
               <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-12 text-secondary/80 dark:text-gray-300 max-w-2xl mx-auto lg:mx-0">

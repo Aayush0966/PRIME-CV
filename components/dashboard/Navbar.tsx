@@ -1,10 +1,15 @@
 import React from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
-import { User, ChevronDown, Bell, Search, Settings } from 'lucide-react';
+import { User, ChevronDown } from 'lucide-react';
+import { auth, signOut } from '@/auth';
 
-const DashboardHeader = () => {
+const DashboardHeader = async () => {
+
+   const session = await auth();
+
   return (
-    <header className="border-b border-border/10 bg-background dark:bg-darkBackground shadow-sm dark:shadow-lg">
+    <header className="border-b border-background/10 bg-background dark:bg-darkBackground shadow-sm dark:shadow-lg">
       <div className="h-16 md:h-20 px-4 md:px-6 flex items-center justify-between mx-auto">
         {/* Left side */}
         <div className="flex items-center space-x-3 md:space-x-5">
@@ -19,7 +24,7 @@ const DashboardHeader = () => {
           </div>
           <div className="flex flex-col">
             <h1 className="text-xl md:text-2xl font-bold text-secondary dark:text-background">Dashboard</h1>
-            <p className="text-xs md:text-sm text-secondaryText dark:text-background/70">Welcome back, User</p>
+            <p className="text-xs md:text-sm text-secondaryText dark:text-background/70">Welcome back, {session?.user?.name}</p>
           </div>
         </div>
 
@@ -30,38 +35,34 @@ const DashboardHeader = () => {
               <User className="w-5 h-5 md:w-6 md:h-6 text-primary dark:text-background" />
             </div>
             <div className="flex flex-col text-left mr-2">
-              <span className="text-sm font-semibold text-gray-900 dark:text-gray-300">John Doe</span>
+              <span className="text-sm font-semibold text-gray-900 dark:text-gray-300">{session?.user?.name}</span>
               <span className="text-xs text-gray-500">Administrator</span>
             </div>
             <ChevronDown className="w-4 h-4 text-gray-400" />
           </button>
 
           {/* Dropdown Menu */}
-          <div className="hidden group-hover:block absolute right-0 mt-2 w-56 md:w-64 bg-background dark:bg-darkBackground rounded-xl shadow-lg border border-border/10 p-2">
+          <div className="hidden group-hover:block absolute right-0 mt-2 w-56 md:w-64 bg-background dark:bg-darkBackground rounded-xl shadow-lg border z-50 border-border/10 p-2">
             <div className="text-lg font-semibold px-3 py-2">My Account</div>
             <div className="h-px bg-gray-200 my-2"></div>
-            
-            <button className="w-full px-3 py-2 hover:bg-blue-50 hover:dark:text-gray-900  rounded-lg text-left">
-              <div className="flex flex-col">
-                <span className="font-medium  ">Profile Settings</span>
-                <span className="text-xs text-gray-500 ">Manage your account details</span>
-              </div>
-            </button>
-            
+            <Link href="/settings" >
             <button className="w-full px-3 py-2 hover:bg-blue-50 hover:dark:text-gray-900 rounded-lg text-left">
               <div className="flex flex-col">
                 <span className="font-medium">Preferences</span>
                 <span className="text-xs text-gray-500">Customize your dashboard</span>
               </div>
             </button>
+            </Link>
             
             <div className="h-px bg-gray-200 my-2"></div>
-            
-            <button className="w-full px-3 py-2 hover:bg-red-50 text-red-600 rounded-lg text-left">
+            <button onClick={async () => {
+                  'use server'
+                  await signOut()
+                  }} className="w-full px-3 py-2 hover:bg-red-50 text-red-600 rounded-lg text-center">
               <div className="flex flex-col">
-                <span className="font-medium">Sign Out</span>
-                <span className="text-xs text-red-400">End your current session</span>
-              </div>
+                  <span  className="font-medium">Sign Out</span>
+                  
+                </div>
             </button>
           </div>
         </div>

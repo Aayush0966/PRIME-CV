@@ -6,7 +6,7 @@ import { BookOpen, Users, Gift, Sparkles, Code } from 'lucide-react';
 
 function AboutSection() {
   return (
-    <div className="relative py-12 sm:py-16 md:py-20 lg:py-28 bg-gradient-to-b from-background via-background/95 to-background/90 dark:from-[#1A1A1A] dark:via-[#1A1A1A]/95 dark:to-[#1A1A1A]/90 overflow-hidden">
+    <div id='about' className="relative py-12 sm:py-16 md:py-20 lg:py-28 bg-gradient-to-b from-background via-background/95 to-background/90 dark:from-[#1A1A1A] dark:via-[#1A1A1A]/95 dark:to-[#1A1A1A]/90 overflow-hidden">
       {/* Background Patterns */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-primary/10 dark:bg-primary/5 rounded-full blur-3xl animate-blob" />
@@ -61,12 +61,6 @@ function AboutSection() {
                 <span className="text-sm sm:text-base font-semibold">Built with Next.js</span>
                 <p className="text-xs sm:text-sm text-center lg:text-left">Modern, efficient, and built to scale.</p>
               </div>
-            </div>
-
-            <div className="mt-10 sm:mt-12 md:mt-16">
-              <Button className="px-6 sm:px-8 py-3 sm:py-4 bg-primary text-white text-base sm:text-lg font-semibold rounded-full hover:bg-primary/90 transition-all transform hover:scale-105 hover:shadow-lg">
-                Start Your Journey
-              </Button>
             </div>
           </div>
 

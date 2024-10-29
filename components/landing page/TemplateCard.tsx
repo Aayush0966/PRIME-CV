@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 const TemplateCard = ({
     src,
@@ -31,13 +32,14 @@ const TemplateCard = ({
             <p className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">Template {(index % imageCount) + 1}</p>
             <p className="text-xs sm:text-sm text-gray-200 mb-4 sm:mb-6">Professional & ATS-Optimized</p>
             
-            {/* Button */}
+            <Link href="/signup">
             <button className="group/btn relative px-6 sm:px-8 py-2 sm:py-3 rounded-full overflow-hidden transition-all duration-300 active:scale-95">
               <span className="absolute inset-0 bg-white/20 group-hover/btn:bg-white/30 backdrop-blur-sm transition-colors duration-300" />
               <span className="relative text-white text-sm sm:text-base">
                 Use Template
               </span>
             </button>
+            </Link>
           </div>
         </div>
   
