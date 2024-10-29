@@ -40,17 +40,17 @@ const Dashboard = () => {
       case 0:
         return <TemplateSelection />;
       case 1:
-        return  <AboutSection />; 
+        return  <AboutSection changeMenu={(id: number) => setActiveMenu(id)} />; 
       case 2:
-        return <EducationSection />; 
+        return <EducationSection changeMenu={(id: number) => setActiveMenu(id)} />; 
       case 3:
-        return <ExperienceSection />; 
+        return <ExperienceSection changeMenu={(id: number) => setActiveMenu(id)} />; 
       case 4:
-        return <ProjectSection />; 
+        return <ProjectSection changeMenu={(id: number) => setActiveMenu(id)} />; 
       case 5:
-        return <SkillSection />; 
+        return <SkillSection changeMenu={(id: number) => setActiveMenu(id)} />; 
       case 6:
-        return <AchievementSection />; 
+        return <AchievementSection changeMenu={(id: number) => setActiveMenu(id)} />; 
       default:
         return <TemplateSelection />;
     }

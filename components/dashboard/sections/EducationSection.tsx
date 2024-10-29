@@ -1,19 +1,32 @@
-import { Plus, X, Edit2, Save } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { useUser } from '@/lib/UserContext';
+import { useState } from 'react';
 
-interface Education {
-  id: string;
-  school: string;
-  degree: string;
-  field: string;
-  startDate: string;
-  endDate: string;
-  description: string;
-  gpa?: string;
-}
+const EducationSection = ({changeMenu}: {changeMenu: (id: number) => void}) => {
+  const { user, updateUser } = useUser();
 
-const EducationSection = () => {
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const formData = new FormData(form);
+    
+    const newEducation = {
+      institution: formData.get('institution') as string,
+      degree: formData.get('degree') as string,
+      period: formData.get('period') as string,
+      gpa: formData.get('gpa') as string,
+    };
+
+    updateUser({
+      education: [...user.education, newEducation]
+    });
+    
+    changeMenu(3);
+  };
+
   const EducationForm = () => (
-    <div className="space-y-4 p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
+    <form onSubmit={handleSubmit} className="space-y-4 p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
@@ -21,8 +34,8 @@ const EducationSection = () => {
           </label>
           <input
             type="text"
-            name="school"
-            className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+            name="institution"
+                      className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
           />
         </div>
         <div>
@@ -32,16 +45,17 @@ const EducationSection = () => {
           <input
             type="text"
             name="degree"
-            className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+                       className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
           />
         </div>
         <div>
           <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-            Field of Study
+            Time Period
           </label>
           <input
             type="text"
-            name="field"
+            name="period"
+                     placeholder="e.g., 2019-2023"
             className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
           />
         </div>
@@ -52,41 +66,20 @@ const EducationSection = () => {
           <input
             type="text"
             name="gpa"
-            className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-            Start Date
-          </label>
-          <input
-            type="date"
-            name="startDate"
-            className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-            End Date
-          </label>
-          <input
-            type="date"
-            name="endDate"
-            className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+                       className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
           />
         </div>
       </div>
-      <div>
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Description
-        </label>
-        <textarea
-          name="description"
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          rows={4}
-        />
+      <div className="mt-4 flex justify-end space-x-2">
+        <button 
+          type="submit"
+          className="flex items-center px-4 py-2 bg-primary hover:bg-lightAccent text-white rounded-md transition-colors dark:bg-primary dark:hover:bg-darkAccent"
+        >
+          <ArrowRight className="w-4 h-4 mr-2" />
+          Save & Continue
+        </button>
       </div>
-    </div>
+    </form>
   );
 
   return (
@@ -98,24 +91,8 @@ const EducationSection = () => {
         Add your educational background to showcase your academic achievements.
       </p>
 
-      {/* Education List */}
-      <div className="space-y-4">
-        {/* You'll need to fetch education data server-side */}
-      </div>
-
-      {/* Add New Education */}
       <div className="mt-6">
         <EducationForm />
-        <div className="mt-4 flex justify-end space-x-2">
-          <button className="flex items-center px-4 py-2 bg-primary hover:bg-lightAccent text-white rounded-md transition-colors dark:bg-primary dark:hover:bg-darkAccent">
-            <Save className="w-4 h-4 mr-2" />
-            Save
-          </button>
-          <button className="flex items-center px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-md transition-colors">
-            <X className="w-4 h-4 mr-2" />
-            Cancel
-          </button>
-        </div>
       </div>
     </div>
   );

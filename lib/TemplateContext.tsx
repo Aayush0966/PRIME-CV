@@ -2,12 +2,13 @@
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-// Define the shape of the context value
+// Define the context type
 interface TemplateContextType {
   template: number;
   setTemplate: (template: number) => void;
   preview: number;
   setPreview: (preview: number) => void;
+
 }
 
 // Create the context
@@ -15,11 +16,19 @@ const TemplateContext = createContext<TemplateContextType | undefined>(undefined
 
 // Create a provider component
 export const TemplateProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [template, setTemplate] = useState<number>(0); // Set a default template
-  const [preview, setPreview] = useState<number>(0); // Initialize preview as an empty string
+  const [template, setTemplate] = useState<number>(0);
+  const [preview, setPreview] = useState<number>(0);
+
 
   return (
-    <TemplateContext.Provider value={{ template, setTemplate, preview, setPreview }}>
+    <TemplateContext.Provider 
+      value={{ 
+        template, 
+        setTemplate, 
+        preview, 
+        setPreview
+      }}
+    >
       {children}
     </TemplateContext.Provider>
   );

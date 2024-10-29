@@ -8,8 +8,8 @@ function Page() {
     <div className="flex flex-col h-screen bg-background dark:bg-darkBackground">
       <DashboardHeader />
       <div className="flex flex-1 overflow-hidden">
-        <Dashboard /> {/* Use the new Dashboard component here */}
-        <div className="flex-1 h-full hidden lg:block">
+        <Dashboard /> 
+        <div className="flex-1 h-full w-full hidden lg:block">
           <CvBox /> {/* Keep CvBox outside of Dashboard to avoid re-render */}
         </div>
       </div>
