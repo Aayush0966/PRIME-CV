@@ -67,12 +67,10 @@ function AboutSection() {
           {/* Right Content */}
           <div className="flex-1 relative w-full max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-xl">
             <div className="relative w-full aspect-square">
-              <Image 
+              <img 
                 src="/about.svg" 
                 alt="About FutureResume" 
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 768px) 60vw, 40vw"
-                style={{ objectFit: 'contain' }}
+                
                 className="drop-shadow-2xl animate-float dark:brightness-90"
               />
               <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-purple-500/20 dark:from-primary/10 dark:to-purple-500/10 rounded-full blur-3xl opacity-30 animate-pulse" />

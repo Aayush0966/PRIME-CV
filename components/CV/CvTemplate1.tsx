@@ -6,12 +6,12 @@ import { useUser } from '@/lib/UserContext';
 const CvTemplate1: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) => {
   const { user } = useUser();
   const data = loadInitialData ? cvData : user;
-  
+
   return (
-    <div className="w-auto h-full mx-auto bg-white overflow-auto">
-      <div className="grid grid-cols-12">
+    <div className="w-[210mm] h-full bg-white mx-auto shadow-lg">
+      <div className="grid grid-cols-12 h-full">
         {/* Left Column */}
-        <div className="col-span-4 bg-[#1a2942] text-white p-8">
+        <div className="col-span-4 bg-[#1a2942] text-white p-8 h-full">
           {/* Profile Image */}
           <div className="mb-8 flex justify-center">
             {data?.profile?.image && (
@@ -81,7 +81,7 @@ const CvTemplate1: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
         </div>
 
         {/* Right Column */}
-        <div className="col-span-8 p-8 text-[#2d3748]">
+        <div className="col-span-8 p-8 text-[#2d3748] h-full">
           {/* Header */}
           <div className="mb-10">
             <h1 className="text-3xl flex items-baseline gap-2">
@@ -167,4 +167,4 @@ const CvTemplate1: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
   );
 };
 
-export default CvTemplate1; 
+export default CvTemplate1;

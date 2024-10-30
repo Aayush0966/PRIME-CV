@@ -9,8 +9,8 @@ function Page() {
       <DashboardHeader />
       <div className="flex flex-1 overflow-hidden">
         <Dashboard /> 
-        <div className="flex-1 h-full w-full hidden lg:block">
-          <CvBox /> {/* Keep CvBox outside of Dashboard to avoid re-render */}
+        <div className="flex-1 h-full w-full hidden xl:block">
+          <CvBox /> 
         </div>
       </div>
     </div>

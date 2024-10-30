@@ -1,0 +1,185 @@
+import { Plus, Trash2, Phone, Mail, Building } from 'lucide-react';
+import { useUser } from '@/lib/UserContext';
+import { useState } from 'react';
+
+const ReferenceForm = ({ reference, onChange }: {
+  reference: {
+    name: string;
+    position: string;
+    phone: string;
+    email: string;
+  },
+  onChange: (name: string, value: string) => void
+}) => (
+  <div className="space-y-4 p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
+    <h2 className="text-lg font-semibold text-primary">Add New Reference</h2>
+    <div className="flex flex-wrap gap-4">
+      <div className="flex-1 min-w-[240px]">
+        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
+          Name
+        </label>
+        <input
+          type="text"
+          name="name"
+          value={reference.name}
+          onChange={(e) => onChange('name', e.target.value)}
+          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
+          placeholder="Reference name"
+        />
+      </div>
+
+      <div className="flex-1 min-w-[240px]">
+        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
+          Position
+        </label>
+        <input
+          type="text"
+          name="position"
+          value={reference.position}
+          onChange={(e) => onChange('position', e.target.value)}
+          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
+          placeholder="Position/Title"
+        />
+      </div>
+
+      <div className="flex-1 min-w-[240px]">
+        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
+          Phone
+        </label>
+        <input
+          type="tel"
+          name="phone"
+          value={reference.phone}
+          onChange={(e) => onChange('phone', e.target.value)}
+          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
+          placeholder="Contact number"
+        />
+      </div>
+
+      <div className="flex-1 min-w-[240px]">
+        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
+          Email
+        </label>
+        <input
+          type="email"
+          name="email"
+          value={reference.email}
+          onChange={(e) => onChange('email', e.target.value)}
+          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
+          placeholder="Email address"
+        />
+      </div>
+    </div>
+  </div>
+);
+
+const ReferenceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
+  const { user, updateUser } = useUser();
+  const [currentReference, setCurrentReference] = useState({
+    name: '',
+    position: '',
+    phone: '',
+    email: ''
+  });
+
+  const handleChange = (name: string, value: string) => {
+    setCurrentReference(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleAdd = () => {
+    if (currentReference.name && currentReference.position) {
+      const updatedReferences = [...user.references, currentReference];
+      updateUser({ references: updatedReferences });
+      setCurrentReference({
+        name: '',
+        position: '',
+        phone: '',
+        email: ''
+      });
+    }
+  };
+
+  const handleRemove = (index: number) => {
+    const updatedReferences = user.references.filter((_, i) => i !== index);
+    updateUser({ references: updatedReferences });
+  };
+
+  return (
+    <div className="p-6 max-w-4xl mx-auto">
+      <h1 className="text-3xl font-bold text-primary mb-2">
+        References
+      </h1>
+      <p className="text-secondary dark:text-gray-400 mb-6">
+        Add professional references to strengthen your CV.
+      </p>
+
+      {/* Display existing references */}
+      {user.references.length > 0 && (
+        <div className="mb-8">
+          <h2 className="text-xl font-semibold text-primary mb-4">Current References</h2>
+          <div className="space-y-4">
+            {user.references.map((ref, index) => (
+              <div 
+                key={index} 
+                className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800 transition-all hover:border-primary/50"
+              >
+                <div className="flex justify-between items-start">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-semibold text-primary text-lg">{ref.name}</h3>
+                    </div>
+                    <div className="flex items-center gap-2 text-secondary dark:text-gray-400">
+                      <Building className="w-4 h-4" />
+                      <span>{ref.position}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-4 text-sm">
+                      {ref.phone && (
+                        <div className="flex items-center gap-2 text-secondary dark:text-gray-400">
+                          <Phone className="w-4 h-4" />
+                          <span>{ref.phone}</span>
+                        </div>
+                      )}
+                      {ref.email && (
+                        <div className="flex items-center gap-2 text-secondary dark:text-gray-400">
+                          <Mail className="w-4 h-4" />
+                          <span>{ref.email}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleRemove(index)}
+                    className="p-2 text-gray-500 hover:text-red-500 transition-colors"
+                    aria-label="Remove reference"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-6">
+        <ReferenceForm reference={currentReference} onChange={handleChange} />
+        
+        <div className="mt-4 flex justify-end space-x-2">
+          <button 
+            onClick={handleAdd}
+            className="flex items-center px-4 py-2 bg-primary text-white rounded-md hover:bg-lightAccent transition-colors"
+            disabled={!currentReference.name || !currentReference.position}
+          >
+            <Plus className="w-4 h-4 mr-2" />
+            Add Reference
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ReferenceSection;

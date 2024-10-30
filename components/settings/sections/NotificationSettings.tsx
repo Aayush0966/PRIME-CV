@@ -32,26 +32,37 @@ export default function NotificationSettings() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold text-secondary dark:text-white">Notification Settings</h2>
-        <p className="text-secondaryText dark:text-gray-400">Manage how you receive notifications</p>
+        <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-50">
+          Notification Settings
+        </h2>
+        <p className="text-muted-foreground dark:text-gray-400">
+          Manage how you receive notifications
+        </p>
       </div>
 
       <div className="space-y-4">
         {notifications.map((item, index) => (
-          <div key={index} className="p-6 bg-white dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-primary/50 transition-all duration-200">
+          <div 
+            key={index} 
+            className="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-200"
+          >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-primary/10 dark:bg-primary/20 rounded-xl text-primary">
+                <div className="p-3 bg-primary/10 dark:bg-primary/20 rounded-xl text-primary dark:text-primary">
                   {item.icon}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-secondary dark:text-white">{item.title}</h3>
-                  <p className="text-sm text-secondaryText dark:text-gray-400">{item.description}</p>
+                  <h3 className="font-semibold text-gray-900 dark:text-gray-50">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground dark:text-gray-400">
+                    {item.description}
+                  </p>
                 </div>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" className="sr-only peer" />
-                <div className="w-14 h-7 bg-gray-200 peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+                <div className="w-14 h-7 bg-gray-200 dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
               </label>
             </div>
           </div>

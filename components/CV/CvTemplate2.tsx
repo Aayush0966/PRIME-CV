@@ -9,10 +9,10 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
   const data = loadInitialData ? cvData : user;
   
   return (
-    <div className="max-w-[850px] mx-auto p-8 bg-[#f4f0f1]">
-      <div className="flex flex-col md:flex-row bg-white border border-gray-200 shadow-lg">
-        {/* Left Column */}
-        <div className="w-full md:w-[300px] border-r border-gray-200 p-6 bg-white">
+    <div className="w-[210mm] h-full bg-[#f4f0f1] mx-auto shadow-lg">
+      <div className="flex bg-white border border-gray-200 h-full">
+        {/* Left Column - Fixed width */}
+        <div className="w-[300px] border-r border-gray-200 p-6 bg-white">
           {/* Profile Image */}
           <div className="mb-8">
             {data?.profile?.image && (
@@ -30,15 +30,15 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
           <div className="space-y-2 mb-8 text-gray-700">
             <div className="flex items-center gap-2 text-sm p-1 rounded">
               <span className="w-5">📱</span>
-              <span>{data.contact.phone}</span>
+              <span>{data?.contact?.phone}</span>
             </div>
             <div className="flex items-center gap-2 text-sm p-1 rounded">
               <span className="w-5">✉️</span>
-              <span>{data.contact.email}</span>
+              <span>{data?.contact?.email}</span>
             </div>
             <div className="flex items-center gap-2 text-sm p-1 rounded">
               <span className="w-5">📍</span>
-              <span>{data.contact.address}</span>
+              <span>{data?.contact?.address}</span>
             </div>
           </div>
 
@@ -48,7 +48,7 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
               <span>🎓</span>Education
             </h2>
             <div className="space-y-3">
-              {data.education.map((edu, index) => (
+              {data?.education?.map((edu, index) => (
                 <div key={index} className="p-2 rounded">
                   <h3 className="text-sm font-medium text-gray-800">{edu.degree}</h3>
                   <p className="text-sm text-gray-600">{edu.institution}</p>
@@ -65,7 +65,7 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
               <span>⚡</span>Skills
             </h2>
             <div className="flex flex-wrap gap-2">
-              {data.skills.map((skill, index) => (
+              {data?.skills?.map((skill, index) => (
                 <span key={index} className="text-sm bg-gray-100 text-gray-700 px-2 py-1 rounded">
                   {skill}
                 </span>
@@ -79,7 +79,7 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
               <span>🌐</span>Languages
             </h2>
             <div className="space-y-2">
-              {data.languages.map((lang, index) => (
+              {data?.languages?.map((lang, index) => (
                 <div key={index} className="flex justify-between text-sm text-gray-700">
                   <span>{lang.name}</span>
                   <span className="text-gray-500">{lang.level}</span>
@@ -94,9 +94,9 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
           {/* Header */}
           <div className="bg-[#f4f0f1] p-6 border-b border-gray-200">
             <h1 className="text-2xl font-bold tracking-wide mb-1">
-              {`${data.profile.firstName} ${data.profile.lastName}`.toUpperCase()}
+              {`${data?.profile?.firstName} ${data?.profile?.lastName}`}
             </h1>
-            <p className="text-sm text-gray-600">{data.profile.jobTitle}</p>
+            <p className="text-sm text-gray-600">{data?.profile?.jobTitle}</p>
           </div>
 
           {/* Content area */}
@@ -107,7 +107,7 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
                 <span className="text-gray-600">👤</span>
                 <h2 className="text-[15px] font-semibold">Profile</h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">{data.profile.about}</p>
+              <p className="text-sm text-gray-600 leading-relaxed">{data?.profile?.about}</p>
             </div>
 
             {/* Projects - New Section */}
@@ -117,7 +117,7 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
                 <h2 className="text-[15px] font-semibold">Projects</h2>
               </div>
               <div className="space-y-4">
-                {data.projects.map((project, index) => (
+                {data?.projects?.map((project, index) => (
                   <div key={index} className="p-4 border border-gray-100 rounded-lg">
                     <div className="flex justify-between items-start mb-2">
                       <h3 className="text-sm font-medium text-gray-800">{project.title}</h3>
@@ -125,7 +125,7 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
                     </div>
                     <p className="text-sm text-gray-600 mb-2">{project.description}</p>
                     <div className="flex flex-wrap gap-2 mb-2">
-                      {project.technologies.map((tech, i) => (
+                      {project.technologies?.map((tech, i) => (
                         <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
                           {tech}
                         </span>
@@ -147,7 +147,7 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
                 <h2 className="text-[15px] font-semibold">Work Experience</h2>
               </div>
               <div className="space-y-4">
-                {data.experience.map((exp, index) => (
+                {data?.experience?.map((exp, index) => (
                   <div key={index} className="relative pl-4 p-3 rounded">
                     <div className="flex justify-between items-start">
                       <div>
@@ -157,7 +157,7 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
                       <span className="text-sm text-gray-600">{exp.period}</span>
                     </div>
                     <ul className="mt-2 text-sm text-gray-600 list-disc pl-4">
-                      {exp.achievements.map((achievement, i) => (
+                      {exp.achievements?.map((achievement, i) => (
                         <li key={i}>{achievement}</li>
                       ))}
                     </ul>
@@ -173,7 +173,7 @@ const CvTemplate2: React.FC<{loadInitialData: boolean}> = ({loadInitialData}) =>
                 <h2 className="text-[15px] font-semibold">References</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {data.references.map((ref, index) => (
+                {data?.references?.map((ref, index) => (
                   <div key={index} className="p-3 rounded">
                     <h3 className="text-sm font-medium text-gray-800">{ref.name}</h3>
                     <p className="text-sm text-gray-600">{ref.position}</p>
