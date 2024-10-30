@@ -80,13 +80,25 @@ export function UserProvider({ children }: { children: ReactNode }) {
     projects: []
   };
 
-  const [user, setUser] = useState<CvData>(initialUser);
+  // Load initial state from localStorage or use default
+  const [user, setUser] = useState<CvData>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('cvData');
+      return saved ? JSON.parse(saved) : initialUser;
+    }
+    return initialUser;
+  });
 
+  // Update localStorage whenever user state changes
   const updateUser = (data: Partial<CvData>) => {
-    setUser(prev => ({
-      ...prev,
-      ...data
-    }));
+    setUser(prev => {
+      const newState = {
+        ...prev,
+        ...data
+      };
+      localStorage.setItem('cvData', JSON.stringify(newState));
+      return newState;
+    });
   };
 
   return (

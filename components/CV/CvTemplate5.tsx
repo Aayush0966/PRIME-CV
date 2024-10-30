@@ -9,8 +9,8 @@ const CvTemplate5 = ({loadInitialData}: {loadInitialData: boolean}) => {
   const data = loadInitialData ? cvData : user;
 
   return (
-    <div className="max-w-[1000px] mx-auto bg-gray-50">
-      <div className="grid grid-cols-12">
+    <div className="w-[210mm] h-full bg-gray-50 mx-auto shadow-lg">
+      <div className="grid grid-cols-12 h-full">
         {/* Left Sidebar */}
         <div className="col-span-4 bg-indigo-900 text-white p-8">
           {/* Profile Image */}
@@ -26,7 +26,9 @@ const CvTemplate5 = ({loadInitialData}: {loadInitialData: boolean}) => {
                 />
               </div>
             )}
-            <h1 className="text-2xl font-bold">{`${data.profile.firstName} ${data.profile.lastName}`}</h1>
+            <h1 className="text-2xl font-bold">
+              {`${data?.profile?.firstName} ${data?.profile?.lastName}`}
+            </h1>
             <h2 className="text-indigo-300 mt-1">{data.profile.jobTitle}</h2>
           </div>
 
@@ -53,7 +55,7 @@ const CvTemplate5 = ({loadInitialData}: {loadInitialData: boolean}) => {
               Skills
             </h3>
             <div className="space-y-2">
-              {data.skills.map((skill, index) => (
+              {data?.skills?.map((skill, index) => (
                 <div key={skill}>
                   <div className="flex justify-between text-sm mb-1">
                     <span>{skill}</span>
@@ -76,8 +78,8 @@ const CvTemplate5 = ({loadInitialData}: {loadInitialData: boolean}) => {
               Languages
             </h3>
             <div className="space-y-2">
-              {data.languages.map((lang) => (
-                <div key={lang.name} className="flex justify-between text-sm">
+              {data?.languages?.map((lang, i) => (
+                <div key={i} className="flex justify-between text-sm">
                   <span>{lang.name}</span>
                   <span className="text-indigo-300">{lang.level}</span>
                 </div>
@@ -107,7 +109,7 @@ const CvTemplate5 = ({loadInitialData}: {loadInitialData: boolean}) => {
             </h3>
             
             <div className="space-y-6">
-              {data.experience.map((exp, index) => (
+              {data?.experience?.map((exp, index) => (
                 <div key={index} className="relative pl-6 border-l-2 border-indigo-200 pb-6">
                   <div className="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-2" />
                   <div>
@@ -119,7 +121,7 @@ const CvTemplate5 = ({loadInitialData}: {loadInitialData: boolean}) => {
                       <div className="text-gray-500 text-sm">{exp.period}</div>
                     </div>
                     <ul className="list-disc ml-4 mt-2 text-gray-600 space-y-1">
-                      {exp.achievements.map((achievement, i) => (
+                      {exp.achievements?.map((achievement, i) => (
                         <li key={i}>{achievement}</li>
                       ))}
                     </ul>
@@ -136,14 +138,14 @@ const CvTemplate5 = ({loadInitialData}: {loadInitialData: boolean}) => {
               Featured Projects
             </h3>
             <div className="grid grid-cols-2 gap-4">
-              {data.projects.map((project) => (
+              {data?.projects?.map((project) => (
                 <div key={project.title} className="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
                   <h4 className="font-semibold text-indigo-900">{project.title}</h4>
                   <p className="text-sm text-gray-600 mt-2">
                     {project.description}
                   </p>
                   <div className="flex gap-2 mt-2">
-                    {project.technologies.map((tech) => (
+                    {project.technologies?.map((tech) => (
                       <span key={tech} className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded">
                         {tech}
                       </span>
@@ -161,7 +163,7 @@ const CvTemplate5 = ({loadInitialData}: {loadInitialData: boolean}) => {
               Education
             </h3>
             <div className="space-y-4">
-              {data.education.map((edu, index) => (
+              {data?.education?.map((edu, index) => (
                 <div key={index} className="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
                   <div className="flex justify-between">
                     <div>

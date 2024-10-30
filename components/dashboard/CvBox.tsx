@@ -50,7 +50,7 @@ const CvBox = () => {
   };
 
   return (
-    <div className="p-6 w-full mt-2 bg-white shadow-md h-full overflow-auto">
+    <div className="p-6 w-full  mt-2 bg-white shadow-md h-full overflow-auto">
       <h2 className="text-2xl text-darkBackground font-bold mb-4">Your CV</h2>
       <div className="border-2 w-full h-auto border-dashed border-gray-300 rounded-lg p-4">
         {renderTemplate()} 

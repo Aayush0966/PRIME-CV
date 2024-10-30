@@ -13,7 +13,7 @@ const DashboardHeader = async () => {
       <div className="h-16 md:h-20 px-4 md:px-6 flex items-center justify-between mx-auto">
         {/* Left side */}
         <div className="flex items-center space-x-3 md:space-x-5">
-          <div className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 dark:bg-primary/20">
+          <div className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-xl">
             <Image 
               src="https://img.icons8.com/external-kmg-design-outline-color-kmg-design/32/external-cv-human-resources-kmg-design-outline-color-kmg-design.png"  
               alt="Logo" 
@@ -31,14 +31,14 @@ const DashboardHeader = async () => {
         {/* Right side */}
         <div className="relative group">
           <button className="flex items-center space-x-2 md:space-x-3 px-3 md:px-4 py-2 hover:bg-secondary/5 dark:hover:bg-secondary/10 rounded-xl transition-colors duration-200">
-            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center">
-              <User className="w-5 h-5 md:w-6 md:h-6 text-primary dark:text-background" />
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/60 dark:border-primary/40 flex items-center justify-center">
+              <User className="w-5 h-5 md:w-6 md:h-6 text-primary dark:text-primary/90" />
             </div>
             <div className="flex flex-col text-left mr-2">
-              <span className="text-sm font-semibold text-gray-900 dark:text-gray-300">{session?.user?.name}</span>
-              <span className="text-xs text-gray-500">Administrator</span>
+              <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{session?.user?.name}</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400">Administrator</span>
             </div>
-            <ChevronDown className="w-4 h-4 text-gray-400" />
+            <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-300" />
           </button>
 
           {/* Dropdown Menu */}

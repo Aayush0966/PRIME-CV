@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Plus, X, Save, MoveRight } from 'lucide-react';
+import { Plus, X, Save, MoveRight, Trash2, ExternalLink, Github } from 'lucide-react';
 import { useUser } from '@/lib/UserContext';
 
 const ProjectForm = ({ formData, onChange }: {
@@ -13,9 +13,9 @@ const ProjectForm = ({ formData, onChange }: {
   },
   onChange: (name: string, value: string | string[]) => void
 }) => (
-  <div className="space-y-3 sm:space-y-4 p-4 sm:p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-      <div className="md:col-span-2">
+  <div className="space-y-4 p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
+    <div className="flex flex-wrap gap-4">
+      <div className="w-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Project Title
         </label>
@@ -24,12 +24,12 @@ const ProjectForm = ({ formData, onChange }: {
           name="title"
           value={formData.title}
           onChange={(e) => onChange('title', e.target.value)}
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
           placeholder="My Awesome Project"
         />
       </div>
 
-      <div className="md:col-span-2">
+      <div className="w-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Time Period
         </label>
@@ -38,12 +38,40 @@ const ProjectForm = ({ formData, onChange }: {
           name="period"
           value={formData.period}
           onChange={(e) => onChange('period', e.target.value)}
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
           placeholder="e.g., 2023 or 2022-2023"
         />
       </div>
 
-      <div className="md:col-span-2">
+      <div className="flex-1 min-w-[240px]">
+        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
+          Project URL
+        </label>
+        <input
+          type="url"
+          name="projectUrl"
+          value={formData.projectUrl || ''}
+          onChange={(e) => onChange('projectUrl', e.target.value)}
+          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+          placeholder="https://myproject.com"
+        />
+      </div>
+
+      <div className="flex-1 min-w-[240px]">
+        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
+          GitHub URL
+        </label>
+        <input
+          type="url"
+          name="githubUrl"
+          value={formData.githubUrl || ''}
+          onChange={(e) => onChange('githubUrl', e.target.value)}
+          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+          placeholder="https://github.com/username/project"
+        />
+      </div>
+
+      <div className="w-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Technologies Used
         </label>
@@ -55,40 +83,12 @@ const ProjectForm = ({ formData, onChange }: {
             const techs = e.target.value.split(',').map(tech => tech.trim()).filter(tech => tech !== '');
             onChange('technologies', techs);
           }}
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
           placeholder="React, Node.js, MongoDB, etc. (comma separated)"
         />
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Project URL
-        </label>
-        <input
-          type="url"
-          name="projectUrl"
-          value={formData.projectUrl || ''}
-          onChange={(e) => onChange('projectUrl', e.target.value)}
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="https://myproject.com"
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          GitHub URL
-        </label>
-        <input
-          type="url"
-          name="githubUrl"
-          value={formData.githubUrl || ''}
-          onChange={(e) => onChange('githubUrl', e.target.value)}
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="https://github.com/username/project"
-        />
-      </div>
-
-      <div className="md:col-span-2">
+      <div className="w-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Project Description
         </label>
@@ -97,7 +97,7 @@ const ProjectForm = ({ formData, onChange }: {
           value={formData.description}
           onChange={(e) => onChange('description', e.target.value)}
           rows={4}
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
           placeholder="Describe your project, its features, and your role..."
         />
       </div>
@@ -124,9 +124,64 @@ const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) =>
   };
 
   const handleAdd = () => {
-    const updatedProjects = [formData];
+    const updatedProjects = [...(user.projects || []), formData];
+    updateUser({ projects: updatedProjects });
+    // Reset form after adding
+    setFormData({
+      title: '',
+      description: '',
+      technologies: [],
+      projectUrl: '',
+      githubUrl: '',
+      period: ''
+    });
+  };
+
+  const removeProject = (index: number) => {
+    const updatedProjects = user.projects.filter((_, i) => i !== index);
     updateUser({ projects: updatedProjects });
   };
+
+  // Add this new component to display existing projects
+  const ExistingProjects = () => (
+    <div className="space-y-4 mb-6">
+      {user.projects.map((project, index) => (
+        <div key={index} className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
+          <div className="flex justify-between items-start">
+            <div className="flex-1 pr-4">
+              <div className="flex justify-between items-start">
+                <h3 className="font-semibold text-primary">{project.title}</h3>
+                <span className="text-sm text-secondary dark:text-gray-400">{project.period}</span>
+              </div>
+              
+              <p className="text-secondary dark:text-gray-300 mt-2">{project.description}</p>
+              
+              {project.technologies.length > 0 && (
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {project.technologies.map((tech, i) => (
+                    <span 
+                      key={i} 
+                      className="px-2 py-1 text-xs rounded-full bg-primary/10 text-primary dark:bg-primary/20"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
+              
+            </div>
+            <button
+              onClick={() => removeProject(index)}
+              className="p-2 text-gray-500 hover:text-red-500 transition-colors"
+              aria-label="Remove project"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <div className="p-6 max-w-4xl mx-auto">
@@ -137,7 +192,10 @@ const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) =>
         Showcase your best projects and highlight your technical skills.
       </p>
 
+      {user.projects?.length > 0 && <ExistingProjects />}
+
       <div className="mt-6">
+        <h2 className="text-xl font-semibold text-primary mb-4">Add New Project</h2>
         <ProjectForm formData={formData} onChange={handleChange} />
         
         <div className="mt-4 flex justify-end space-x-2">

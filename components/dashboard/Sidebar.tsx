@@ -1,7 +1,7 @@
 'use client'
 
 import { memo } from 'react';
-import { LayoutTemplate, User, GraduationCap, Briefcase, Rocket, Lightbulb, Trophy } from 'lucide-react';
+import { LayoutTemplate, User, GraduationCap, Briefcase, Rocket, Lightbulb, Trophy, FileText } from 'lucide-react';
 
 interface SidebarProps {
     activeMenu: number;
@@ -16,7 +16,7 @@ const Sidebar = memo(({ activeMenu, setActiveMenu }: SidebarProps) => {
         { id: 3, icon: Briefcase, label: 'Experience', color: 'var(--chart-4)' },
         { id: 4, icon: Rocket, label: 'Projects', color: 'var(--chart-5)' },
         { id: 5, icon: Lightbulb, label: 'Skills', color: 'var(--chart-1)' },
-        { id: 6, icon: Trophy, label: 'Achievements', color: 'var(--chart-2)' },
+        { id: 6, icon: Trophy, label: 'References', color: 'var(--chart-2)' },
     ];
 
     return (
@@ -67,10 +67,7 @@ const Sidebar = memo(({ activeMenu, setActiveMenu }: SidebarProps) => {
                                 {item.label}
                             </span>
                             <div className="absolute left-24 hidden group-hover:flex items-center z-50">
-                                <div className="px-4 py-2.5 bg-background/90 dark:bg-darkBackground/90 border border-border/10 text-foreground dark:text-white text-sm font-medium rounded-lg whitespace-nowrap shadow-xl backdrop-blur-sm">
-                                    {item.label}
-                                    <div className="absolute left-0 top-1/2 -translate-x-1 -translate-y-1/2 w-2 h-2 bg-background dark:bg-darkBackground border-l border-t border-border/10 rotate-45" />
-                                </div>
+                                
                             </div>
                         </button>
                     );

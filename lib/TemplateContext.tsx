@@ -1,24 +1,31 @@
 'use client'
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
-// Define the context type
 interface TemplateContextType {
   template: number;
   setTemplate: (template: number) => void;
   preview: number;
   setPreview: (preview: number) => void;
-
 }
 
-// Create the context
 const TemplateContext = createContext<TemplateContextType | undefined>(undefined);
 
-// Create a provider component
+const getTemplateFromLocalStorage = () => {
+  if (typeof window !== 'undefined') {
+    const template = localStorage.getItem('template');
+    return template ? parseInt(template, 10) : 0;
+  }
+  return 0;
+};
+
 export const TemplateProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [template, setTemplate] = useState<number>(0);
   const [preview, setPreview] = useState<number>(0);
 
+  useEffect(() => {
+    setTemplate(getTemplateFromLocalStorage());
+  }, []);
 
   return (
     <TemplateContext.Provider 
@@ -26,7 +33,7 @@ export const TemplateProvider: React.FC<{ children: ReactNode }> = ({ children }
         template, 
         setTemplate, 
         preview, 
-        setPreview
+        setPreview 
       }}
     >
       {children}
@@ -34,7 +41,6 @@ export const TemplateProvider: React.FC<{ children: ReactNode }> = ({ children }
   );
 };
 
-// Custom hook to use the TemplateContext
 export const useTemplate = () => {
   const context = useContext(TemplateContext);
   if (context === undefined) {

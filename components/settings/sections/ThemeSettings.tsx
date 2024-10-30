@@ -2,17 +2,23 @@ export default function ThemeSettings() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold text-secondary dark:text-white">Appearance</h2>
-        <p className="text-secondaryText dark:text-gray-400">Customize how the app looks and feels</p>
+        <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-50">
+          Appearance
+        </h2>
+        <p className="text-muted-foreground dark:text-gray-400">
+          Customize how the app looks and feels
+        </p>
       </div>
 
       <div className="grid gap-6">
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold text-secondary dark:text-white">Theme Mode</h3>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+            Theme Mode
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <label className="relative group cursor-pointer">
               <input type="radio" name="theme" className="peer sr-only" />
-              <div className="p-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-primary dark:hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+              <div className="p-4 rounded-xl border-2 border-gray-200 dark:border-gray-800 hover:border-primary dark:hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 dark:peer-checked:bg-primary/10 transition-all">
                 <div className="flex items-center gap-4">
                   <div className="p-3 bg-white dark:bg-gray-800 rounded-xl shadow-sm">
                     <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -29,7 +35,7 @@ export default function ThemeSettings() {
 
             <label className="relative group cursor-pointer">
               <input type="radio" name="theme" className="peer sr-only" />
-              <div className="p-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-primary dark:hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+              <div className="p-4 rounded-xl border-2 border-gray-200 dark:border-gray-800 hover:border-primary dark:hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 dark:peer-checked:bg-primary/10 transition-all">
                 <div className="flex items-center gap-4">
                   <div className="p-3 bg-white dark:bg-gray-800 rounded-xl shadow-sm">
                     <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -47,13 +53,17 @@ export default function ThemeSettings() {
         </div>
 
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold text-secondary dark:text-white">Color Scheme</h3>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+            Color Scheme
+          </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {['Orange', 'Blue', 'Green', 'Purple'].map((color) => (
               <label key={color} className="relative group cursor-pointer">
                 <input type="radio" name="color" className="peer sr-only" />
-                <div className="p-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-primary dark:hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 transition-all text-center">
-                  <span className="font-medium text-secondary dark:text-white">{color}</span>
+                <div className="p-4 rounded-xl border-2 border-gray-200 dark:border-gray-800 hover:border-primary dark:hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 dark:peer-checked:bg-primary/10 transition-all text-center">
+                  <span className="font-medium text-gray-900 dark:text-gray-50">
+                    {color}
+                  </span>
                 </div>
               </label>
             ))}
