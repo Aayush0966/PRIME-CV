@@ -2,13 +2,16 @@
 
 import { useUser } from "@/lib/UserContext";
 import { MoveRight } from "lucide-react";
+import { useState } from "react";
+import { toast } from "react-hot-toast";
 
-const AboutSection = ({changeMenu}: {changeMenu: (id: number) => void}) => {
+const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const { user, updateUser } = useUser();
+  const [imageFile, setImageFile] = useState<File | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    
+
     if (name.includes('profile.')) {
       const field = name.split('.')[1];
       updateUser({
@@ -26,6 +29,55 @@ const AboutSection = ({changeMenu}: {changeMenu: (id: number) => void}) => {
         }
       });
     }
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const file = e.target.files[0];
+      setImageFile(file); // Assuming you have this state defined
+  
+      const formData = new FormData();
+      formData.append('image', file);
+  
+      try {
+        const response = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData,
+        });
+  
+        if (!response.ok) {
+          const errorText = await response.text(); // Get error response text for debugging
+          throw new Error(`Network response was not ok: ${errorText}`);
+        }
+  
+        const data = await response.json();
+        updateUser({
+          profile: {
+            ...user.profile,
+            imageUrl: data.imageUrl
+          }
+        });
+        // Show success message
+        toast.success("Your profile photo has been updated.", {
+          duration: 3000,
+        });
+      } catch (error) {
+        console.error('Error uploading image:', error);
+      }
+    }
+  };
+  
+  const handleRemoveImage = () => {
+    updateUser({
+      profile: {
+        ...user.profile,
+        imageUrl: ''
+      }
+    });
+    setImageFile(null);
+    toast.success("Profile photo has been removed.", {
+      duration: 3000,
+    });
   };
 
   return (
@@ -49,15 +101,45 @@ const AboutSection = ({changeMenu}: {changeMenu: (id: number) => void}) => {
               {/* Profile Image Section */}
               <div className="flex flex-col items-center space-y-4">
                 <div className="relative w-32 h-32 rounded-full overflow-hidden border-2 border-primary">
-                  <div className="w-full h-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-                    <span className="text-secondary dark:text-gray-400">No Image</span>
-                  </div>
+                  {user.profile.imageUrl ? (
+                    <>
+                      <img
+                        src={user.profile.imageUrl}
+                        alt="Profile"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute top-4 right-4 flex gap-2">
+                        
+                        <button
+                          onClick={handleRemoveImage}
+                          className="bg-red-500 hover:bg-red-600 text-white p-1 rounded"
+                          type="button"
+                          aria-label="Delete profile image"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" />
+                          </svg>
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="w-full h-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                      <span className="text-secondary dark:text-gray-400">No Image</span>
+                    </div>
+                  )}
                 </div>
                 <label
                   htmlFor="profile-image"
                   className="px-4 py-2 bg-primary hover:bg-lightAccent text-white rounded-md cursor-pointer transition-colors"
                 >
                   Upload Photo
+                  <input
+                    type="file"
+                    id="profile-image"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    className="hidden"
+                  />
                 </label>
               </div>
 
@@ -165,7 +247,7 @@ const AboutSection = ({changeMenu}: {changeMenu: (id: number) => void}) => {
 
         {/* Next Button */}
         <div className="flex justify-end pt-4 px-2 sm:px-0">
-        <button 
+          <button 
             onClick={() => changeMenu(5)}
             className="flex items-center px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600"
           >

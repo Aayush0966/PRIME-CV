@@ -1,7 +1,7 @@
 // Dashboard.tsx
 'use client'; // This will allow using hooks like useState
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Sidebar from '@/components/dashboard/Sidebar';
 import TemplateSelection from '@/components/dashboard/sections/TemplateSelection';
 import AboutSection from './sections/AboutSection';
@@ -12,18 +12,21 @@ import AchievementSection from './sections/ReferenceSection';
 import SkillSection from './sections/SkillSection';
 import { useTemplate } from '@/lib/TemplateContext';
 import { toast } from 'react-hot-toast';
-import CvTemplate1 from '../CV/CvTemplate1';
+import DevelopersCv from '../CV/DevelopersCv';
 import CvTemplate2 from '../CV/CvTemplate2';
 import CvTemplate3 from '../CV/CvTemplate3';
 import CvTemplate4 from '../CV/CvTemplate4';
 import CvTemplate5 from '../CV/CvTemplate5';
 import CvTemplate6 from '../CV/CvTemplate6';
+import ShinyButton from '../ui/shiny-button';
+import { handleDownload } from '@/lib/utils';
 
 const Dashboard = () => {
   const [activeMenu, setActiveMenu] = useState(0); // State to manage active menu item
   const {template} = useTemplate();
   const loadInitialData = template === 0;
   const [showPreview, setShowPreview] = useState(false);
+  const cvRef = useRef<HTMLDivElement>(null);
 
   // Add effect to show toast when template is selected
   useEffect(() => {
@@ -68,17 +71,17 @@ const Dashboard = () => {
   const renderCvTemplate = () => {
     switch (template) {
       case 1:
-        return <CvTemplate1 loadInitialData={loadInitialData}/>;
+        return <DevelopersCv ref={cvRef} loadInitialData={loadInitialData}/>;
       case 2:
-        return <CvTemplate2 loadInitialData={loadInitialData}/>;
+        return <CvTemplate2 ref={cvRef} loadInitialData={loadInitialData}/>;
       case 3:
-        return <CvTemplate3 loadInitialData={loadInitialData}/>;
+        return <CvTemplate3 ref={cvRef} loadInitialData={loadInitialData}/>;
       case 4:
-        return <CvTemplate4 loadInitialData={loadInitialData} />;
+        return <CvTemplate4 ref={cvRef} loadInitialData={loadInitialData} />;
       case 5:
-        return <CvTemplate5 loadInitialData={loadInitialData} />;
+        return <CvTemplate5 ref={cvRef} loadInitialData={loadInitialData} />;
       case 6:
-        return <CvTemplate6 loadInitialData={loadInitialData} />;
+        return <CvTemplate6 ref={cvRef} loadInitialData={loadInitialData} />;
       default:
         return null;
     }
@@ -106,6 +109,9 @@ const Dashboard = () => {
         {showPreview && (
           <div className="fixed inset-0 bg-black bg-opacity-50 z-50 xl:hidden flex items-center justify-center">
             <div className="relative rounded-lg w-[95%] h-[90%] p-4 m-auto">
+            <ShinyButton onClick={() => handleDownload(cvRef)} className='absolute top-2 left-2 bg-green-500 dark:bg-darkBackground'>
+                Download CV
+              </ShinyButton>
               <button
                 onClick={() => setShowPreview(false)}
                 className="absolute top-2 right-2 bg-gray-100 rounded-full p-2 hover:bg-gray-200"
@@ -115,7 +121,7 @@ const Dashboard = () => {
                 </svg>
               </button>
               <div className="h-full w-full flex items-center justify-center">
-                <div className="transform scale-[0.4] sm:scale-[0.6] lg:scale-[0.8] xl:scale-[1] origin-center">
+                <div className="transform overflow-auto scale-[0.4] sm:scale-[0.6] lg:scale-[0.7] xl:scale-[1] origin-center">
                   {renderCvTemplate()}
                 </div>
               </div>

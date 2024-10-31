@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
         hostname: 'img.icons8.com',
         protocol: 'https',
       },
+      {
+        hostname: 'res.cloudinary.com',
+        protocol: 'https',
+      },
     ],
   },
   headers: async () => [
