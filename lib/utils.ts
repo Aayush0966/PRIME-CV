@@ -24,45 +24,27 @@ export function absoluteUrl(path: string) {
 export const templates = [
   {
     id: 1,
-    title: "Professional",
-    imageUrl: "/cv/cv1.png",
-    category: "Business",
-    rating: 4.8
+    title: "Developer",
+    imageUrl: "/cv/TemplatesImage1.png",
+    category: "Developer",
   },
   {
     id: 2,
     title: "Modern",
-    imageUrl: "/cv/cv2.png",
-    category: "Creative",
-    rating: 4.6
+    imageUrl: "/cv/TemplatesImage2.png",
+    category: "Modern",
   },
   {
     id: 3,
     title: "Minimalist",
-    imageUrl: "/cv/cv3.png",
+    imageUrl: "/cv/TemplatesImage3.png",
     category: "Universal",
-    rating: 4.9
   },
   {
     id: 4,
-    title: "Tech",
-    imageUrl: "/cv/cv4.png",
-    category: "Technology",
-    rating: 4.7
-  },
-  {
-    id: 5,
-    title: "Academic",
-    imageUrl: "/cv/cv5.png",
-    category: "Education",
-    rating: 4.5
-  },
-  {
-    id: 6,
     title: "Creative",
-    imageUrl: "/cv/cv6.png",
-    category: "Design",
-    rating: 4.8
+    imageUrl: "/cv/TemplatesImage4.png",
+    category: "Creative",
   }
 ];
 

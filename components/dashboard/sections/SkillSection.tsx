@@ -1,30 +1,49 @@
-import { Plus, X, Save, MoveRight } from 'lucide-react';
+import { Plus, X, MoveRight } from 'lucide-react';
 import { useUser } from '@/lib/UserContext';
 
 const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const { user, updateUser } = useUser();
 
-  const handleAddSkill = (skill: string) => {
-    if (skill.trim()) {
+  const handleAddHardSkill = (hardSkill: string) => {
+    if (hardSkill.trim()) {
       updateUser({
-        skills: [...user.skills, skill.trim()]
+        hardSkills: [...(user.hardSkills || []), hardSkill.trim()]
       });
     }
   };
 
-  const handleRemoveSkill = (skillToRemove: string) => {
+  const handleRemoveHardSkill = (hardSkillToRemove: string) => {
     updateUser({
-      skills: user.skills.filter(skill => skill !== skillToRemove)
+      hardSkills: user.hardSkills.filter(skill => skill !== hardSkillToRemove)
+    });
+  };
+
+  const handleAddSoftSkill = (softSkill: string) => {
+    if (softSkill.trim()) {
+      updateUser({
+        softSkills: [...(user.softSkills || []), softSkill.trim()]
+      });
+    }
+  };
+
+  const handleRemoveSoftSkill = (softSkillToRemove: string) => {
+    updateUser({
+      softSkills: user.softSkills.filter(skill => skill !== softSkillToRemove)
     });
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    const newSkill = formData.get('skill') as string;
+    const type = (e.target as HTMLFormElement).getAttribute('data-type');
+    const value = formData.get(type as string) as string;
     
-    if (newSkill.trim()) {
-      handleAddSkill(newSkill.trim());
+    if (value.trim()) {
+      if (type === 'hardSkill') {
+        handleAddHardSkill(value.trim());
+      } else if (type === 'softSkill') {
+        handleAddSoftSkill(value.trim());
+      }
       (e.target as HTMLFormElement).reset();
     }
   };
@@ -35,24 +54,24 @@ const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
         Skills
       </h1>
       <p className="text-secondary dark:text-gray-400 mb-6">
-        Add your technical skills and expertise.
+        Add your hard and soft skills.
       </p>
 
-      {/* Existing Skills */}
-      {user.skills.length > 0 && (
+      {/* Existing Hard Skills */}
+      {user.hardSkills?.length > 0 && (
         <div className="mb-8 p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
-          <h2 className="text-lg font-semibold text-primary mb-3">Current Skills</h2>
+          <h2 className="text-lg font-semibold text-primary mb-3">Hard Skills</h2>
           <div className="flex flex-wrap gap-2">
-            {user.skills.map((skill, index) => (
+            {user.hardSkills.map((skill, index) => (
               <div
                 key={index}
-                className="flex items-center  px-3 py-1.5 rounded-full transition-all hover:bg-primary/20 dark:hover:bg-primary/30"
+                className="flex items-center px-3 py-1.5 rounded-full transition-all hover:bg-primary/20 dark:hover:bg-primary/30"
               >
                 <span className="text-dark dark:text-gray-200 text-sm font-medium">
                   {skill}
                 </span>
                 <button
-                  onClick={() => handleRemoveSkill(skill)}
+                  onClick={() => handleRemoveHardSkill(skill)}
                   className="ml-2 text-primary/60 hover:text-red-500 transition-colors"
                   aria-label={`Remove ${skill}`}
                 >
@@ -64,23 +83,71 @@ const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
         </div>
       )}
 
-      {/* Add New Skill Form */}
-      <div className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
-        <h2 className="text-lg font-semibold text-primary mb-3">Add New Skill</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Existing Soft Skills */}
+      {user.softSkills?.length > 0 && (
+        <div className="mb-8 p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
+          <h2 className="text-lg font-semibold text-primary mb-3">Soft Skills</h2>
+          <div className="flex flex-wrap gap-2">
+            {user.softSkills.map((skill, index) => (
+              <div
+                key={index}
+                className="flex items-center px-3 py-1.5 rounded-full transition-all hover:bg-primary/20 dark:hover:bg-primary/30"
+              >
+                <span className="text-dark dark:text-gray-200 text-sm font-medium">
+                  {skill}
+                </span>
+                <button
+                  onClick={() => handleRemoveSoftSkill(skill)}
+                  className="ml-2 text-primary/60 hover:text-red-500 transition-colors"
+                  aria-label={`Remove ${skill}`}
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Add New Hard Skill Form */}
+      <div className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800 mb-4">
+        <h2 className="text-lg font-semibold text-primary mb-3">Add New Hard Skill</h2>
+        <form onSubmit={handleSubmit} data-type="hardSkill" className="space-y-4">
           <div className="flex flex-wrap gap-2">
             <input
               type="text"
-              name="skill"
+              name="hardSkill"
               className="flex-1 min-w-[200px] px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
-              placeholder="Enter a skill (e.g., React.js, Python, UI Design)"
+              placeholder="Enter a hard skill (e.g., Docker, AWS, MongoDB)"
             />
             <button
               type="submit"
               className="px-4 py-2 bg-primary text-white rounded-md hover:bg-lightAccent transition-colors whitespace-nowrap flex items-center"
             >
               <Plus className="w-4 h-4 mr-2" />
-              Add Skill
+              Add Hard Skill
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Add New Soft Skill Form */}
+      <div className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
+        <h2 className="text-lg font-semibold text-primary mb-3">Add New Soft Skill</h2>
+        <form onSubmit={handleSubmit} data-type="softSkill" className="space-y-4">
+          <div className="flex flex-wrap gap-2">
+            <input
+              type="text"
+              name="softSkill"
+              className="flex-1 min-w-[200px] px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
+              placeholder="Enter a soft skill (e.g., Leadership, Communication)"
+            />
+            <button
+              type="submit"
+              className="px-4 py-2 bg-primary text-white rounded-md hover:bg-lightAccent transition-colors whitespace-nowrap flex items-center"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Add Soft Skill
             </button>
           </div>
         </form>

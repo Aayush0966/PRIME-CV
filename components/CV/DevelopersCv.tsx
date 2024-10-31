@@ -1,13 +1,13 @@
+
 import React, { forwardRef } from 'react';
 import Image from 'next/image';
 import { Code, Mail, Phone, MapPin } from 'lucide-react';
-import cvData from './data/CvData';
 import { useUser } from '@/lib/UserContext';
+import { CvData } from './data/CvData';
 
-const DevelopersCv = forwardRef<HTMLDivElement, {loadInitialData: boolean}>(
-  ({loadInitialData}, ref) => {
-    const { user } = useUser();
-    const data = loadInitialData ? cvData : user;
+const DevelopersCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
+  ({cvData}, ref) => {
+    const data =  cvData;
 
     return (
       <div ref={ref} className="w-[210mm] h-full bg-white mx-auto shadow-lg font-sans">
@@ -69,7 +69,7 @@ const DevelopersCv = forwardRef<HTMLDivElement, {loadInitialData: boolean}>(
                 Technical Skills
               </h3>
               <div className="grid grid-cols-2 gap-4">
-                {data?.skills?.map((skill, index) => (
+                {data?.hardSkills?.map((skill, index) => (
                   <div key={index} className="bg-gray-50 p-2 rounded">
                     <span className="text-sm text-gray-700">{skill}</span>
                   </div>

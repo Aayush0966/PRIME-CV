@@ -39,7 +39,7 @@ function TemplateCard({ template }: { template: Template}) {
             alt={template.title}
             width={500}
             height={500}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
           />
 
           {/* Hover Overlay */}
