@@ -13,18 +13,17 @@ import SkillSection from './sections/SkillSection';
 import { useTemplate } from '@/lib/TemplateContext';
 import { toast } from 'react-hot-toast';
 import DevelopersCv from '../CV/DevelopersCv';
-import CvTemplate2 from '../CV/CvTemplate2';
-import CvTemplate3 from '../CV/CvTemplate3';
-import CvTemplate4 from '../CV/CvTemplate4';
-import CvTemplate5 from '../CV/CvTemplate5';
-import CvTemplate6 from '../CV/CvTemplate6';
+import ProfessionalClassic from '../CV/ModernCv';
+import MinimalistCv from '../CV/MinimalistCv';
 import ShinyButton from '../ui/shiny-button';
 import { handleDownload } from '@/lib/utils';
+import CreativeCv from '../CV/CreativeCv';
+import { useUser } from '@/lib/UserContext';
 
 const Dashboard = () => {
   const [activeMenu, setActiveMenu] = useState(0); // State to manage active menu item
   const {template} = useTemplate();
-  const loadInitialData = template === 0;
+  const {user} = useUser();
   const [showPreview, setShowPreview] = useState(false);
   const cvRef = useRef<HTMLDivElement>(null);
 
@@ -71,24 +70,20 @@ const Dashboard = () => {
   const renderCvTemplate = () => {
     switch (template) {
       case 1:
-        return <DevelopersCv ref={cvRef} loadInitialData={loadInitialData}/>;
+        return <DevelopersCv ref={cvRef} cvData={user}/>;
       case 2:
-        return <CvTemplate2 ref={cvRef} loadInitialData={loadInitialData}/>;
+        return <ProfessionalClassic ref={cvRef} cvData={user}/>;
       case 3:
-        return <CvTemplate3 ref={cvRef} loadInitialData={loadInitialData}/>;
+          return <MinimalistCv ref={cvRef} cvData={user} />;
       case 4:
-        return <CvTemplate4 ref={cvRef} loadInitialData={loadInitialData} />;
-      case 5:
-        return <CvTemplate5 ref={cvRef} loadInitialData={loadInitialData} />;
-      case 6:
-        return <CvTemplate6 ref={cvRef} loadInitialData={loadInitialData} />;
+        return <CreativeCv ref={cvRef} cvData={user} />;
       default:
         return null;
     }
   };
 
   return (
-    <div className="flex flex-1 overflow-hidden">
+    <div className="flex flex-1 ">
       <Sidebar activeMenu={activeMenu} setActiveMenu={setActiveMenu} />
       <main className="flex flex-1 p-4 md:p-8 gap-4 lg:flex-row flex-col relative">
         <div className="w-full overflow-auto scrollbar-hide">
@@ -107,21 +102,21 @@ const Dashboard = () => {
 
         {/* CV Preview Modal (only visible when showPreview is true) */}
         {showPreview && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 xl:hidden flex items-center justify-center">
-            <div className="relative rounded-lg w-[95%] h-[90%] p-4 m-auto">
-            <ShinyButton onClick={() => handleDownload(cvRef)} className='absolute top-2 left-2 bg-green-500 dark:bg-darkBackground'>
+          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 xl:hidden flex items-center justify-center p-4">
+            <div className="relative rounded-lg w-full h-[90vh] max-w-4xl overflow-hidden">
+              <ShinyButton onClick={() => handleDownload(cvRef)} className='absolute top-4 left-4 z-10 bg-green-500 dark:bg-darkBackground'>
                 Download CV
               </ShinyButton>
               <button
                 onClick={() => setShowPreview(false)}
-                className="absolute top-2 right-2 bg-gray-100 rounded-full p-2 hover:bg-gray-200"
+                className="absolute top-4 right-4 z-10 bg-gray-100 rounded-full p-2 hover:bg-gray-200"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
-              <div className="h-full w-full flex items-center justify-center">
-                <div className="transform overflow-auto scale-[0.4] sm:scale-[0.6] lg:scale-[0.7] xl:scale-[1] origin-center">
+              <div className="h-full w-full overflow-y-auto scrollbar-hide pt-16 px-4 pb-4">
+                <div className="w-full transform  scale-[0.4] sm:scale-[0.6] lg:scale-[0.8] xl:scale-[1] origin-top">
                   {renderCvTemplate()}
                 </div>
               </div>

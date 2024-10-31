@@ -241,6 +241,19 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                   placeholder="Write a brief professional summary..."
                 />
               </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  Philosophy
+                </label>
+                <textarea
+                  name="profile.philosophy"
+                  rows={4}
+                  value={user.profile.philosophy}
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary resize-y min-h-[100px]"
+                  placeholder="Write a brief professional philosophy..."
+                />
+              </div>
             </div>
           </div>
         </form>

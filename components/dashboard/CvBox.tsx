@@ -3,17 +3,15 @@
 import React, { useRef } from 'react';
 import { useTemplate } from '@/lib/TemplateContext';
 import DevelopersCv from '../CV/DevelopersCv';
-import CvTemplate2 from '../CV/CvTemplate2';
-import CvTemplate3 from '../CV/CvTemplate3';
-import CvTemplate4 from '../CV/CvTemplate4';
-import CvTemplate5 from '../CV/CvTemplate5';
-import CvTemplate6 from '../CV/CvTemplate6';
+import ModernCv from '../CV/ModernCv';
+import MinimalistCv from '../CV/MinimalistCv';
 import ShinyButton from '../ui/shiny-button';
 import { handleDownload } from '@/lib/utils';
-
+import { useUser } from '@/lib/UserContext';
+import CreativeCv from '../CV/CreativeCv';
 const CvBox = () => {
   const { preview, template } = useTemplate();
-  const loadInitialData = template === 0;
+  const {user} = useUser();
   const cvRef = useRef<HTMLDivElement>(null);
 
   
@@ -22,39 +20,31 @@ const CvBox = () => {
     if (preview === 0 && template !== 0) {
       switch (template) {
         case 1:
-          return <DevelopersCv ref={cvRef} loadInitialData={loadInitialData} />;
+          return <DevelopersCv ref={cvRef} cvData={user} />;
         case 2:
-          return <CvTemplate2 ref={cvRef} loadInitialData={loadInitialData} />;
+          return <ModernCv ref={cvRef} cvData={user} />;
         case 3:
-          return <CvTemplate3 ref={cvRef} loadInitialData={loadInitialData} />;
+          return <MinimalistCv ref={cvRef} cvData={user} />;
         case 4:
-          return <CvTemplate4 ref={cvRef} loadInitialData={loadInitialData} />;
-        case 5:
-          return <CvTemplate5 ref={cvRef} loadInitialData={loadInitialData} />;
-        case 6:
-          return <CvTemplate6 ref={cvRef} loadInitialData={loadInitialData} />;
+          return <CreativeCv ref={cvRef} cvData={user} />;  
       }
     }
     switch (preview) {
       case 1:
-        return <DevelopersCv loadInitialData={loadInitialData} />;
+        return <DevelopersCv cvData={user} />;
       case 2:
-        return <CvTemplate2 loadInitialData={loadInitialData} />;
+        return <ModernCv cvData={user} />;
       case 3:
-        return <CvTemplate3 loadInitialData={loadInitialData} />;
+        return <MinimalistCv cvData={user} />;
       case 4:
-        return <CvTemplate4 loadInitialData={loadInitialData} />;
-      case 5:
-        return <CvTemplate5 loadInitialData={loadInitialData} />;
-      case 6:
-        return <CvTemplate6 loadInitialData={loadInitialData} />;
+        return <CreativeCv cvData={user} />;
       default:
         return <div>Select a template to preview.</div>;
     }
   };
 
   return (
-    <div className="p-6 w-full mt-2 bg-white dark:bg-darkBackground shadow-md h-full overflow-auto">
+    <div className="p-6 w-full mt-2 bg-white dark:bg-darkBackground shadow-md h-full overflow-auto scrollbar-hide">
       <h2 className="text-2xl text-darkBackground dark:text-white font-bold mb-4">Your CV</h2>
       <ShinyButton onClick={() => handleDownload(cvRef)} className='mb-4 bg-green-500 dark:bg-darkBackground'>
         Download CV

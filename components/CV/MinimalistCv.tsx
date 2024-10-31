@@ -1,13 +1,12 @@
+
 import React, { forwardRef } from 'react';
 import { Mail, Phone, Linkedin, MapPin, Award, Briefcase, GraduationCap, Code, Languages, Trophy } from 'lucide-react';
-import Image from 'next/image';
-import cvData from './data/CvData';
-import { useUser } from '@/lib/UserContext';
 
-const CvTemplate4 = forwardRef<HTMLDivElement, {loadInitialData: boolean}>(
-  ({loadInitialData}, ref) => {
-    const { user } = useUser();
-    const data = loadInitialData ? cvData : user;
+import { CvData } from './data/CvData';
+
+const MinimalistCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
+  ({cvData}, ref) => {
+    const data =  cvData;
 
     return (
       <div ref={ref} className="w-[210mm] h-full bg-white mx-auto shadow-lg">
@@ -102,7 +101,7 @@ const CvTemplate4 = forwardRef<HTMLDivElement, {loadInitialData: boolean}>(
               <h3 className="text-xl font-semibold text-gray-800">Technical Skills</h3>
             </div>
             <div className="flex flex-wrap gap-2">
-              {data?.skills?.map((skill) => (
+              {data?.hardSkills?.map((skill) => (
                 <span key={skill} className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">
                   {skill}
                 </span>
@@ -150,5 +149,5 @@ const CvTemplate4 = forwardRef<HTMLDivElement, {loadInitialData: boolean}>(
   }
 );
 
-CvTemplate4.displayName = 'CvTemplate4';
-export default CvTemplate4;
+MinimalistCv.displayName = 'MinimalistCv';
+export default MinimalistCv;
