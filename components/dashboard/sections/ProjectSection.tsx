@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Plus, X, Save, MoveRight, Trash2, ExternalLink, Github } from 'lucide-react';
+import { Plus,  MoveRight, Trash2 } from 'lucide-react';
 import { useUser } from '@/lib/UserContext';
 
 const ProjectForm = ({ formData, onChange }: {

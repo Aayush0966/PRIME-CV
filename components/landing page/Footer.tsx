@@ -1,8 +1,9 @@
 import React from 'react'
 import Image from 'next/image'
-import { Button } from '@/components/ui/button'
 import { Github, Linkedin, Mail, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
+import ShinyButton from '../ui/shiny-button'
+import { Button } from '../ui/button'
 
 function Footer() {
   return (

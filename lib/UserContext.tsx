@@ -7,7 +7,7 @@ interface CvData {
     firstName: string;
     lastName: string;
     jobTitle: string;
-    image: string;
+    imageUrl: string;
     about: string;
   };
   contact: {
@@ -64,7 +64,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
       firstName: '',
       lastName: '',
       jobTitle: '',
-      image: '',
+      imageUrl: '',
       about: ''
     },
     contact: {

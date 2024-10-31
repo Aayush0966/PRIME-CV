@@ -3,7 +3,7 @@ export interface CvData {
       firstName: string;
       lastName: string;
       jobTitle: string;
-      image: string;
+      imageUrl: string;
       about: string;
     };
     contact: {
@@ -49,7 +49,7 @@ export interface CvData {
       firstName: "Michael",
       lastName: "Anderson",
       jobTitle: "Marketing Manager",
-      image: "/avatar/avatar1.jpeg",
+      imageUrl: "/avatar/avatar1.jpeg",
       about: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     },
     contact: {
