@@ -24,6 +24,14 @@ const nextConfig: NextConfig = {
         hostname: 'res.cloudinary.com',
         protocol: 'https',
       },
+      {
+        hostname: 'lh3.googleusercontent.com',
+        protocol: 'https',
+      },
+      {
+        hostname: 'avatars.githubusercontent.com',
+        protocol: 'https',
+      },
     ],
   },
   headers: async () => [
