@@ -34,7 +34,7 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const file = e.target.files[0];
-      setImageFile(file); // Assuming you have this state defined
+      setImageFile(file); 
   
       const formData = new FormData();
       formData.append('image', file);

@@ -3,15 +3,16 @@ import { Mail, Lock, ArrowRight, FileText } from 'lucide-react';
 import SocialAuth from './SocialAuth';
 import FormField from './FormFields';
 import Form from 'next/form';
+import SubmitButton from './SubmitButton';
+import { signIn } from '@/auth';
+import { toast } from 'react-hot-toast';
+
 
 const SignInForm = () => {
+
   const handleSignIn = async (formData: FormData) => {
     'use server';
-    console.log({
-      email: formData.get('email'),
-      password: formData.get('password'),
-      remember: formData.get('remember-me'),
-    });
+    await signIn('credentials', formData);
   };
 
   return (
@@ -73,16 +74,7 @@ const SignInForm = () => {
             </div>
 
             <div className="space-y-4">
-              <button
-                type="submit"
-                className="relative w-full inline-flex items-center justify-center px-4 py-3 bg-primary hover:bg-primary/90 text-white rounded-xl transition-all duration-300 group overflow-hidden"
-              >
-                <span className="relative z-10 flex items-center">
-                  <span>Sign in</span>
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
-                </span>
-                <div className="absolute inset-0 -translate-y-full group-hover:translate-y-0 bg-gradient-to-b from-primary-dark to-primary transition-transform duration-300"></div>
-              </button>
+              <SubmitButton text="Sign In" pendingText="Signing In..." />
 
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">

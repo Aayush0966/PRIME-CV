@@ -1,21 +1,36 @@
 import Link from 'next/link';
-import { Mail, Lock, User, ArrowRight, FileText, Check } from 'lucide-react';
+import { Mail, Lock, User, FileText } from 'lucide-react';
 import SocialAuth from './SocialAuth';
 import FormField from './FormFields';
 import Form from 'next/form';
+import SubmitButton from './SubmitButton';
+import { auth } from '@/auth';
 
-const SignUpForm = () => {
+const SignUpForm = async() => {
+  const session = await auth();
+
   const handleSignUp = async (formData: FormData) => {
-    'use server';
-    // Handle sign up logic here
-    console.log({
-      name: formData.get('name'),
-      email: formData.get('email'),
-      password: formData.get('password'),
-      confirmPassword: formData.get('confirmPassword'),
-      terms: formData.get('terms'),
-    });
+    'use server'; 
+  
+    try {
+      const formObject = Object.fromEntries(formData.entries());
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/signup`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formObject),
+      });
+  
+      if (!res.ok) {
+        throw new Error('Signup failed');
+      }
+    } catch (error) {
+      console.log(error)
+    }
   };
+  
 
   return (
     <div className="flex-1 flex items-center justify-center p-8 bg-gray-50 dark:bg-gray-900">
@@ -41,7 +56,7 @@ const SignUpForm = () => {
               <FormField
                 label="Full Name"
                 type="text"
-                name="name"
+                name="fullName"
                 placeholder="John Doe"
                 icon={User}
               />
@@ -93,16 +108,7 @@ const SignUpForm = () => {
             </div>
 
             <div className="space-y-4">
-              <button
-                type="submit"
-                className="relative w-full inline-flex items-center justify-center px-4 py-3 bg-primary hover:bg-primary/90 text-white rounded-xl transition-all duration-300 group overflow-hidden"
-              >
-                <span className="relative z-10 flex items-center">
-                  <span>Create Account</span>
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
-                </span>
-                <div className="absolute inset-0 -translate-y-full group-hover:translate-y-0 bg-gradient-to-b from-primary-dark to-primary transition-transform duration-300"></div>
-              </button>
+              <SubmitButton text="Create Account" pendingText="Creating Account..." message={session?.message} />
 
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
