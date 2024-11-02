@@ -1,20 +1,20 @@
 import { ArrowRight, Trash2 } from 'lucide-react';
-import { useUser } from '@/lib/UserContext';
+import { useCvData } from '@/lib/CvDataContext';
 import { useState } from 'react';
 
 const EducationSection = ({changeMenu}: {changeMenu: (id: number) => void}) => {
-  const { user, updateUser } = useUser();
+  const {cvData, updateCvData} = useCvData();
 
   const removeEducation = (index: number) => {
-    const updatedEducation = user.education.filter((_, i) => i !== index);
-    updateUser({
+    const updatedEducation = cvData.education.filter((_, i) => i !== index);
+    updateCvData({
       education: updatedEducation
     });
   };
 
   const ExistingEducation = () => (
     <div className="space-y-4 mb-6">
-      {user.education.map((edu, index) => (
+      {cvData.education.map((edu, index) => (
         <div key={index} className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
           <div className="flex justify-between items-start">
             <div>
@@ -50,8 +50,8 @@ const EducationSection = ({changeMenu}: {changeMenu: (id: number) => void}) => {
       gpa: formData.get('gpa') as string,
     };
 
-    updateUser({
-      education: [...user.education, newEducation]
+    updateCvData({
+      education: [...cvData.education, newEducation]
     });
     
     changeMenu(3);
@@ -130,7 +130,7 @@ const EducationSection = ({changeMenu}: {changeMenu: (id: number) => void}) => {
         Add your educational background to showcase your academic achievements.
       </p>
 
-      {user.education.length > 0 && <ExistingEducation />}
+      {cvData.education.length > 0 && <ExistingEducation />}
       
       <div className="mt-6">
         <h2 className="text-xl font-semibold text-primary mb-4">Add New Education</h2>

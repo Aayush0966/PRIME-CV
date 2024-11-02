@@ -2,22 +2,23 @@ import mongoose from "mongoose";
 
 interface IUser extends mongoose.Document {
     _id: string;
-    fullName: string;
+    name: string;
     email: string;
-    password: string;
-    image: string;
-
+    password?: string;  
+    image?: string;
+    provider?: string;  
+    providerId?: string; 
 }
 
 const userSchema: mongoose.Schema<IUser> = new mongoose.Schema({
-    fullName: { type: String, required: true },
+    name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
-    password: { type: String, required: true },
+    password: { type: String, required: false }, 
     image: { type: String, required: false },
+    provider: { type: String, required: false }, 
+    providerId: { type: String, required: false }, 
 });
-
-
 
 const User = (mongoose.models?.User as mongoose.Model<IUser>) || mongoose.model<IUser>("User", userSchema);
 
-export default User; 
+export default User;

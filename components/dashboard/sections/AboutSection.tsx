@@ -1,12 +1,12 @@
 'use client'
 
-import { useUser } from "@/lib/UserContext";
 import { MoveRight } from "lucide-react";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
+import { useCvData } from "@/lib/CvDataContext";
 
 const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
-  const { user, updateUser } = useUser();
+  const {cvData, updateCvData} = useCvData();
   const [imageFile, setImageFile] = useState<File | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -14,17 +14,17 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
 
     if (name.includes('profile.')) {
       const field = name.split('.')[1];
-      updateUser({
+      updateCvData({
         profile: {
-          ...user.profile,
+          ...cvData.profile,
           [field]: value
         }
       });
     } else if (name.includes('contact.')) {
       const field = name.split('.')[1];
-      updateUser({
+      updateCvData({
         contact: {
-          ...user.contact,
+          ...cvData.contact,
           [field]: value
         }
       });
@@ -51,10 +51,10 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
         }
   
         const data = await response.json();
-        updateUser({
+        updateCvData({
           profile: {
-            ...user.profile,
-            imageUrl: data.imageUrl
+            ...cvData.profile,
+            imageUrl: data.image
           }
         });
         // Show success message
@@ -66,11 +66,11 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
       }
     }
   };
-  
+
   const handleRemoveImage = () => {
-    updateUser({
+    updateCvData({
       profile: {
-        ...user.profile,
+        ...cvData.profile,
         imageUrl: ''
       }
     });
@@ -101,10 +101,10 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
               {/* Profile Image Section */}
               <div className="flex flex-col items-center space-y-4">
                 <div className="relative w-32 h-32 rounded-full overflow-hidden border-2 border-primary">
-                  {user.profile.imageUrl ? (
+                  {cvData.profile.imageUrl ? (
                     <>
                       <img
-                        src={user.profile.imageUrl}
+                        src={cvData.profile.imageUrl}
                         alt="Profile"
                         className="w-full h-full object-cover"
                       />
@@ -152,7 +152,7 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                   <input
                     type="text"
                     name="profile.firstName"
-                    value={user.profile.firstName}
+                    value={cvData.profile.firstName}
                     onChange={handleChange}
                     className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
                     placeholder="John"
@@ -165,7 +165,7 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                   <input
                     type="text"
                     name="profile.lastName"
-                    value={user.profile.lastName}
+                    value={cvData.profile.lastName}
                     onChange={handleChange}
                     className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
                     placeholder="Doe"
@@ -178,7 +178,7 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                   <input
                     type="text"
                     name="profile.jobTitle"
-                    value={user.profile.jobTitle}
+                    value={cvData.profile.jobTitle}
                     onChange={handleChange}
                     className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
                     placeholder="Software Engineer"
@@ -196,7 +196,7 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                 <input
                   type="email"
                   name="contact.email"
-                  value={user.contact.email}
+                  value={cvData.contact.email}
                   onChange={handleChange}
                   className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
                   placeholder="john@example.com"
@@ -209,7 +209,7 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                 <input
                   type="tel"
                   name="contact.phone"
-                  value={user.contact.phone}
+                  value={cvData.contact.phone}
                   onChange={handleChange}
                   className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
                   placeholder="+1 234 567 890"
@@ -222,7 +222,7 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                 <input
                   type="text"
                   name="contact.address"
-                  value={user.contact.address}
+                  value={cvData.contact.address}
                   onChange={handleChange}
                   className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
                   placeholder="City, Country"
@@ -235,7 +235,7 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                 <textarea
                   name="profile.about"
                   rows={4}
-                  value={user.profile.about}
+                  value={cvData.profile.about}
                   onChange={handleChange}
                   className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary resize-y min-h-[100px]"
                   placeholder="Write a brief professional summary..."
@@ -248,7 +248,7 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                 <textarea
                   name="profile.philosophy"
                   rows={4}
-                  value={user.profile.philosophy}
+                  value={cvData.profile.philosophy}
                   onChange={handleChange}
                   className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary resize-y min-h-[100px]"
                   placeholder="Write a brief professional philosophy..."

@@ -1,4 +1,4 @@
-import DashboardHeader from '@/components/dashboard/Navbar';
+import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import Dashboard from '@/components/dashboard/Dashboard'; // Import the new Dashboard component
 import CvBox from '@/components/dashboard/CvBox'; // Import CvBox
 

@@ -10,7 +10,6 @@ import ExperienceSection from './sections/ExperienceSection';
 import ProjectSection from './sections/ProjectSection';
 import AchievementSection from './sections/ReferenceSection';
 import SkillSection from './sections/SkillSection';
-import { useTemplate } from '@/lib/TemplateContext';
 import { toast } from 'react-hot-toast';
 import DevelopersCv from '../CV/DevelopersCv';
 import ProfessionalClassic from '../CV/ModernCv';
@@ -18,18 +17,28 @@ import MinimalistCv from '../CV/MinimalistCv';
 import ShinyButton from '../ui/shiny-button';
 import { handleDownload } from '@/lib/utils';
 import CreativeCv from '../CV/CreativeCv';
+import { useCvData } from '@/lib/CvDataContext';
 import { useUser } from '@/lib/UserContext';
+import { useSession } from 'next-auth/react';
 
 const Dashboard = () => {
-  const [activeMenu, setActiveMenu] = useState(0); // State to manage active menu item
-  const {template} = useTemplate();
-  const {user} = useUser();
+  const [activeMenu, setActiveMenu] = useState(0); 
+  const {selectedTemplate} = useUser();
+  const {cvData} = useCvData();
   const [showPreview, setShowPreview] = useState(false);
   const cvRef = useRef<HTMLDivElement>(null);
+  const { data: session } = useSession(); 
+  const { setUser } = useUser();
+
+  useEffect(() => {
+    if (session) {
+      setUser(session.user);  
+    }
+  }, [session]);
 
   // Add effect to show toast when template is selected
   useEffect(() => {
-    if (template) {
+    if (selectedTemplate) {
       toast.success('Template selected! Now let\'s fill in your details.', {
         duration: 3000,
         position: 'bottom-right',
@@ -41,7 +50,7 @@ const Dashboard = () => {
       
       setActiveMenu(1);
     }
-  }, [template]);
+  }, [selectedTemplate]);
 
   // Function to render the selected component based on active menu
   const renderSelectedComponent = () => {
@@ -68,15 +77,15 @@ const Dashboard = () => {
 
   // Function to render the selected CV template
   const renderCvTemplate = () => {
-    switch (template) {
+    switch (selectedTemplate) {
       case 1:
-        return <DevelopersCv ref={cvRef} cvData={user}/>;
+        return <DevelopersCv ref={cvRef} cvData={cvData}/>;
       case 2:
-        return <ProfessionalClassic ref={cvRef} cvData={user}/>;
+        return <ProfessionalClassic ref={cvRef} cvData={cvData}/>;
       case 3:
-          return <MinimalistCv ref={cvRef} cvData={user} />;
+          return <MinimalistCv ref={cvRef} cvData={cvData} />;
       case 4:
-        return <CreativeCv ref={cvRef} cvData={user} />;
+        return <CreativeCv ref={cvRef} cvData={cvData} />;
       default:
         return null;
     }
@@ -91,7 +100,7 @@ const Dashboard = () => {
         </div>
 
         {/* Preview button (only visible below xl breakpoint) */}
-        {template !== 0 && (
+        {selectedTemplate !== 0 && (
           <button
             onClick={() => setShowPreview(true)}
             className="fixed bottom-4 right-4 xl:hidden bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg hover:bg-blue-700"

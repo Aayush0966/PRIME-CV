@@ -1,43 +1,43 @@
 'use client'
 
 import React, { useRef } from 'react';
-import { useTemplate } from '@/lib/TemplateContext';
 import DevelopersCv from '../CV/DevelopersCv';
 import ModernCv from '../CV/ModernCv';
 import MinimalistCv from '../CV/MinimalistCv';
 import ShinyButton from '../ui/shiny-button';
 import { handleDownload } from '@/lib/utils';
-import { useUser } from '@/lib/UserContext';
+import { useCvData } from '@/lib/CvDataContext';
 import CreativeCv from '../CV/CreativeCv';
+import { useUser } from '@/lib/UserContext';
 const CvBox = () => {
-  const { preview, template } = useTemplate();
-  const {user} = useUser();
+  const { preview, selectedTemplate } = useUser();
+  const {cvData} = useCvData();
   const cvRef = useRef<HTMLDivElement>(null);
 
   
 
   const renderTemplate = () => {
-    if (preview === 0 && template !== 0) {
-      switch (template) {
+    if (preview === 0 && selectedTemplate !== 0) {
+      switch (selectedTemplate) {
         case 1:
-          return <DevelopersCv ref={cvRef} cvData={user} />;
+          return <DevelopersCv ref={cvRef} cvData={cvData} />;
         case 2:
-          return <ModernCv ref={cvRef} cvData={user} />;
+          return <ModernCv ref={cvRef} cvData={cvData} />;
         case 3:
-          return <MinimalistCv ref={cvRef} cvData={user} />;
+          return <MinimalistCv ref={cvRef} cvData={cvData} />;
         case 4:
-          return <CreativeCv ref={cvRef} cvData={user} />;  
+          return <CreativeCv ref={cvRef} cvData={cvData} />;  
       }
     }
     switch (preview) {
       case 1:
-        return <DevelopersCv cvData={user} />;
+        return <DevelopersCv cvData={cvData} />;
       case 2:
-        return <ModernCv cvData={user} />;
+        return <ModernCv cvData={cvData} />;
       case 3:
-        return <MinimalistCv cvData={user} />;
+        return <MinimalistCv cvData={cvData} />;
       case 4:
-        return <CreativeCv cvData={user} />;
+        return <CreativeCv cvData={cvData} />;
       default:
         return <div>Select a template to preview.</div>;
     }

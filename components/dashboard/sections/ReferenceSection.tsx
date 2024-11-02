@@ -1,5 +1,5 @@
 import { Plus, Trash2, Phone, Mail, Building } from 'lucide-react';
-import { useUser } from '@/lib/UserContext';
+import { useCvData } from '@/lib/CvDataContext';
 import { useState } from 'react';
 
 const ReferenceForm = ({ reference, onChange }: {
@@ -74,7 +74,7 @@ const ReferenceForm = ({ reference, onChange }: {
 );
 
 const ReferenceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
-  const { user, updateUser } = useUser();
+  const { cvData, updateCvData } = useCvData();
   const [currentReference, setCurrentReference] = useState({
     name: '',
     position: '',
@@ -91,8 +91,8 @@ const ReferenceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) 
 
   const handleAdd = () => {
     if (currentReference.name && currentReference.position) {
-      const updatedReferences = [...user.references, currentReference];
-      updateUser({ references: updatedReferences });
+      const updatedReferences = [...cvData.references, currentReference];
+      updateCvData({ references: updatedReferences });
       setCurrentReference({
         name: '',
         position: '',
@@ -103,8 +103,8 @@ const ReferenceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) 
   };
 
   const handleRemove = (index: number) => {
-    const updatedReferences = user.references.filter((_, i) => i !== index);
-    updateUser({ references: updatedReferences });
+    const updatedReferences = cvData.references.filter((_, i) => i !== index);
+    updateCvData({ references: updatedReferences });
   };
 
   return (
@@ -117,11 +117,11 @@ const ReferenceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) 
       </p>
 
       {/* Display existing references */}
-      {user.references.length > 0 && (
+      {cvData.references.length > 0 && (
         <div className="mb-8">
           <h2 className="text-xl font-semibold text-primary mb-4">Current References</h2>
           <div className="space-y-4">
-            {user.references.map((ref, index) => (
+            {cvData.references.map((ref, index) => (
               <div 
                 key={index} 
                 className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800 transition-all hover:border-primary/50"
