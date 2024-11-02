@@ -34,7 +34,7 @@ const SettingsLayout = ({userData}: { userData: User}) => {
       case 'notifications':
         return <NotificationSettings />;
       case 'account':
-        return userData?.provider === "credentials" ? <AccountSettings /> : null;
+        return userData?.provider === "credentials" ? session ? <AccountSettings session={session} /> : null : null;
       default:
         return (
           <div className="text-center text-gray-500 dark:text-gray-400">
