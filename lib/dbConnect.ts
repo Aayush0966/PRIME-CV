@@ -1,5 +1,4 @@
 import User from "@/models/userModel";
-import { comparePasswords } from "@/utils/password";
 import mongoose from "mongoose";
 
 const connectDB = async () => {
@@ -30,4 +29,10 @@ const getUserFromDb = async (email: string) => {
     return user;
 }
 
-export { connectDB, getUserFromDb };
+const createUserInDb = async (user: typeof User) => {
+    await connectDB();
+    const newUser = await User.create(user);
+    return newUser;
+}
+
+export { connectDB, getUserFromDb, createUserInDb };

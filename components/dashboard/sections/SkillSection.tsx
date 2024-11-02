@@ -1,34 +1,34 @@
 import { Plus, X, MoveRight } from 'lucide-react';
-import { useUser } from '@/lib/UserContext';
+import { useCvData } from '@/lib/CvDataContext';
 
 const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
-  const { user, updateUser } = useUser();
+  const { cvData, updateCvData } = useCvData();
 
   const handleAddHardSkill = (hardSkill: string) => {
     if (hardSkill.trim()) {
-      updateUser({
-        hardSkills: [...(user.hardSkills || []), hardSkill.trim()]
+      updateCvData({
+        hardSkills: [...(cvData.hardSkills || []), hardSkill.trim()]
       });
     }
   };
 
   const handleRemoveHardSkill = (hardSkillToRemove: string) => {
-    updateUser({
-      hardSkills: user.hardSkills.filter(skill => skill !== hardSkillToRemove)
+    updateCvData({
+      hardSkills: cvData.hardSkills.filter(skill => skill !== hardSkillToRemove)
     });
   };
 
   const handleAddSoftSkill = (softSkill: string) => {
     if (softSkill.trim()) {
-      updateUser({
-        softSkills: [...(user.softSkills || []), softSkill.trim()]
+      updateCvData({
+        softSkills: [...(cvData.softSkills || []), softSkill.trim()]
       });
     }
   };
 
   const handleRemoveSoftSkill = (softSkillToRemove: string) => {
-    updateUser({
-      softSkills: user.softSkills.filter(skill => skill !== softSkillToRemove)
+    updateCvData({
+      softSkills: cvData.softSkills.filter(skill => skill !== softSkillToRemove)
     });
   };
 
@@ -58,11 +58,11 @@ const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
       </p>
 
       {/* Existing Hard Skills */}
-      {user.hardSkills?.length > 0 && (
+      {cvData.hardSkills?.length > 0 && (
         <div className="mb-8 p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
           <h2 className="text-lg font-semibold text-primary mb-3">Hard Skills</h2>
           <div className="flex flex-wrap gap-2">
-            {user.hardSkills.map((skill, index) => (
+            {cvData.hardSkills.map((skill, index) => (
               <div
                 key={index}
                 className="flex items-center px-3 py-1.5 rounded-full transition-all hover:bg-primary/20 dark:hover:bg-primary/30"
@@ -84,11 +84,11 @@ const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
       )}
 
       {/* Existing Soft Skills */}
-      {user.softSkills?.length > 0 && (
+      {cvData.softSkills?.length > 0 && (
         <div className="mb-8 p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
           <h2 className="text-lg font-semibold text-primary mb-3">Soft Skills</h2>
           <div className="flex flex-wrap gap-2">
-            {user.softSkills.map((skill, index) => (
+            {cvData.softSkills.map((skill, index) => (
               <div
                 key={index}
                 className="flex items-center px-3 py-1.5 rounded-full transition-all hover:bg-primary/20 dark:hover:bg-primary/30"

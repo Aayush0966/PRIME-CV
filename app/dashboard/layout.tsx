@@ -1,7 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
-import { TemplateProvider } from '@/lib/TemplateContext';
 import { UserProvider } from '@/lib/UserContext';
+import { CvDataProvider } from '@/lib/CvDataContext';
+import { SessionProvider } from 'next-auth/react';
 
 export const metadata: Metadata = {
   title: 'Dashboard',
@@ -14,10 +15,12 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
-    <TemplateProvider>
-      <UserProvider>
-        {children}
-      </UserProvider>
-    </TemplateProvider>
+      <CvDataProvider>
+        <SessionProvider>
+          <UserProvider>
+            {children}
+          </UserProvider>
+        </SessionProvider>
+      </CvDataProvider>
   );
 }

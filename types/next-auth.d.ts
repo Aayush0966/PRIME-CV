@@ -4,9 +4,9 @@ import NextAuth from "next-auth";
 declare module "next-auth" {
   interface Session {
     user: {
+      _id: string;
       id: string;
       name: string;
-      fullName: string;
       image: string;
       email: string;
     };
@@ -16,8 +16,8 @@ declare module "next-auth" {
   interface User {
     id: string;
     name: string;
-    fullName: string;
     image: string;
+    _id: string;
     email: string;
   }
 }

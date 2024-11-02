@@ -8,7 +8,7 @@ import { auth, signOut } from '@/auth';
 const DashboardHeader = async () => {
 
    const session = await auth();
-   console.log(session)
+
 
   return (
     <header className="border-b border-background/10 bg-background dark:bg-darkBackground shadow-sm dark:shadow-lg">
@@ -26,7 +26,7 @@ const DashboardHeader = async () => {
           </div>
           <div className="flex flex-col">
             <h1 className="text-xl md:text-2xl font-bold text-secondary dark:text-background">Dashboard</h1>
-            <p className="text-xs md:text-sm text-secondaryText dark:text-background/70">Welcome back, {session?.user?.fullName || session?.user?.name}</p>
+            <p className="text-xs md:text-sm text-secondaryText dark:text-background/70">Welcome back, {session?.user?.name}</p>
           </div>
         </div>
 
@@ -43,7 +43,7 @@ const DashboardHeader = async () => {
             }
             </div>
             <div className="flex flex-col text-left mr-2">
-              <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{session?.user?.fullName || session?.user?.name}</span>
+              <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{session?.user?.name}</span>
               <span className="text-xs text-gray-500 dark:text-gray-400">Administrator</span>
             </div>
             <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-300" />

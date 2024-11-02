@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { MoveRight, Trash2 } from 'lucide-react';
-import { useUser } from '@/lib/UserContext';
+import { useCvData } from '@/lib/CvDataContext';
 
 const ExperienceForm = ({ formData, onChange }: { 
   formData: { company: string; period: string; title: string; achievements: string[] },
@@ -71,7 +71,7 @@ const ExperienceForm = ({ formData, onChange }: {
 );
 
 const ExperienceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
-  const { user, updateUser } = useUser();
+  const { cvData, updateCvData } = useCvData();
   const [formData, setFormData] = useState({ 
     company: '', 
     period: '', 
@@ -87,21 +87,21 @@ const ExperienceSection = ({ changeMenu }: { changeMenu: (id: number) => void })
   };
 
   const handleAdd = () => {
-    const updatedExperience = [...(user.experience || []), formData];
-    updateUser({ experience: updatedExperience });
+    const updatedExperience = [...(cvData.experience || []), formData];
+    updateCvData({ experience: updatedExperience });
     // Reset form after adding
     setFormData({ company: '', period: '', title: '', achievements: [] });
   };
 
   const removeExperience = (index: number) => {
-    const updatedExperience = user.experience.filter((_, i) => i !== index);
-    updateUser({ experience: updatedExperience });
+    const updatedExperience = cvData.experience.filter((_, i) => i !== index);
+    updateCvData({ experience: updatedExperience });
   };
 
   // Add this new component to display existing experience
   const ExistingExperience = () => (
     <div className="space-y-4 mb-6">
-      {user.experience.map((exp, index) => (
+      {cvData.experience.map((exp, index) => (
         <div key={index} className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
           <div className="flex justify-between items-start">
             <div className="flex-1">
@@ -140,7 +140,7 @@ const ExperienceSection = ({ changeMenu }: { changeMenu: (id: number) => void })
         Add your professional experience to showcase your career journey.
       </p>
 
-      {user.experience?.length > 0 && <ExistingExperience />}
+      {cvData.experience?.length > 0 && <ExistingExperience />}
 
       <div className="mt-6">
         <h2 className="text-xl font-semibold text-primary mb-4">Add New Experience</h2>

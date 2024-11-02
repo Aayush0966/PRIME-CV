@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Plus,  MoveRight, Trash2 } from 'lucide-react';
-import { useUser } from '@/lib/UserContext';
+import { useCvData } from '@/lib/CvDataContext';
 
 const ProjectForm = ({ formData, onChange }: {
   formData: {
@@ -106,7 +106,7 @@ const ProjectForm = ({ formData, onChange }: {
 );
 
 const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
-  const { user, updateUser } = useUser();
+  const { cvData, updateCvData } = useCvData();
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -124,8 +124,8 @@ const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) =>
   };
 
   const handleAdd = () => {
-    const updatedProjects = [...(user.projects || []), formData];
-    updateUser({ projects: updatedProjects });
+    const updatedProjects = [...(cvData.projects || []), formData];
+    updateCvData({ projects: updatedProjects });
     // Reset form after adding
     setFormData({
       title: '',
@@ -138,14 +138,14 @@ const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) =>
   };
 
   const removeProject = (index: number) => {
-    const updatedProjects = user.projects.filter((_, i) => i !== index);
-    updateUser({ projects: updatedProjects });
+    const updatedProjects = cvData.projects.filter((_, i) => i !== index);
+    updateCvData({ projects: updatedProjects });
   };
 
   // Add this new component to display existing projects
   const ExistingProjects = () => (
     <div className="space-y-4 mb-6">
-      {user.projects.map((project, index) => (
+      {cvData.projects.map((project, index) => (
         <div key={index} className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
           <div className="flex justify-between items-start">
             <div className="flex-1 pr-4">
@@ -192,7 +192,7 @@ const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) =>
         Showcase your best projects and highlight your technical skills.
       </p>
 
-      {user.projects?.length > 0 && <ExistingProjects />}
+      {cvData.projects?.length > 0 && <ExistingProjects />}
 
       <div className="mt-6">
         <h2 className="text-xl font-semibold text-primary mb-4">Add New Project</h2>

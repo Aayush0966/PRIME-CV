@@ -6,10 +6,10 @@ export async function POST(request: Request) {
   try {
     await connectDB();
     const formData = await request.json()
-    const { fullName, email, password } = formData
+    const { name, email, password } = formData
 
     // Validate required fields
-    if (!fullName || !email || !password) {
+    if (!name || !email || !password) {
       return NextResponse.json(
         { error: 'All fields are required' },
         { status: 400 }
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
 
     // Create new user
     await User.create({
-      fullName,
+      name,
       email,
       password: hashedPassword
     })

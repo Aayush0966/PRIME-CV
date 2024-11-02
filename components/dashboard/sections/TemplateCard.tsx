@@ -2,8 +2,8 @@
 
 import React from 'react'
 import Image from 'next/image'
-import { Eye, Layout, X } from 'lucide-react'
-import { useTemplate } from '@/lib/TemplateContext'
+import { Eye, Layout, X, Check } from 'lucide-react'
+import { useUser } from '@/lib/UserContext'
 
 interface Template {
   id: number;
@@ -12,8 +12,10 @@ interface Template {
 }
 
 function TemplateCard({ template }: { template: Template}) {
-  const { setPreview, setTemplate } = useTemplate();
+  const { setPreview, setSelectedTemplate, selectedTemplate } = useUser();
   const [showMobilePreview, setShowMobilePreview] = React.useState(false);
+
+  const isSelected = selectedTemplate === template.id;
 
   const handlePreview = (id: number) => {
     if (window.innerWidth < 1280) {
@@ -24,14 +26,26 @@ function TemplateCard({ template }: { template: Template}) {
   }
 
   const handleSelect = (id: number) => {
-    setTemplate(id)
-    localStorage.setItem('template', id.toString());
-    setPreview(0)
+    if (isSelected) {
+      setSelectedTemplate(0);
+      localStorage.removeItem('template');
+    } else {
+      setSelectedTemplate(id);
+      localStorage.setItem('template', id.toString());
+    }
+    setPreview(0);
   }
 
   return (
     <>
-      <div className="group relative bg-transparent space-y-3">
+      <div className={`group relative bg-transparent space-y-3 ${isSelected ? 'ring-4 ring-blue-500 rounded-xl' : ''}`}>
+        {/* Selected Badge */}
+        {isSelected && (
+          <div className="absolute -top-2 -right-2 z-10 bg-blue-500 text-white rounded-full p-1.5">
+            <Check className="w-4 h-4" />
+          </div>
+        )}
+
         {/* Template Image Container */}
         <div className="relative aspect-[3/4] sm:aspect-[4/5] overflow-hidden rounded-xl">
           <Image
@@ -54,10 +68,14 @@ function TemplateCard({ template }: { template: Template}) {
               </button>
               <button
                 onClick={() => handleSelect(template.id)}
-                className="min-w-[140px] sm:min-w-40 bg-blue-500/90 backdrop-blur-sm hover:bg-blue-500 text-white px-6 sm:px-5 py-3 sm:py-2 rounded-md text-base sm:text-sm font-medium transition-all duration-200 flex items-center justify-center gap-3 sm:gap-2"
+                className={`min-w-[140px] sm:min-w-40 ${
+                  isSelected 
+                    ? 'bg-red-500/90 hover:bg-red-500' 
+                    : 'bg-blue-500/90 hover:bg-blue-500'
+                } backdrop-blur-sm text-white px-6 sm:px-5 py-3 sm:py-2 rounded-md text-base sm:text-sm font-medium transition-all duration-200 flex items-center justify-center gap-3 sm:gap-2`}
               >
                 <Layout className="w-5 h-5 sm:w-4 sm:h-4" />
-                <span className="hidden sm:inline">Use Template</span>
+                <span className="hidden sm:inline">{isSelected ? 'Remove' : 'Use Template'}</span>
               </button>
             </div>
           </div>
