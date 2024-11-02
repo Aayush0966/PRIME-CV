@@ -2,6 +2,7 @@
 
 import { connectDB } from "@/lib/dbConnect";
 import User from "@/models/userModel";
+import { comparePasswords, saltAndHashPassword } from "@/utils/password";
 
 
 export async function getUser(id: string) {
@@ -42,3 +43,30 @@ export async function updateProfile(formData: FormData, id: string) {
     return { success: false, error: 'Failed to update profile' };
   }
 } 
+
+export async function updatePassword(currentPassword: string, newPassword: string, id: string) {
+  await connectDB();
+  const user = await User.findById(id);
+  if (!user) {
+    return { success: false, error: 'User not found' };
+  }
+
+  const isMatch = await comparePasswords(currentPassword, user.password as string);
+  if (!isMatch) {
+    return { success: false, error: 'Incorrect current password' };
+  }
+  const hashedPassword = await saltAndHashPassword(newPassword);   
+  user.password = hashedPassword;
+  await user.save({validateBeforeSave: false});
+  return { success: true };
+}
+
+export async function deleteAccount(id: string) {
+  await connectDB();
+  const user = await User.findById(id);
+  if (!user) {
+    return { success: false, error: 'User not found' };
+  }
+  await user.deleteOne();
+  return { success: true };
+}
