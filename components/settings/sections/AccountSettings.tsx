@@ -1,4 +1,7 @@
-export default function AccountSettings() {
+import { auth } from "@/auth";
+
+  export default function AccountSettings() {  
+
   return (
     <div className="space-y-8">
       <div className="space-y-2">
@@ -40,18 +43,6 @@ export default function AccountSettings() {
           </div>
         </div>
 
-        <div className="p-6 bg-white dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-primary/50 transition-colors">
-          <h3 className="text-lg font-semibold text-secondary dark:text-white mb-4">Language Preferences</h3>
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-secondary dark:text-gray-300">Select Language</label>
-            <select className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/50 focus:border-primary dark:focus:border-primary outline-none transition-colors">
-              <option value="en-US">English (US)</option>
-              <option value="es">Spanish</option>
-              <option value="fr">French</option>
-              <option value="de">German</option>
-            </select>
-          </div>
-        </div>
 
         <div className="p-6 bg-white dark:bg-gray-800/50 rounded-2xl border border-red-200 dark:border-red-900/50 hover:border-red-300 dark:hover:border-red-800/50 transition-colors">
           <h3 className="text-lg font-semibold text-red-600 dark:text-red-500 mb-2">Danger Zone</h3>

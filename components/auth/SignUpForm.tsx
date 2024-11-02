@@ -56,7 +56,7 @@ const SignUpForm = async() => {
               <FormField
                 label="Full Name"
                 type="text"
-                name="fullName"
+                name="name"
                 placeholder="John Doe"
                 icon={User}
               />

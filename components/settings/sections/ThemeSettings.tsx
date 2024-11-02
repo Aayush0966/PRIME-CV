@@ -51,24 +51,6 @@ export default function ThemeSettings() {
             </label>
           </div>
         </div>
-
-        <div className="space-y-4">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
-            Color Scheme
-          </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {['Orange', 'Blue', 'Green', 'Purple'].map((color) => (
-              <label key={color} className="relative group cursor-pointer">
-                <input type="radio" name="color" className="peer sr-only" />
-                <div className="p-4 rounded-xl border-2 border-gray-200 dark:border-gray-800 hover:border-primary dark:hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 dark:peer-checked:bg-primary/10 transition-all text-center">
-                  <span className="font-medium text-gray-900 dark:text-gray-50">
-                    {color}
-                  </span>
-                </div>
-              </label>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   )

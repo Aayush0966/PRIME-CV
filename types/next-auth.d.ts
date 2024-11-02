@@ -9,6 +9,7 @@ declare module "next-auth" {
       name: string;
       image: string;
       email: string;
+      provider?: string;
     };
     message?: string;
   }
@@ -19,5 +20,6 @@ declare module "next-auth" {
     image: string;
     _id: string;
     email: string;
+    provider?: string;
   }
 }

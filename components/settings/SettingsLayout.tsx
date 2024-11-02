@@ -4,21 +4,57 @@ import ProfileSettings from './sections/ProfileSettings'
 import ThemeSettings from './sections/ThemeSettings'
 import NotificationSettings from './sections/NotificationSettings'
 import AccountSettings from './sections/AccountSettings'
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useSession } from 'next-auth/react'
+import { Session, User } from 'next-auth'
+import { toast } from 'react-hot-toast'
 
-const SettingsLayout = () => {
+const SettingsLayout = ({userData}: { userData: User}) => {
   const [activeSection, setActiveSection] = useState('profile')
   const router = useRouter()
+  const searchParams = useSearchParams();
+  const successMessage = searchParams.get('success');
+  const {data: session} = useSession();
+
 
   const menuItems = [
     { id: 'profile', label: 'Profile', icon: '👤', component: ProfileSettings },
     { id: 'theme', label: 'Theme', icon: '🎨', component: ThemeSettings },
     { id: 'notifications', label: 'Notifications', icon: '🔔', component: NotificationSettings },
-    { id: 'account', label: 'Account', icon: '⚙️', component: AccountSettings },
+    ...(userData.provider === "credentials" ? [{ id: 'account', label: 'Account', icon: '⚙️', component: AccountSettings }] : []),
   ]
 
-  const ActiveComponent = menuItems.find(item => item.id === activeSection)?.component
+  const getActiveComponent = () => {
+    switch (activeSection) {
+      case 'profile':
+        return session ? <ProfileSettings userData={userData} session={session} /> : null;
+      case 'theme':
+        return <ThemeSettings />;
+      case 'notifications':
+        return <NotificationSettings />;
+      case 'account':
+        return userData?.provider === "credentials" ? <AccountSettings /> : null;
+      default:
+        return (
+          <div className="text-center text-gray-500 dark:text-gray-400">
+            Select a section to view settings
+          </div>
+        );
+    }
+  }
+
+  useEffect(() => {
+    let toastId: string | undefined;
+    if (successMessage) {
+      toastId = toast.success(successMessage);
+    }
+    return () => {
+      if (toastId) {
+        toast.dismiss(toastId);
+      }
+    };
+  }, [successMessage]);
 
   return (
     <div className="min-h-screen bg-background dark:bg-darkBackground transition-colors duration-300">
@@ -69,13 +105,7 @@ const SettingsLayout = () => {
             <div className="lg:col-span-9 px-4 sm:px-8 py-6 lg:py-8 bg-white dark:bg-secondary border-t lg:border-t-0 lg:border-l border-gray-200 dark:border-gray-700">
               <div className="max-w-4xl mx-auto">
                 <div className="bg-gray-50 dark:bg-gray-800/30 rounded-2xl p-6 shadow-sm">
-                  {ActiveComponent ? (
-                    <ActiveComponent />
-                  ) : (
-                    <div className="text-center text-gray-500 dark:text-gray-400">
-                      Select a section to view settings
-                    </div>
-                  )}
+                  {getActiveComponent()}
                 </div>
               </div>
             </div>

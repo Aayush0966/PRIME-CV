@@ -5,14 +5,25 @@ import FormField from './FormFields';
 import Form from 'next/form';
 import SubmitButton from './SubmitButton';
 import { signIn } from '@/auth';
-import { toast } from 'react-hot-toast';
 
 
 const SignInForm = () => {
 
   const handleSignIn = async (formData: FormData) => {
     'use server';
-    await signIn('credentials', formData);
+    
+    try {
+      const result = await signIn('credentials', {
+        ...Object.fromEntries(formData),
+        redirect: false
+      });
+      
+      if (result?.error) {
+        throw new Error('Invalid credentials');
+      }
+    } catch (error) {
+      throw new Error('Failed to sign in');
+    }
   };
 
   return (
