@@ -3,11 +3,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { User, ChevronDown } from 'lucide-react';
 import { auth, signOut } from '@/auth';
+import { getUserFromDb } from '@/lib/dbConnect';
 
 
 const DashboardHeader = async () => {
 
    const session = await auth();
+   const userData = await getUserFromDb(session?.user?.email ?? '')
+   console.log(userData)
 
 
   return (
@@ -26,7 +29,7 @@ const DashboardHeader = async () => {
           </div>
           <div className="flex flex-col">
             <h1 className="text-xl md:text-2xl font-bold text-secondary dark:text-background">Dashboard</h1>
-            <p className="text-xs md:text-sm text-secondaryText dark:text-background/70">Welcome back, {session?.user?.name}</p>
+            <p className="text-xs md:text-sm text-secondaryText dark:text-background/70">Welcome back, {userData?.name}</p>
           </div>
         </div>
 
@@ -43,8 +46,8 @@ const DashboardHeader = async () => {
             }
             </div>
             <div className="flex flex-col text-left mr-2">
-              <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{session?.user?.name}</span>
-              <span className="text-xs text-gray-500 dark:text-gray-400">Administrator</span>
+              <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{userData?.name}</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400">{userData?.email}</span>
             </div>
             <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-300" />
           </button>

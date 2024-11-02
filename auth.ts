@@ -2,7 +2,7 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import GithubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
-import { createUserInDb, getUserFromDb } from "./lib/dbConnect";
+import { createUserInDb, getUserFromDb, updateUserInDb } from "./lib/dbConnect";
 import { comparePasswords } from "@/utils/password";
 import IUser from "./models/userModel";
 
@@ -17,22 +17,36 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           };
 
           const user = await getUserFromDb(email);
+          
+          console.log('Auth attempt for email:', email);
+          console.log('User found:', !!user);
 
           if (!user) {
+            console.log('No user found with this email');
             return null;
           }
 
           const isValidPassword = await comparePasswords(
             password,
-            user.password ?? ''
+            user.password as string
           );
+          
 
           if (!isValidPassword) {
+            console.log('Invalid password');
             return null;
           }
-          return { ...user, name: user.name };
+        
+
+          // Make sure we're returning the expected user shape
+          return {
+            id: user._id.toString(),
+            email: user.email,
+            name: user.name,
+            _id: user._id.toString()
+          };
         } catch (error) {
-          console.error("Auth error:", error);
+          console.error("Detailed auth error:", error);
           return null;
         }
       }
@@ -56,14 +70,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   callbacks: {
     async signIn({ user, account, profile }) {
-     
-     const existingUser = await getUserFromDb(user?.email ?? '');
+      const existingUser = await getUserFromDb(user?.email ?? '');
       user._id = existingUser?._id ?? user._id;
 
       if (!existingUser) {
-        // Create the user in your DB if they do not exist
         try {
-          const newUser = await createUserInDb(user as unknown as typeof IUser);
+          const newUser = await createUserInDb({
+            ...user,
+            provider: account?.provider || 'credentials'
+          } as unknown as typeof IUser);
           user._id = newUser._id;
           return true;
         } catch (error) {
@@ -71,6 +86,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return false;
         }
       } else {
+        if (!existingUser.provider) {
+          try {
+            await updateUserInDb(existingUser._id, {
+              provider: account?.provider || 'credentials'
+            } as Partial<typeof IUser>);
+          } catch (error) {
+            console.error('Error updating user provider:', error);
+          }
+        }
         return true;
       }
     },

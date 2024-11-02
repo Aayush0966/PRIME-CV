@@ -35,4 +35,14 @@ const createUserInDb = async (user: typeof User) => {
     return newUser;
 }
 
-export { connectDB, getUserFromDb, createUserInDb };
+const updateUserInDb = async (id: string, updates: Partial<typeof User>) => {
+    await connectDB();
+    const updatedUser = await User.findByIdAndUpdate(
+        id, 
+        { $set: updates },
+        { new: true }
+    );
+    return updatedUser;
+}
+
+export { connectDB, getUserFromDb, createUserInDb, updateUserInDb };

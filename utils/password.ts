@@ -19,5 +19,6 @@ export async function saltAndHashPassword(password: string): Promise<string> {
  * @returns Boolean indicating if the passwords match
  */
 export async function comparePasswords(password: string, hash: string): Promise<boolean> {
+  console.log('Comparing passwords:', password, hash);
   return bcrypt.compare(password, hash)
 } 
