@@ -10,7 +10,7 @@ export default function NotificationSettings() {
       )
     },
     {
-      title: 'Email Notifications',
+      title: 'Email Notifications', 
       description: 'Receive email updates about your account activity',
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -30,39 +30,39 @@ export default function NotificationSettings() {
   ]
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-2">
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-50">
+    <div className="space-y-10">
+      <div className="space-y-3">
+        <h2 className="text-3xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent dark:from-white dark:to-primary-300">
           Notification Settings
         </h2>
-        <p className="text-muted-foreground dark:text-gray-400">
+        <p className="text-secondaryText dark:text-gray-400 text-lg">
           Manage how you receive notifications
         </p>
       </div>
 
-      <div className="space-y-4">
+      <div className="grid gap-6">
         {notifications.map((item, index) => (
           <div 
             key={index} 
-            className="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-200"
+            className="p-8 bg-white dark:bg-gray-800/50 rounded-3xl border-2 border-gray-100 dark:border-gray-700 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-primary/10 dark:bg-primary/20 rounded-xl text-primary dark:text-primary">
+            <div className="flex items-center justify-between gap-8">
+              <div className="flex items-center gap-6">
+                <div className="p-4 bg-primary/10 dark:bg-primary/20 rounded-xl text-primary dark:text-primary-400">
                   {item.icon}
                 </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 dark:text-gray-50">
+                <div className="space-y-1">
+                  <h3 className="text-xl font-semibold text-secondary dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground dark:text-gray-400">
+                  <p className="text-base text-secondaryText dark:text-gray-400">
                     {item.description}
                   </p>
                 </div>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" className="sr-only peer" />
-                <div className="w-14 h-7 bg-gray-200 dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+                <div className="w-16 h-8 bg-gray-200 dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
               </label>
             </div>
           </div>

@@ -21,6 +21,7 @@ import { useCvData } from '@/lib/CvDataContext';
 import { useUser } from '@/lib/UserContext';
 import { useSession } from 'next-auth/react';
 
+
 const Dashboard = () => {
   const [activeMenu, setActiveMenu] = useState(0); 
   const {selectedTemplate} = useUser();
@@ -93,7 +94,7 @@ const Dashboard = () => {
 
   return (
     <div className="flex flex-1 ">
-      <Sidebar activeMenu={activeMenu} setActiveMenu={setActiveMenu} />
+        <Sidebar activeMenu={activeMenu} setActiveMenu={setActiveMenu} />
       <main className="flex flex-1 p-4 md:p-8 gap-4 lg:flex-row flex-col relative">
         <div className="w-full overflow-auto scrollbar-hide">
           {renderSelectedComponent()}

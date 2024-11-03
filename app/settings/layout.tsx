@@ -11,9 +11,7 @@ export const metadata: Metadata = {
 export default function SettingsLayout({children}: {children: React.ReactNode}) {
   return (
     <SessionProvider>
-      <div className="container mx-auto px-4 py-8">
         {children}
-      </div>
     </SessionProvider>
   )
 }

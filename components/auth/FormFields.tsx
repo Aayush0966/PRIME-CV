@@ -7,6 +7,7 @@ interface FormFieldProps {
   name: string;
   placeholder: string;
   icon: React.ElementType;
+  required: boolean;
 }
 
 const FormField = ({
@@ -14,7 +15,8 @@ const FormField = ({
   type,
   name,
   placeholder,
-  icon: Icon
+  icon: Icon,
+  required
 }: FormFieldProps) => {
   return (
     <div className="group">
@@ -30,6 +32,7 @@ const FormField = ({
           name={name}
           className="block w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 focus:ring-4 focus:ring-primary/20 focus:border-primary dark:focus:border-primary transition-all duration-300"
           placeholder={placeholder}
+          required={required}
         />
       </div>
     </div>

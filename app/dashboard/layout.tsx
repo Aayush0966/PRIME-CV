@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { UserProvider } from '@/lib/UserContext';
 import { CvDataProvider } from '@/lib/CvDataContext';
 import { SessionProvider } from 'next-auth/react';
+import { SidebarProvider } from '@/components/ui/sidebar';
 
 export const metadata: Metadata = {
   title: 'Dashboard',
@@ -16,11 +17,13 @@ interface DashboardLayoutProps {
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
       <CvDataProvider>
-        <SessionProvider>
-          <UserProvider>
+      <SidebarProvider>
+          <SessionProvider>
+            <UserProvider>
             {children}
           </UserProvider>
         </SessionProvider>
+        </SidebarProvider>
       </CvDataProvider>
   );
 }

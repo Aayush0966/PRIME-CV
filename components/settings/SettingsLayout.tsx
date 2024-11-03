@@ -17,7 +17,6 @@ const SettingsLayout = ({userData}: { userData: User}) => {
   const successMessage = searchParams.get('success');
   const {data: session} = useSession();
 
-
   const menuItems = [
     { id: 'profile', label: 'Profile', icon: '👤', component: ProfileSettings },
     { id: 'theme', label: 'Theme', icon: '🎨', component: ThemeSettings },
@@ -57,8 +56,8 @@ const SettingsLayout = ({userData}: { userData: User}) => {
   }, [successMessage]);
 
   return (
-    <div className="min-h-screen bg-background dark:bg-darkBackground transition-colors duration-300">
-      <div className="max-w-[1400px] mx-auto p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen w-full bg-background dark:bg-gray-950 transition-colors duration-300">
+      <div className="w-full h-full p-4 sm:p-6 lg:p-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
@@ -67,16 +66,16 @@ const SettingsLayout = ({userData}: { userData: User}) => {
           </div>
           <button 
             onClick={() => router.back()}
-            className="px-6 py-2.5 bg-white dark:bg-gray-800 text-secondary dark:text-white border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors shadow-sm"
+            className="px-6 py-2.5 bg-white dark:bg-gray-800 text-secondary dark:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 shadow-sm hover:shadow-md"
           >
             ← Back
           </button>
         </div>
 
-        <div className="bg-white dark:bg-secondary rounded-lg shadow-xl overflow-hidden">
-          <div className="lg:grid lg:grid-cols-12 min-h-[700px]">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden h-[calc(100vh-12rem)] border dark:border-gray-800">
+          <div className="h-full lg:grid lg:grid-cols-12">
             {/* Sidebar */}
-            <div className="lg:col-span-3 bg-gray-50 dark:bg-gray-800/50">
+            <div className="lg:col-span-3 bg-gray-50 dark:bg-gradient-to-b dark:from-gray-900 dark:to-gray-950 h-full">
               <nav className="sticky top-0 p-4 sm:p-6 space-y-2">
                 {menuItems.map((item) => (
                   <button
@@ -84,8 +83,8 @@ const SettingsLayout = ({userData}: { userData: User}) => {
                     onClick={() => setActiveSection(item.id)}
                     className={`w-full flex items-center px-4 py-3.5 text-sm font-medium rounded-xl transition-all duration-200 
                     ${activeSection === item.id
-                      ? 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-lightAccent shadow-sm'
-                      : 'text-secondary hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700/50'
+                      ? 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-300 shadow-lg dark:shadow-primary/10'
+                      : 'text-secondary hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800/50'
                     } group`}
                   >
                     <span className={`mr-3 text-xl group-hover:scale-110 transition-transform duration-200 
@@ -94,7 +93,7 @@ const SettingsLayout = ({userData}: { userData: User}) => {
                     </span>
                     <span className="font-semibold">{item.label}</span>
                     {activeSection === item.id && (
-                      <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary dark:bg-lightAccent animate-blob" />
+                      <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary dark:bg-primary-400 animate-blob" />
                     )}
                   </button>
                 ))}
@@ -102,9 +101,9 @@ const SettingsLayout = ({userData}: { userData: User}) => {
             </div>
 
             {/* Content Area */}
-            <div className="lg:col-span-9 px-4 sm:px-8 py-6 lg:py-8 bg-white dark:bg-secondary border-t lg:border-t-0 lg:border-l border-gray-200 dark:border-gray-700">
-              <div className="max-w-4xl mx-auto">
-                <div className="bg-gray-50 dark:bg-gray-800/30 rounded-2xl p-6 shadow-sm">
+            <div className="lg:col-span-9 px-4 sm:px-8 py-6 lg:py-8 bg-white dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-950 border-t lg:border-t-0 lg:border-l border-gray-200 dark:border-gray-800 h-full overflow-y-auto">
+              <div className="max-w-4xl mx-auto h-full">
+                <div className=" dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-950  rounded-2xl p-6h-full ">
                   {getActiveComponent()}
                 </div>
               </div>
