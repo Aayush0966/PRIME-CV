@@ -1,4 +1,4 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import GithubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
@@ -15,11 +15,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             email: string;
             password: string;
           };
-
           const user = await getUserFromDb(email);
-          
-          console.log('Auth attempt for email:', email);
-          console.log('User found:', !!user);
+        
 
           if (!user) {
             console.log('No user found with this email');
@@ -61,8 +58,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   pages: {
-    signIn: '/auth/signin',
+    signIn: '/signin',
     error: '/auth/error',
+    signOut: '/signout',
   },
   session: {
     strategy: "jwt",
@@ -70,6 +68,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   callbacks: {
     async signIn({ user, account, profile }) {
+      if (!user) return false;
+      
       const existingUser = await getUserFromDb(user?.email ?? '');
       user._id = existingUser?._id ?? user._id;
 

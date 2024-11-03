@@ -13,9 +13,9 @@ const EducationSection = ({changeMenu}: {changeMenu: (id: number) => void}) => {
   };
 
   const ExistingEducation = () => (
-    <div className="space-y-4 mb-6">
+    <div className="space-y-4 mb-6 h-full bg-background dark:bg-darkBackground">
       {cvData.education.map((edu, index) => (
-        <div key={index} className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
+        <div key={index} className="p-4 h-full bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
           <div className="flex justify-between items-start">
             <div>
               <h3 className="font-semibold text-primary">{edu.institution}</h3>

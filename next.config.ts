@@ -32,6 +32,10 @@ const nextConfig: NextConfig = {
         hostname: 'avatars.githubusercontent.com',
         protocol: 'https',
       },
+      {
+        hostname: 'assets.aceternity.com',
+        protocol: 'https',
+      },
     ],
   },
   headers: async () => [

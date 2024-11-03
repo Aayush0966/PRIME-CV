@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Toaster } from 'react-hot-toast';
+import { Toaster } from 'sonner';
+import { ThemeProvider } from 'next-themes'
 
 
 
@@ -15,11 +16,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-      >
-        {children}
-        <Toaster />
+    <html lang="en" className="h-full" suppressHydrationWarning>
+      <body className="h-full">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+        </ThemeProvider>
+        <Toaster richColors position="top-center" />
       </body>
     </html>
   );

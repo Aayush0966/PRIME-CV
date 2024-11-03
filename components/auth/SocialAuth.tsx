@@ -1,3 +1,4 @@
+
 import { signIn } from "@/auth";
 
 
@@ -6,8 +7,7 @@ const SocialAuth = () => {
     <div className="grid grid-cols-3 gap-4">
       <button
         onClick={async () => {
-          'use server'
-
+         
           await signIn('google')
         }}
         type="button"
@@ -23,7 +23,6 @@ const SocialAuth = () => {
 
       <button
         onClick={async () => {
-          'use server'
           await signIn('facebook')
         }}
         type="button"
@@ -36,8 +35,6 @@ const SocialAuth = () => {
 
       <button
         onClick={async () => {
-          'use server'
-
           await signIn('github')
         }}
         type="button"
