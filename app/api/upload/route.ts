@@ -46,6 +46,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ image: uploadResponse?.secure_url }, { status: 200 });
   } catch (error) {
-    return NextResponse.json({ error: 'Error uploading file.' }, { status: 500 });
+    return NextResponse.json({ error: 'Error uploading file.', message: error }, { status: 500 });
   }
 }
