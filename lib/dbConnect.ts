@@ -19,7 +19,7 @@ const connectDB = async () => {
         return connection;
     } catch (error) {
         console.error('Error connecting to MongoDB:', error);
-        process.exit(1);
+        throw new Error('Failed to connect to MongoDB');
     }
 }
 

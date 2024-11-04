@@ -1,20 +1,24 @@
-import React, { useState } from 'react'
-import { Plus,  MoveRight, Trash2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { Plus, MoveRight, Trash2 } from 'lucide-react';
 import { useCvData } from '@/lib/CvDataContext';
 
-const ProjectForm = ({ formData, onChange }: {
-  formData: {
-    title: string;
-    description: string;
-    technologies: string[];
-    projectUrl?: string;
-    githubUrl?: string;
-    period: string;
-  },
-  onChange: (name: string, value: string | string[]) => void
-}) => (
+interface ProjectFormData {
+  title: string;
+  description: string;
+  technologies: string[];
+  projectUrl: string;
+  githubUrl: string;
+  period: string;
+}
+
+interface ProjectFormProps {
+  formData: ProjectFormData;
+  onChange: (name: string, value: string | string[]) => void;
+}
+
+const ProjectForm = ({ formData, onChange }: ProjectFormProps) => (
   <div className="space-y-4 p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
-    <div className="flex flex-wrap gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div className="w-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Project Title
@@ -43,7 +47,7 @@ const ProjectForm = ({ formData, onChange }: {
         />
       </div>
 
-      <div className="flex-1 min-w-[240px]">
+      <div className="sm:col-span-2 lg:col-span-1">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Project URL
         </label>
@@ -57,7 +61,7 @@ const ProjectForm = ({ formData, onChange }: {
         />
       </div>
 
-      <div className="flex-1 min-w-[240px]">
+      <div className="sm:col-span-2 lg:col-span-1">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           GitHub URL
         </label>
@@ -71,7 +75,7 @@ const ProjectForm = ({ formData, onChange }: {
         />
       </div>
 
-      <div className="w-full">
+      <div className="col-span-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Technologies Used
         </label>
@@ -88,7 +92,7 @@ const ProjectForm = ({ formData, onChange }: {
         />
       </div>
 
-      <div className="w-full">
+      <div className="col-span-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Project Description
         </label>
@@ -105,9 +109,13 @@ const ProjectForm = ({ formData, onChange }: {
   </div>
 );
 
-const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
+interface ProjectSectionProps {
+  changeMenu: (id: number) => void;
+}
+
+const ProjectSection = ({ changeMenu }: ProjectSectionProps) => {
   const { cvData, updateCvData } = useCvData();
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ProjectFormData>({
     title: '',
     description: '',
     technologies: [],
@@ -126,7 +134,6 @@ const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) =>
   const handleAdd = () => {
     const updatedProjects = [...(cvData.projects || []), formData];
     updateCvData({ projects: updatedProjects });
-    // Reset form after adding
     setFormData({
       title: '',
       description: '',
@@ -142,12 +149,11 @@ const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) =>
     updateCvData({ projects: updatedProjects });
   };
 
-  // Add this new component to display existing projects
   const ExistingProjects = () => (
     <div className="space-y-4 mb-6">
       {cvData.projects.map((project, index) => (
         <div key={index} className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
-          <div className="flex justify-between items-start">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start">
             <div className="flex-1 pr-4">
               <div className="flex justify-between items-start">
                 <h3 className="font-semibold text-primary">{project.title}</h3>
@@ -168,7 +174,6 @@ const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) =>
                   ))}
                 </div>
               )}
-              
             </div>
             <button
               onClick={() => removeProject(index)}
@@ -198,7 +203,7 @@ const ProjectSection = ({ changeMenu }: { changeMenu: (id: number) => void }) =>
         <h2 className="text-xl font-semibold text-primary mb-4">Add New Project</h2>
         <ProjectForm formData={formData} onChange={handleChange} />
         
-        <div className="mt-4 flex justify-end space-x-2">
+        <div className="mt-4 flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-2">
           <button 
             onClick={handleAdd}
             className="flex items-center px-4 py-2 bg-primary text-white rounded-md hover:bg-lightAccent"
