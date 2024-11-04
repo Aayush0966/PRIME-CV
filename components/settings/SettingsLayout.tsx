@@ -6,7 +6,7 @@ import AccountSettings from './sections/AccountSettings'
 import { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useSession } from 'next-auth/react'
-import { Session, User } from 'next-auth'
+import { User } from 'next-auth'
 import { toast } from 'react-hot-toast'
 
 const SettingsLayout = ({userData}: { userData: User}) => {

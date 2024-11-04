@@ -1,6 +1,5 @@
 import { ArrowRight, Trash2 } from 'lucide-react';
 import { useCvData } from '@/lib/CvDataContext';
-import { useState } from 'react';
 
 const EducationSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const { cvData, updateCvData } = useCvData();

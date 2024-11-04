@@ -1,7 +1,7 @@
 'use client'
 
 import { memo } from 'react';
-import { LayoutTemplate, User, GraduationCap, Briefcase, Rocket, Lightbulb, Trophy, FileText } from 'lucide-react';
+import { LayoutTemplate, User, GraduationCap, Briefcase, Rocket, Lightbulb, Trophy } from 'lucide-react';
 
 interface SidebarProps {
     activeMenu: number;

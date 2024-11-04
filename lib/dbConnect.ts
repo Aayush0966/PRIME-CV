@@ -1,15 +1,22 @@
 import User from "@/models/userModel";
 import mongoose from "mongoose";
 
-const connectDB = async () => {
-    try {
-        // Return existing connection if already established
-        if (mongoose.connections[0].readyState) {
-            return mongoose.connections[0];
-        }
+type ConnectionObject = {
+    isConnected?: number;
+}
 
-        const connection = await mongoose.connect(process.env.MONGO_URI as string);
-        console.log(`MongoDB connected: ${connection.connection.host}`);
+const connection: ConnectionObject = {};
+
+const connectDB = async () => {
+    
+    if (connection.isConnected) {
+        return;
+    }
+    try {
+        const db = await mongoose.connect(process.env.MONGO_URI as string);
+        connection.isConnected = db.connections[0].readyState;  
+
+        console.log(`MongoDB connected: ${db.connection.host}`);
         
         // Handle connection errors after initial connection
         mongoose.connection.on('error', (err) => {
@@ -19,13 +26,19 @@ const connectDB = async () => {
         return connection;
     } catch (error) {
         console.error('Error connecting to MongoDB:', error);
-        throw new Error('Failed to connect to MongoDB');
+        
     }
+}
+
+const getUserFromDbWithPassword = async (email: string) => {
+    await connectDB();
+    const user = await User.findOne({ email });
+    return user;
 }
 
 const getUserFromDb = async (email: string) => {
     await connectDB();
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email }).select('-password');
     return user;
 }
 
@@ -45,4 +58,4 @@ const updateUserInDb = async (id: string, updates: Partial<typeof User>) => {
     return updatedUser;
 }
 
-export { connectDB, getUserFromDb, createUserInDb, updateUserInDb };
+export { connectDB, getUserFromDb, getUserFromDbWithPassword, createUserInDb, updateUserInDb };

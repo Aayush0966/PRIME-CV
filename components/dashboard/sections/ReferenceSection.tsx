@@ -73,7 +73,7 @@ const ReferenceForm = ({ reference, onChange }: {
   </div>
 );
 
-const ReferenceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
+const ReferenceSection = () => {
   const { cvData, updateCvData } = useCvData();
   const [currentReference, setCurrentReference] = useState({
     name: '',

@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { Palette, Award, Link, Lightbulb, BookOpen, Globe2, Star, MapPin, Mail, Phone, Linkedin, MailCheckIcon } from 'lucide-react';
+import { Palette, Award, Link, Lightbulb, BookOpen, Globe2, Star, MapPin, Phone, Linkedin, MailCheckIcon } from 'lucide-react';
 import { CvData } from './data/CvData';
 
 

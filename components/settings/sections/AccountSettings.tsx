@@ -1,9 +1,7 @@
 import { deleteAccount, updatePassword } from "@/app/actions/profile";
-import { auth, signOut } from "@/auth";
+import {  signOut } from "@/auth";
 import { Session } from "next-auth";
-import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { useState } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
