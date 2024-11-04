@@ -8,7 +8,6 @@ import AboutSection from './sections/AboutSection';
 import EducationSection from './sections/EducationSection';
 import ExperienceSection from './sections/ExperienceSection';
 import ProjectSection from './sections/ProjectSection';
-import AchievementSection from './sections/ReferenceSection';
 import SkillSection from './sections/SkillSection';
 import { toast } from 'react-hot-toast';
 import DevelopersCv from '../CV/DevelopersCv';
@@ -20,6 +19,7 @@ import CreativeCv from '../CV/CreativeCv';
 import { useCvData } from '@/lib/CvDataContext';
 import { useUser } from '@/lib/UserContext';
 import { useSession } from 'next-auth/react';
+import ReferenceSection from './sections/ReferenceSection';
 
 
 const Dashboard = () => {
@@ -35,7 +35,7 @@ const Dashboard = () => {
     if (session) {
       setUser(session.user);  
     }
-  }, [session]);
+  }, [session, setUser]);
 
   // Add effect to show toast when template is selected
   useEffect(() => {
@@ -69,7 +69,7 @@ const Dashboard = () => {
       case 5:
         return <SkillSection changeMenu={(id: number) => setActiveMenu(id)} />; 
       case 6:
-        return <AchievementSection changeMenu={(id: number) => setActiveMenu(id)} />; 
+        return <ReferenceSection />; 
       
       default:
         return <TemplateSelection />;

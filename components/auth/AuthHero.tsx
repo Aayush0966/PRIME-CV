@@ -19,7 +19,7 @@ const AuthHero = () => {
             <FileText className="w-12 h-12" />
             <h1 className="text-4xl font-bold">FutureResume</h1>
           </div>
-          <p className="text-lg text-center mt-2 text-white/80">Building tomorrow's careers, today</p>
+          <p className="text-lg text-center mt-2">Building tomorrow&apos;s careers, today</p>
         </div>
 
         <div className="max-w-md space-y-12">
@@ -28,7 +28,7 @@ const AuthHero = () => {
               Craft Your Future
             </h2>
             <p className="text-xl text-white/90 leading-relaxed">
-              Join thousands of professionals who've elevated their careers with our AI-powered resume builder.
+              Elevate your career with our AI-powered resume builder, trusted by thousands of professionals.
             </p>
           </div>
 

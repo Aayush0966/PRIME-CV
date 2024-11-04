@@ -1,6 +1,6 @@
 'use client';
 
-import { Mail, Lock, Loader2 } from 'lucide-react';
+import { Mail, Lock } from 'lucide-react';
 import Link from 'next/link';
 import { authenticate } from '@/app/actions/authenticate';
 import FormField from './FormFields';

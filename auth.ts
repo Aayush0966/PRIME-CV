@@ -2,7 +2,7 @@ import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import GithubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
-import { createUserInDb, getUserFromDb, updateUserInDb } from "./lib/dbConnect";
+import { createUserInDb, getUserFromDb, getUserFromDbWithPassword, updateUserInDb } from "./lib/dbConnect";
 import { comparePasswords } from "@/utils/password";
 import IUser from "./models/userModel";
 
@@ -15,11 +15,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             email: string;
             password: string;
           };
-          const user = await getUserFromDb(email);
+          const user = await getUserFromDbWithPassword(email);
         
 
           if (!user) {
-            console.log('No user found with this email');
             return null;
           }
 
@@ -30,12 +29,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           
 
           if (!isValidPassword) {
-            console.log('Invalid password');
             return null;
           }
         
 
-          // Make sure we're returning the expected user shape
           return {
             id: user._id.toString(),
             email: user.email,

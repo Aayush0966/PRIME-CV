@@ -4,10 +4,10 @@ import { MoveRight } from "lucide-react";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
 import { useCvData } from "@/lib/CvDataContext";
+import Image from "next/image";
 
 const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const {cvData, updateCvData} = useCvData();
-  const [imageFile, setImageFile] = useState<File | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -35,7 +35,6 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const file = e.target.files[0];
-      setImageFile(file); 
   
       const formData = new FormData();
       formData.append('image', file);
@@ -77,7 +76,6 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
         imageUrl: ''
       }
     });
-    setImageFile(null);
     toast.success("Profile photo has been removed.", {
       duration: 3000,
     });
@@ -92,7 +90,7 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
             Personal Information
           </h1>
           <p className="text-secondary dark:text-gray-400">
-            Let's start with your basic information to create a great first impression.
+            Let&apos;s start with your basic information to create a great first impression.
           </p>
         </div>
 
@@ -106,10 +104,12 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                 <div className="relative w-32 h-32 rounded-full overflow-hidden border-2 border-primary">
                   {cvData.profile.imageUrl ? (
                     <>
-                      <img
+                      <Image
                         src={cvData.profile.imageUrl}
                         alt="Profile"
                         className="w-full h-full object-cover"
+                        width={128}
+                        height={128}
                       />
                       <div className="absolute top-4 right-4 flex gap-2">
                         

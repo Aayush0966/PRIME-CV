@@ -155,7 +155,7 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
     }
   };
 
-   const debouncedSaveCvDataToDB = useCallback(debounce(saveCvDataToDB, 1 * 60 * 1000), []);
+   const debouncedSaveCvDataToDB = useCallback(() => debounce(saveCvDataToDB, 1 * 60 * 1000), []);
 
   // Update localStorage and trigger debounced API call whenever cvData state changes
   const updateCvData = (data: Partial<CvData>) => {
@@ -167,7 +167,7 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
       };
       console.log('New cvData state:', newState); // Debugging: Log the new state
       localStorage.setItem('cvData', JSON.stringify(newState));
-      debouncedSaveCvDataToDB(newState); // Call the debounced function
+      debouncedSaveCvDataToDB()(newState); // Call the debounced function
       return newState;
     });
   };

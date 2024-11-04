@@ -1,6 +1,7 @@
 'use client'
 
 import { User } from "next-auth"
+import Image from "next/image"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -11,7 +12,6 @@ interface ProfileImageUploadProps {
 
 export default function ProfileImageUpload({ userData, onImageChange }: ProfileImageUploadProps) {
   const [previewUrl, setPreviewUrl] = useState<string>(userData.image || '/placeholder-avatar.jpg')
-  const [loading, setLoading] = useState(false)
 
   const handleImageChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
@@ -22,7 +22,6 @@ export default function ProfileImageUpload({ userData, onImageChange }: ProfileI
       const formData = new FormData()
       formData.append('image', file)
       
-      setLoading(true)
       try {
         const response = await fetch('/api/upload', {
           method: 'POST',
@@ -34,7 +33,7 @@ export default function ProfileImageUpload({ userData, onImageChange }: ProfileI
           throw new Error(`Network response was not ok: ${errorText}`)
         }
 
-        const data = await response.json()
+        await response.json()
         onImageChange?.(file)
         toast.success("Your profile photo has been updated.", {
           duration: 3000,
@@ -42,8 +41,6 @@ export default function ProfileImageUpload({ userData, onImageChange }: ProfileI
       } catch (error) {
         console.error('Error uploading image:', error)
         toast.error("Failed to update profile photo.")
-      } finally {
-        setLoading(false)
       }
     }
   }
@@ -51,8 +48,10 @@ export default function ProfileImageUpload({ userData, onImageChange }: ProfileI
   return (
     <div className="relative group">
       <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/50 to-purple-600/50 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 blur-lg"></div>
-      <img
+      <Image
         src={previewUrl}
+        width={128}
+        height={128}
         alt="Profile"
         className="relative w-32 h-32 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-xl transition-all duration-300 group-hover:scale-105"
       />

@@ -35,7 +35,7 @@ export async function updateProfile(formData: FormData, id: string) {
 
     user.name = data.name;
     user.email = data.email;
-    const newUser = await user.save({validateBeforeSave: false});
+    await user.save({validateBeforeSave: false});
 
     return { success: true };
   } catch (error) {

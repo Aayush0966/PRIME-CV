@@ -1,6 +1,6 @@
 
 import React, { forwardRef } from 'react';
-import { Mail, Phone, Linkedin, MapPin, Award, Briefcase, GraduationCap, Code, Languages, Trophy } from 'lucide-react';
+import { Mail, Phone, MapPin, Award, Briefcase, GraduationCap, Code, Languages } from 'lucide-react';
 
 import { CvData } from './data/CvData';
 

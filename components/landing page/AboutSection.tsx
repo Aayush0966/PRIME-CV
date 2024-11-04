@@ -1,8 +1,7 @@
 import React from 'react';
-import Image from 'next/image';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { BookOpen, Users, Gift, Sparkles, Code } from 'lucide-react';
+import Image from 'next/image';
 
 function AboutSection() {
   return (
@@ -21,7 +20,7 @@ function AboutSection() {
             <Sparkles className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 mr-2 sm:mr-3 md:mr-4 text-primary" />
             FutureResume
           </h2>
-          <p className="mt-3 sm:mt-4 text-lg sm:text-xl md:text-2xl text-secondary/80 dark:text-gray-300">Crafting tomorrow's careers, today.</p>
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl md:text-2xl text-secondary/80 dark:text-gray-300">Crafting tomorrow&apos;s careers, today.</p>
         </div>
 
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
@@ -67,7 +66,9 @@ function AboutSection() {
           {/* Right Content */}
           <div className="flex-1 relative w-full max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-xl">
             <div className="relative w-full aspect-square">
-              <img 
+              <Image 
+                width={1000}
+                height={1000}
                 src="/about.svg" 
                 alt="About FutureResume" 
                 
