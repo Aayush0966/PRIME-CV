@@ -4,7 +4,7 @@ import TemplateCard from './TemplateCard';
 const Gallery = () => {
   const cvImages: string[] = Array.from(
     { length: 8 },
-    (_, i) => `/cv/cv${i + 1}.png`
+    (_, i) => `/cv/TemplatesImage${i + 1}.png`
   );
 
   return (

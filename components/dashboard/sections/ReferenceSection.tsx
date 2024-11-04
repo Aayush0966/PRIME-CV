@@ -11,10 +11,10 @@ const ReferenceForm = ({ reference, onChange }: {
   },
   onChange: (name: string, value: string) => void
 }) => (
-  <div className="space-y-4 p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
+  <div className="space-y-4 p-4 sm:p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
     <h2 className="text-lg font-semibold text-primary">Add New Reference</h2>
-    <div className="flex flex-wrap gap-4">
-      <div className="flex-1 min-w-[240px]">
+    <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
+      <div className="w-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Name
         </label>
@@ -23,12 +23,12 @@ const ReferenceForm = ({ reference, onChange }: {
           name="name"
           value={reference.name}
           onChange={(e) => onChange('name', e.target.value)}
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
+          className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
           placeholder="Reference name"
         />
       </div>
 
-      <div className="flex-1 min-w-[240px]">
+      <div className="w-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Position
         </label>
@@ -37,12 +37,12 @@ const ReferenceForm = ({ reference, onChange }: {
           name="position"
           value={reference.position}
           onChange={(e) => onChange('position', e.target.value)}
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
+          className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
           placeholder="Position/Title"
         />
       </div>
 
-      <div className="flex-1 min-w-[240px]">
+      <div className="w-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Phone
         </label>
@@ -51,12 +51,12 @@ const ReferenceForm = ({ reference, onChange }: {
           name="phone"
           value={reference.phone}
           onChange={(e) => onChange('phone', e.target.value)}
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
+          className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
           placeholder="Contact number"
         />
       </div>
 
-      <div className="flex-1 min-w-[240px]">
+      <div className="w-full">
         <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
           Email
         </label>
@@ -65,7 +65,7 @@ const ReferenceForm = ({ reference, onChange }: {
           name="email"
           value={reference.email}
           onChange={(e) => onChange('email', e.target.value)}
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
+          className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
           placeholder="Email address"
         />
       </div>
@@ -108,51 +108,51 @@ const ReferenceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) 
   };
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold text-primary mb-2">
+    <div className="p-4 sm:p-6 w-full max-w-4xl mx-auto">
+      <h1 className="text-2xl sm:text-3xl font-bold text-primary mb-2">
         References
       </h1>
-      <p className="text-secondary dark:text-gray-400 mb-6">
+      <p className="text-sm sm:text-base text-secondary dark:text-gray-400 mb-6">
         Add professional references to strengthen your CV.
       </p>
 
       {/* Display existing references */}
       {cvData.references.length > 0 && (
-        <div className="mb-8">
-          <h2 className="text-xl font-semibold text-primary mb-4">Current References</h2>
-          <div className="space-y-4">
+        <div className="mb-6 sm:mb-8">
+          <h2 className="text-lg sm:text-xl font-semibold text-primary mb-4">Current References</h2>
+          <div className="space-y-3 sm:space-y-4">
             {cvData.references.map((ref, index) => (
               <div 
                 key={index} 
-                className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800 transition-all hover:border-primary/50"
+                className="p-3 sm:p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800 transition-all hover:border-primary/50"
               >
-                <div className="flex justify-between items-start">
-                  <div className="space-y-2">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 sm:gap-4">
+                  <div className="space-y-2 flex-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-semibold text-primary text-lg">{ref.name}</h3>
+                      <h3 className="font-semibold text-primary text-base sm:text-lg">{ref.name}</h3>
                     </div>
                     <div className="flex items-center gap-2 text-secondary dark:text-gray-400">
-                      <Building className="w-4 h-4" />
-                      <span>{ref.position}</span>
+                      <Building className="w-4 h-4 flex-shrink-0" />
+                      <span className="text-sm sm:text-base">{ref.position}</span>
                     </div>
-                    <div className="flex flex-wrap gap-4 text-sm">
+                    <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 text-sm">
                       {ref.phone && (
                         <div className="flex items-center gap-2 text-secondary dark:text-gray-400">
-                          <Phone className="w-4 h-4" />
+                          <Phone className="w-4 h-4 flex-shrink-0" />
                           <span>{ref.phone}</span>
                         </div>
                       )}
                       {ref.email && (
                         <div className="flex items-center gap-2 text-secondary dark:text-gray-400">
-                          <Mail className="w-4 h-4" />
-                          <span>{ref.email}</span>
+                          <Mail className="w-4 h-4 flex-shrink-0" />
+                          <span className="break-all">{ref.email}</span>
                         </div>
                       )}
                     </div>
                   </div>
                   <button
                     onClick={() => handleRemove(index)}
-                    className="p-2 text-gray-500 hover:text-red-500 transition-colors"
+                    className="p-2 text-gray-500 hover:text-red-500 transition-colors self-end sm:self-start"
                     aria-label="Remove reference"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -167,10 +167,10 @@ const ReferenceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) 
       <div className="mt-6">
         <ReferenceForm reference={currentReference} onChange={handleChange} />
         
-        <div className="mt-4 flex justify-end space-x-2">
+        <div className="mt-4 flex justify-end">
           <button 
             onClick={handleAdd}
-            className="flex items-center px-4 py-2 bg-primary text-white rounded-md hover:bg-lightAccent transition-colors"
+            className="w-full sm:w-auto flex items-center justify-center px-4 py-2 bg-primary text-white rounded-md hover:bg-lightAccent transition-colors"
             disabled={!currentReference.name || !currentReference.position}
           >
             <Plus className="w-4 h-4 mr-2" />

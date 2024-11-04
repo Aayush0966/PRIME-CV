@@ -33,6 +33,9 @@ const config: Config = {
       },
     },
   },
+  screens: {
+    'xs': '480px',
+  },
       colors: {
         primary: "#FF5C00", 
         secondary: "#3A3A3A", 
