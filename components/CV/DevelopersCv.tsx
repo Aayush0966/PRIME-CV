@@ -2,7 +2,7 @@
 import React, { forwardRef } from 'react';
 import Image from 'next/image';
 import { Code, Mail, Phone, MapPin } from 'lucide-react';
-import { CvData } from './data/CvData';
+import { CvData } from '../../types/CvData';
 
 const DevelopersCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
   ({cvData}, ref) => {

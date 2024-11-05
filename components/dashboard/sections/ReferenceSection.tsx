@@ -1,5 +1,5 @@
 import { Plus, Trash2, Phone, Mail, Building } from 'lucide-react';
-import { useCvData } from '@/lib/CvDataContext';
+import { useCvData } from '@/context/CvDataContext';
 import { useState } from 'react';
 
 const ReferenceForm = ({ reference, onChange }: {

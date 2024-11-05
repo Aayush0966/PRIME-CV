@@ -2,7 +2,7 @@
 import React, { forwardRef } from 'react';
 import { Mail, Phone, MapPin, Award, Briefcase, GraduationCap, Code, Languages } from 'lucide-react';
 
-import { CvData } from './data/CvData';
+import { CvData } from '../../types/CvData';
 
 const MinimalistCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
   ({cvData}, ref) => {

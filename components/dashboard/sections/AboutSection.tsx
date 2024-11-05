@@ -3,7 +3,7 @@
 import { MoveRight } from "lucide-react";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
-import { useCvData } from "@/lib/CvDataContext";
+import { useCvData } from "@/context/CvDataContext";
 import Image from "next/image";
 
 const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {

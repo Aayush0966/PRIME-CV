@@ -14,10 +14,10 @@ import DevelopersCv from '../CV/DevelopersCv';
 import ProfessionalClassic from '../CV/ModernCv';
 import MinimalistCv from '../CV/MinimalistCv';
 import ShinyButton from '../ui/shiny-button';
-import { handleDownload } from '@/lib/utils';
+import { handleDownload } from '@/lib/utils/utils';
 import CreativeCv from '../CV/CreativeCv';
-import { useCvData } from '@/lib/CvDataContext';
-import { useUser } from '@/lib/UserContext';
+import { useCvData } from '@/context/CvDataContext';
+import { useUser } from '@/context/UserContext';
 import { useSession } from 'next-auth/react';
 import ReferenceSection from './sections/ReferenceSection';
 

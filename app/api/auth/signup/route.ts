@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import User from '@/models/userModel'
 import { connectDB } from '@/lib/dbConnect';
-import { saltAndHashPassword } from '@/utils/password';
+import { saltAndHashPassword } from '@/lib/utils/password';
 export async function POST(request: Request) {
   try {
     await connectDB();

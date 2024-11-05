@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "@/styles/globals.css";
 import { Toaster } from 'sonner';
 import { ThemeProvider } from 'next-themes'
-
-
+import { SessionProvider } from "next-auth/react";
+import { geist, poppins, roboto, kurale } from '@/app/fonts/fonts'
 
 export const metadata: Metadata = {
   title: "CV Builder",
@@ -16,10 +16,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
-      <body className="h-full">
+    <html 
+      lang="en" 
+      className={`h-full ${geist.variable} ${poppins.variable} ${roboto.variable} ${kurale.variable}`} 
+      suppressHydrationWarning
+    >
+      <body className="h-full font-sans">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <SessionProvider>
+            {children}
+          </SessionProvider>
         </ThemeProvider>
         <Toaster richColors position="top-center" />
       </body>

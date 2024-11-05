@@ -3,7 +3,7 @@
 import React from 'react'
 import Image from 'next/image'
 import { Eye, Layout, X, Check } from 'lucide-react'
-import { useUser } from '@/lib/UserContext'
+import { useUser } from '@/context/UserContext'
 
 interface Template {
   id: number;

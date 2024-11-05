@@ -1,6 +1,6 @@
 'use client'
 import { createContext, useContext, ReactNode, useState, useCallback } from 'react';
-import { CvData } from '@/components/CV/data/CvData';
+import { CvData } from '@/types/CvData';
 import debounce from 'lodash/debounce';
 
 interface CvDataContextType {

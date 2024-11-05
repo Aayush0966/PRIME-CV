@@ -3,7 +3,7 @@ import Credentials from "next-auth/providers/credentials";
 import GithubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
 import { createUserInDb, getUserFromDb, getUserFromDbWithPassword, updateUserInDb } from "./lib/dbConnect";
-import { comparePasswords } from "@/utils/password";
+import { comparePasswords } from "@/lib/utils/password";
 import IUser from "./models/userModel";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({

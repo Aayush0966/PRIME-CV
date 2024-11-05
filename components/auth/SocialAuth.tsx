@@ -1,15 +1,18 @@
-
-import { signIn } from "@/auth";
-
+import { signIn } from "next-auth/react";
 
 const SocialAuth = () => {
+  const handleSignIn = async (provider: string) => {
+    try {
+      await signIn(provider, { callbackUrl: '/dashboard' })
+    } catch (error) {
+      console.error('Authentication error:', error)
+    }
+  }
+
   return (
     <div className="grid grid-cols-3 gap-4">
       <button
-        onClick={async () => {
-         
-          await signIn('google')
-        }}
+        onClick={() => handleSignIn('google')}
         type="button"
         className="group inline-flex justify-center items-center px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all duration-300"
       >
@@ -22,9 +25,7 @@ const SocialAuth = () => {
       </button>
 
       <button
-        onClick={async () => {
-          await signIn('facebook')
-        }}
+        onClick={() => handleSignIn('facebook')}
         type="button"
         className="group inline-flex justify-center items-center px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all duration-300"
       >
@@ -34,9 +35,7 @@ const SocialAuth = () => {
       </button>
 
       <button
-        onClick={async () => {
-          await signIn('github')
-        }}
+        onClick={() => handleSignIn('github')}
         type="button"
         className="group inline-flex justify-center items-center px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all duration-300"
       >
