@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { templates } from '@/lib/utils';
+import { templates } from '@/lib/utils/utils';
 import TemplateCard from './TemplateCard';
 
 

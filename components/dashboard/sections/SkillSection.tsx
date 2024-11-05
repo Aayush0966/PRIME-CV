@@ -1,5 +1,5 @@
 import { Plus, X, MoveRight } from 'lucide-react';
-import { useCvData } from '@/lib/CvDataContext';
+import { useCvData } from '@/context/CvDataContext';
 
 const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const { cvData, updateCvData } = useCvData();

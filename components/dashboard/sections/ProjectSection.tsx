@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, MoveRight, Trash2 } from 'lucide-react';
-import { useCvData } from '@/lib/CvDataContext';
+import { useCvData } from '@/context/CvDataContext';
 
 interface ProjectFormData {
   title: string;

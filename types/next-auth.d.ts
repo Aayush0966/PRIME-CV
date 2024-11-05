@@ -30,3 +30,14 @@ declare global {
     promise: Promise<typeof mongoose> | null;
   };
 }
+
+declare module "next/config" {
+  interface DevIndicators {
+    appIsrStatus?: boolean, // defaults to true
+    buildActivity?: boolean, // defaults to true
+    buildActivityPosition?: 'bottom-right'
+    | 'bottom-left'
+    | 'top-right'
+    | 'top-left', // defaults to 'bottom-right'
+  }
+}

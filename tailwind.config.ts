@@ -9,6 +9,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-geist)'],
+        poppins: ['var(--font-poppins)'],
+        roboto: ['var(--font-roboto)'],
+        kurale: ['var(--font-kurale)'],
+      },
       animation: {
     scroll: 'scroll 40s linear infinite',
     blob: 'blob 7s infinite',

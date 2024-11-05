@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { MoveRight, Trash2 } from 'lucide-react';
-import { useCvData } from '@/lib/CvDataContext';
+import { useCvData } from '@/context/CvDataContext';
 
 const ExperienceForm = ({ formData, onChange }: { 
   formData: { company: string; period: string; title: string; achievements: string[] },

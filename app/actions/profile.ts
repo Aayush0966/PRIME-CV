@@ -2,7 +2,7 @@
 
 import { connectDB } from "@/lib/dbConnect";
 import User from "@/models/userModel";
-import { comparePasswords, saltAndHashPassword } from "@/utils/password";
+import { comparePasswords, saltAndHashPassword } from "@/lib/utils/password";
 
 
 export async function getUser(id: string) {

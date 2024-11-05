@@ -1,7 +1,7 @@
 
 import React, { forwardRef } from 'react';
 import Image from 'next/image';
-import { CvData } from './data/CvData';
+import { CvData } from '../../types/CvData';
 
 const ModernCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
   ({ cvData }, ref) => {

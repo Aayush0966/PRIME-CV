@@ -5,10 +5,10 @@ import DevelopersCv from '../CV/DevelopersCv';
 import ModernCv from '../CV/ModernCv';
 import MinimalistCv from '../CV/MinimalistCv';
 import ShinyButton from '../ui/shiny-button';
-import { handleDownload } from '@/lib/utils';
-import { useCvData } from '@/lib/CvDataContext';
+import { handleDownload } from '@/lib/utils/utils';
+import { useCvData } from '@/context/CvDataContext';
 import CreativeCv from '../CV/CreativeCv';
-import { useUser } from '@/lib/UserContext';
+import { useUser } from '@/context/UserContext';
 const CvBox = () => {
   const { preview, selectedTemplate } = useUser();
   const {cvData} = useCvData();

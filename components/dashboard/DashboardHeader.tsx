@@ -45,7 +45,7 @@ const DashboardHeader = async () => {
                 <User className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-primary dark:text-primary/90" />
               )}
             </div>
-            <div className="flex flex-col text-left mr-1 sm:mr-2 hidden sm:flex">
+            <div className=" flex-col text-left mr-1 sm:mr-2 hidden sm:flex">
               <span className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100 truncate max-w-[100px] sm:max-w-[150px] md:max-w-[200px]">
                 {userData?.name}
               </span>
