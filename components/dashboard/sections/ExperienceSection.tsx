@@ -1,74 +1,8 @@
 import React, { useState } from 'react'
-import { MoveRight, Trash2 } from 'lucide-react';
+import { MoveRight, Trash2, Wand2 } from 'lucide-react';
 import { useCvData } from '@/context/CvDataContext';
+import ExperienceForm from './ExperienceForm';
 
-const ExperienceForm = ({ formData, onChange }: { 
-  formData: { company: string; period: string; title: string; achievements: string[] },
-  onChange: (name: string, value: string | string[]) => void 
-}) => (
-  <div className="space-y-3 sm:space-y-4 p-4 sm:p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-      <div>
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Company
-        </label>
-        <input
-          type="text"
-          name="company"
-          value={formData.company}
-          onChange={(e) => onChange('company', e.target.value)}
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="Company name"
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Job Title
-        </label>
-        <input
-          type="text"
-          name="title"
-          value={formData.title}
-          onChange={(e) => onChange('title', e.target.value)}
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="Job title"
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Period
-        </label>
-        <input
-          type="text"
-          name="period"
-          value={formData.period}
-          onChange={(e) => onChange('period', e.target.value)}
-          className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="e.g., 2020-Present"
-        />
-      </div>
-    </div>
-
-    <div>
-      <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-        Achievements
-      </label>
-      <textarea
-        name="achievements"
-        value={formData.achievements.join('\n')}
-        onChange={(e) => {
-          const achievements = e.target.value.split('\n').filter(item => item.trim() !== '');
-          onChange('achievements', achievements);
-        }}
-        rows={4}
-        className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-        placeholder="List your key achievements (one per line)..."
-      />
-    </div>
-  </div>
-);
 
 const ExperienceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const { cvData, updateCvData } = useCvData();

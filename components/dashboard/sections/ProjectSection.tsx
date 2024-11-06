@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Plus, MoveRight, Trash2 } from 'lucide-react';
 import { useCvData } from '@/context/CvDataContext';
+import ProjectForm from './ProjectForm';
 
-interface ProjectFormData {
+
+export interface ProjectFormData {
   title: string;
   description: string;
   technologies: string[];
@@ -11,103 +13,8 @@ interface ProjectFormData {
   period: string;
 }
 
-interface ProjectFormProps {
-  formData: ProjectFormData;
-  onChange: (name: string, value: string | string[]) => void;
-}
 
-const ProjectForm = ({ formData, onChange }: ProjectFormProps) => (
-  <div className="space-y-4 p-6 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div className="w-full">
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Project Title
-        </label>
-        <input
-          type="text"
-          name="title"
-          value={formData.title}
-          onChange={(e) => onChange('title', e.target.value)}
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="My Awesome Project"
-        />
-      </div>
 
-      <div className="w-full">
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Time Period
-        </label>
-        <input
-          type="text"
-          name="period"
-          value={formData.period}
-          onChange={(e) => onChange('period', e.target.value)}
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="e.g., 2023 or 2022-2023"
-        />
-      </div>
-
-      <div className="sm:col-span-2 lg:col-span-1">
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Project URL
-        </label>
-        <input
-          type="url"
-          name="projectUrl"
-          value={formData.projectUrl || ''}
-          onChange={(e) => onChange('projectUrl', e.target.value)}
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="https://myproject.com"
-        />
-      </div>
-
-      <div className="sm:col-span-2 lg:col-span-1">
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          GitHub URL
-        </label>
-        <input
-          type="url"
-          name="githubUrl"
-          value={formData.githubUrl || ''}
-          onChange={(e) => onChange('githubUrl', e.target.value)}
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="https://github.com/username/project"
-        />
-      </div>
-
-      <div className="col-span-full">
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Technologies Used
-        </label>
-        <input
-          type="text"
-          name="technologies"
-          value={formData.technologies.join(', ')}
-          onChange={(e) => {
-            const techs = e.target.value.split(',').map(tech => tech.trim()).filter(tech => tech !== '');
-            onChange('technologies', techs);
-          }}
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="React, Node.js, MongoDB, etc. (comma separated)"
-        />
-      </div>
-
-      <div className="col-span-full">
-        <label className="block text-sm font-medium text-secondary dark:text-gray-300 mb-1">
-          Project Description
-        </label>
-        <textarea
-          name="description"
-          value={formData.description}
-          onChange={(e) => onChange('description', e.target.value)}
-          rows={4}
-          className="w-full px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
-          placeholder="Describe your project, its features, and your role..."
-        />
-      </div>
-    </div>
-  </div>
-);
 
 interface ProjectSectionProps {
   changeMenu: (id: number) => void;
