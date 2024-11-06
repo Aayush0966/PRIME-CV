@@ -8,7 +8,7 @@ async function Page() {
 
   return (
     <>
-      <div className="flex overflow-hidden flex-col h-full bg-background dark:bg-darkBackground">
+      <div className="flex overflow-hidden flex-col h-screen bg-background dark:bg-darkBackground">
         <DashboardHeader />
         <div className="flex flex-1 overflow-hidden">
           <Dashboard />

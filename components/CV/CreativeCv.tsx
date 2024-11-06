@@ -6,7 +6,7 @@ import { CvData } from '../../types/CvData';
 const CreativeDesignerCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
   ({cvData}, ref) => {
     return (
-      <div ref={ref} className="w-[210mm] min-h-[297mm] bg-white mx-auto shadow-lg font-sans relative">
+      <div ref={ref} className="w-[210mm] h-auto bg-white mx-auto shadow-lg font-sans relative">
         {/* Unique Header Design with Overlapping Elements */}
         <div className="relative h-72 overflow-hidden">
           {/* Background Elements */}

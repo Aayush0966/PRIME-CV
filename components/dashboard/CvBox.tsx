@@ -44,12 +44,12 @@ const CvBox = () => {
   };
 
   return (
-    <div className="p-6 w-full mt-2 bg-white dark:bg-darkBackground shadow-md h-full overflow-auto scrollbar-hide">
+    <div className="p-6 w-full h-full bg-white dark:bg-darkBackground shadow-md flex flex-col">
       <h2 className="text-2xl text-darkBackground dark:text-white font-bold mb-4">Your CV</h2>
       <ShinyButton onClick={() => handleDownload(cvRef)} className='mb-4 bg-green-500 dark:bg-darkBackground'>
         Download CV
       </ShinyButton>
-      <div className="border-2 w-full h-auto border-dashed border-gray-300 rounded-lg p-4">
+      <div className="border-2 w-full flex-1 overflow-y-scroll scrollbar-hide border-dashed border-gray-300 h-full rounded-lg p-4">
         {renderTemplate()}
       </div>
     </div>

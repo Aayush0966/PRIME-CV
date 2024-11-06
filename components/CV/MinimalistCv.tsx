@@ -9,7 +9,7 @@ const MinimalistCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
     const data =  cvData;
 
     return (
-      <div ref={ref} className="w-[210mm] h-full bg-white mx-auto shadow-lg">
+      <div ref={ref} className="w-[210mm] h-auto bg-white mx-auto shadow-lg">
         {/* Header Section */}
         <header className="border-b-2 border-gray-300 p-8">
           <h1 className="text-4xl font-bold text-gray-800">
