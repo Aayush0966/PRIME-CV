@@ -8,7 +8,7 @@ const ModernCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
     const data =  cvData;
 
     return (
-      <div ref={ref} className="w-[210mm] h-full bg-[#f3f3f3] mx-auto shadow-lg text-gray-800">
+      <div ref={ref} className="w-[210mm] h-auto bg-[#f3f3f3] mx-auto shadow-lg text-gray-800">
         <div className="flex h-full bg-white border border-gray-200">
           {/* Left Column - Sidebar with Profile & Contact Info */}
           <div className="w-[260px] border-r border-gray-200 p-6 bg-gray-100">

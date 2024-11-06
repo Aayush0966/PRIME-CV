@@ -9,7 +9,7 @@ const DevelopersCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
     const data =  cvData;
 
     return (
-      <div ref={ref} className="w-[210mm] h-full bg-white mx-auto shadow-lg font-sans">
+      <div ref={ref} className="w-[210mm] h-auto bg-white mx-auto shadow-lg font-sans">
         {/* Header Section */}
         <header className="px-8 pt-8 pb-6 border-b-2 border-gray-200">
           <div className="flex items-start justify-between">
