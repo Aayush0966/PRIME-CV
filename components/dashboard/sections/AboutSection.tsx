@@ -1,14 +1,19 @@
 'use client'
 
-import { MoveRight } from "lucide-react";
+import { MoveRight, Wand2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
 import { useCvData } from "@/context/CvDataContext";
 import Image from "next/image";
+import { getGeminiSuggestions } from "@/lib/utils/geminiClient";
 
 const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const {cvData, updateCvData} = useCvData();
   const [loading, setLoading] = useState<boolean>(false);
+  const [generating, setGenerating] = useState<{about: boolean, philosophy: boolean}>({
+    about: false,
+    philosophy: false
+  });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -80,6 +85,68 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
       duration: 3000,
     });
   };
+
+  const generateWithAI = async (field: 'about' | 'philosophy') => {
+    setGenerating(prev => ({ ...prev, [field]: true }));
+    
+    try {
+      const prompt =
+        field === 'philosophy'
+          ? `Write a brief, two- to three-line first-person statement of my personal philosophy as a ${cvData.profile.jobTitle}. I value efficiency, elegance, collaboration, and user-centric design in my work. I'm motivated by solving problems and creating experiences that make a difference. Capture this in a reflective, memorable quote that conveys my approach to work and life, but avoid using phrases about code being a symphony, brushstrokes on canvas, or elevating human experience.`
+          : `Write a brief, first-person professional ${field} for a resume. My name is ${cvData.profile.firstName} ${cvData.profile.lastName}, and I work as a ${cvData.profile.jobTitle}. Use only the information provided, focusing on my expertise and approach to my work in a concise and impactful way. Avoid placeholders or generic phrases like 'mention your skills'—use only specific details available.`;
+  
+      const data = await getGeminiSuggestions(prompt);
+      const generatedText = data?.parts[0]?.text;
+  
+      if (!generatedText) {
+        throw new Error("Received empty response from AI.");
+      }
+  
+      updateCvData({
+        profile: {
+          ...cvData.profile,
+          [field]: generatedText,
+        },
+      });
+  
+      toast.success("AI generation successful!", { duration: 3000 });
+  
+    } catch (error: any) {
+      let errorMessage = 'Error generating content.';
+  
+      // Handle different types of errors
+      if (error.message.includes("quota")) {
+        errorMessage = "API quota exceeded. Try again later.";
+      } else if (error.message.includes("network")) {
+        errorMessage = "Network error. Please check your connection.";
+      } else if (error.message.includes("response")) {
+        errorMessage = "Server error. The AI service responded with an empty result.";
+      }
+  
+      console.error(errorMessage, error);
+      toast.error(errorMessage, { duration: 4000 });
+  
+      // Optionally provide a retry prompt
+      toast((t) => (
+        <span>
+          {errorMessage}
+          <button
+            onClick={() => {
+              toast.dismiss(t.id);
+              generateWithAI(field);  // Retry generation
+            }}
+            className="ml-2 bg-blue-500 text-white px-2 py-1 rounded"
+          >
+            Retry
+          </button>
+        </span>
+      ));
+    } finally {
+      setGenerating(prev => ({ ...prev, [field]: false }));
+    }
+  };
+  
+  
 
   return (
     <div className="w-full min-h-screen p-2 sm:p-4">
@@ -247,9 +314,20 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  About
-                </label>
+                <div className="flex justify-between items-center mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    About
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => generateWithAI('about')}
+                    className="flex items-center gap-2 px-3 py-1 text-xs sm:text-sm bg-primary hover:bg-primary/80 text-white rounded-md transition-colors w-full sm:w-auto justify-center sm:justify-start"
+                    disabled={generating.about}
+            >
+              <Wand2 className="w-3 h-3 sm:w-4 sm:h-4" />
+                    {generating.about ? 'Generating...' : 'Generate with AI'}
+                  </button>
+                </div>
                 <textarea
                   name="profile.about"
                   rows={4}
@@ -260,9 +338,20 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Philosophy
-                </label>
+                <div className="flex justify-between items-center mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Philosophy
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => generateWithAI('philosophy')}
+                    className="flex items-center gap-2 px-3 py-1 text-sm bg-primary hover:bg-primary/80 text-white rounded-md transition-colors"
+                    disabled={generating.philosophy}
+                  >
+                    <Wand2 className="w-4 h-4" />
+                    {generating.philosophy ? 'Generating...' : 'Generate with AI'}
+                  </button>
+                </div>
                 <textarea
                   name="profile.philosophy"
                   rows={4}
