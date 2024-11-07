@@ -12,7 +12,7 @@ const ExperienceForm = ({ formData, onChange }: {
     const [showErrors, setShowErrors] = useState(false);
   
 
-    const generateWithAI = async (type: string) => {
+    const generateWithAI = async () => {
       setShowErrors(true);
 
       if (formData.title.trim() === '' || formData.company.trim() === '' || formData.period.trim() === '') {
@@ -43,12 +43,14 @@ const ExperienceForm = ({ formData, onChange }: {
         onChange('achievements', achievements);
         toast.success("AI generation successful!", { duration: 3000 });
   
-      } catch (error: any) {
+      } catch (error: unknown) {
         let errorMessage = 'Error generating achievements.';
-        if (error.message.includes("quota")) {
+        if (error instanceof Error) {
+          if (error.message.includes("quota")) {
           errorMessage = "API quota exceeded. Try again later.";
-        } else if (error.message.includes("network")) {
-          errorMessage = "Network error. Please check your connection.";
+          } else if (error.message.includes("network")) {
+            errorMessage = "Network error. Please check your connection.";
+          }
         }
         console.error('Achievement generation error:', error);
         toast.error(errorMessage, { duration: 4000 });
@@ -122,7 +124,7 @@ const ExperienceForm = ({ formData, onChange }: {
             </label>
             <button
               type="button"
-              onClick={() => generateWithAI('achievements')}
+              onClick={generateWithAI}
               className="flex items-center gap-2 px-3 py-1 text-xs sm:text-sm bg-primary hover:bg-primary/80 text-white rounded-md transition-colors w-full sm:w-auto justify-center sm:justify-start"
               disabled={generating}
             >

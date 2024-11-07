@@ -111,16 +111,18 @@ const AboutSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   
       toast.success("AI generation successful!", { duration: 3000 });
   
-    } catch (error: any) {
+    } catch (error: unknown) {
       let errorMessage = 'Error generating content.';
   
       // Handle different types of errors
-      if (error.message.includes("quota")) {
-        errorMessage = "API quota exceeded. Try again later.";
-      } else if (error.message.includes("network")) {
-        errorMessage = "Network error. Please check your connection.";
-      } else if (error.message.includes("response")) {
-        errorMessage = "Server error. The AI service responded with an empty result.";
+      if (error instanceof Error) {
+        if (error.message.includes("quota")) {
+          errorMessage = "API quota exceeded. Try again later.";
+        } else if (error.message.includes("network")) {
+          errorMessage = "Network error. Please check your connection.";
+        } else if (error.message.includes("response")) {
+          errorMessage = "Server error. The AI service responded with an empty result.";
+        }
       }
   
       console.error(errorMessage, error);

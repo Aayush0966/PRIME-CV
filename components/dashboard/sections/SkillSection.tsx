@@ -4,10 +4,11 @@ import { useCvData } from '@/context/CvDataContext';
 const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const { cvData, updateCvData } = useCvData();
 
-  const handleAddHardSkill = (hardSkill: string) => {
-    if (hardSkill.trim()) {
+  const handleAddHardSkills = (hardSkills: string) => {
+    const skillsArray = hardSkills.split(',').map(skill => skill.trim()).filter(skill => skill);
+    if (skillsArray.length > 0) {
       updateCvData({
-        hardSkills: [...(cvData.hardSkills || []), hardSkill.trim()]
+        hardSkills: [...(cvData.hardSkills || []), ...skillsArray]
       });
     }
   };
@@ -18,10 +19,11 @@ const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
     });
   };
 
-  const handleAddSoftSkill = (softSkill: string) => {
-    if (softSkill.trim()) {
+  const handleAddSoftSkills = (softSkills: string) => {
+    const skillsArray = softSkills.split(',').map(skill => skill.trim()).filter(skill => skill);
+    if (skillsArray.length > 0) {
       updateCvData({
-        softSkills: [...(cvData.softSkills || []), softSkill.trim()]
+        softSkills: [...(cvData.softSkills || []), ...skillsArray]
       });
     }
   };
@@ -40,9 +42,9 @@ const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
     
     if (value.trim()) {
       if (type === 'hardSkill') {
-        handleAddHardSkill(value.trim());
+        handleAddHardSkills(value.trim());
       } else if (type === 'softSkill') {
-        handleAddSoftSkill(value.trim());
+        handleAddSoftSkills(value.trim());
       }
       (e.target as HTMLFormElement).reset();
     }
@@ -116,14 +118,14 @@ const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
           type="text"
           name="hardSkill"
           className="w-full sm:flex-1 px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-xs sm:text-sm text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
-          placeholder="Enter a hard skill (e.g., Docker, AWS, MongoDB)"
+          placeholder="Enter hard skills separated by commas (e.g., Docker, AWS, MongoDB)"
         />
         <button
           type="submit"
           className="px-4 py-2 bg-primary text-white rounded-md hover:bg-lightAccent transition-colors flex items-center justify-center text-xs sm:text-sm"
         >
           <Plus className="w-3 sm:w-4 h-3 sm:h-4 mr-1 sm:mr-2" />
-          Add Hard Skill
+          Add Hard Skills
         </button>
       </div>
     </form>
@@ -138,14 +140,14 @@ const SkillSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
           type="text"
           name="softSkill"
           className="w-full sm:flex-1 px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-xs sm:text-sm text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent"
-          placeholder="Enter a soft skill (e.g., Leadership, Communication)"
+          placeholder="Enter soft skills separated by commas (e.g., Leadership, Communication)"
         />
         <button
           type="submit"
           className="px-4 py-2 bg-primary text-white rounded-md hover:bg-lightAccent transition-colors flex items-center justify-center text-xs sm:text-sm"
         >
           <Plus className="w-3 sm:w-4 h-3 sm:h-4 mr-1 sm:mr-2" />
-          Add Soft Skill
+          Add Soft Skills
         </button>
       </div>
     </form>

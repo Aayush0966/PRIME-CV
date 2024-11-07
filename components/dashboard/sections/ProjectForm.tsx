@@ -29,12 +29,14 @@ const ProjectForm = ({ formData, onChange }: ProjectFormProps) => {
       onChange('description', generatedText);
       toast.success("Description generated successfully!", { duration: 3000 });
 
-    } catch (error: any) {
+    } catch (error: unknown) {
       let errorMessage = 'Error generating description.';
-      if (error.message.includes("quota")) {
+      if (error instanceof Error) {
+        if (error.message.includes("quota")) {
         errorMessage = "API quota exceeded. Try again later.";
       } else if (error.message.includes("network")) {
-        errorMessage = "Network error. Please check your connection.";
+          errorMessage = "Network error. Please check your connection.";
+        }
       }
       console.error('Description generation error:', error);
       toast.error(errorMessage, { duration: 4000 });

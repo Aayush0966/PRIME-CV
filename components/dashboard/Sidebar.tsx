@@ -20,7 +20,7 @@ const Sidebar = memo(({ activeMenu, setActiveMenu }: SidebarProps) => {
     ];
 
     return (
-        <div className="flex flex-col h-full w-20 md:w-24 bg-background dark:bg-darkBackground border-r border-background/10 shadow-lg  relative">
+        <div className="flex flex-col h-full w-20 md:w-24 bg-background dark:bg-darkBackground border-r shadow-lg  relative">
             <div className="absolute inset-0 bg-background/40 dark:bg-darkBackground/40 backdrop-blur-md" />
             <div className="flex-1 py-6 flex flex-col items-center space-y-6 md:space-y-8 relative">
                 {menuItems.map((item) => {
