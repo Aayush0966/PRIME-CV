@@ -137,7 +137,6 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
 
   // Function to save cvData to the database
   const saveCvDataToDB = async (data: CvData) => {
-    console.log('Saving cvData to DB:', data); // Debugging: Log the data being saved
     try {
       const response = await fetch('/api/cvData', {
         method: 'POST',
@@ -146,7 +145,6 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
         },
         body: JSON.stringify({cvData: data}),
       });
-      console.log(response);
       if (!response.ok) {
         throw new Error('Failed to save data');
       }
@@ -157,15 +155,12 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
 
    const debouncedSaveCvDataToDB = useCallback(() => debounce(saveCvDataToDB, 1 * 60 * 1000), []);
 
-  // Update localStorage and trigger debounced API call whenever cvData state changes
   const updateCvData = (data: Partial<CvData>) => {
-    console.log('Updating cvData with:', data); // Debugging: Log the incoming data
     setCvData(prev => {
       const newState = {
         ...prev,
         ...data
       };
-      console.log('New cvData state:', newState); // Debugging: Log the new state
       localStorage.setItem('cvData', JSON.stringify(newState));
       debouncedSaveCvDataToDB()(newState); // Call the debounced function
       return newState;

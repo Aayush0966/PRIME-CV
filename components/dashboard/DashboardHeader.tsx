@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { User, ChevronDown } from 'lucide-react';
 import { auth, signOut } from '@/auth';
 import { getUserFromDb } from '@/lib/dbConnect';
+import LogoutButton from './LogoutButton';
 
 const DashboardHeader = async () => {
   const session = await auth();
@@ -76,15 +77,7 @@ const DashboardHeader = async () => {
             </Link>
             
             <div className="h-px bg-gray-200 my-2"></div>
-            <button 
-              onClick={async () => {
-                'use server'
-                await signOut()
-              }} 
-              className="w-full px-3 py-2 hover:bg-red-50 text-red-600 rounded-lg text-center"
-            >
-              <span className="font-medium text-sm sm:text-base">Sign Out</span>
-            </button>
+            <LogoutButton />
           </div>
         </div>
       </div>
