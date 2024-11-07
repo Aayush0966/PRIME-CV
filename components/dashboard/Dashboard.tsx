@@ -35,7 +35,7 @@ const Dashboard = () => {
       
       setUser(userData);
     }
-  }, [session]);
+  }, [session, setUser]);
 
   useEffect(() => {
     if (selectedTemplate) {
@@ -50,15 +50,15 @@ const Dashboard = () => {
 
   const renderSelectedComponent = useMemo(() => {
     const components = [
-      <TemplateSelection />,
-      <Sections.AboutSection changeMenu={setActiveMenu} />,
-      <Sections.EducationSection changeMenu={setActiveMenu} />,
-      <Sections.ExperienceSection changeMenu={setActiveMenu} />,
-      <Sections.ProjectsSection changeMenu={setActiveMenu} />,
-      <Sections.SkillsSection changeMenu={setActiveMenu} />,
-      <Sections.ReferencesSection />,
+      <TemplateSelection key="template" />,
+      <Sections.AboutSection key="about" changeMenu={setActiveMenu} />,
+      <Sections.EducationSection key="education" changeMenu={setActiveMenu} />,
+      <Sections.ExperienceSection key="experience" changeMenu={setActiveMenu} />,
+      <Sections.ProjectsSection key="projects" changeMenu={setActiveMenu} />,
+      <Sections.SkillsSection key="skills" changeMenu={setActiveMenu} />,
+      <Sections.ReferencesSection key="references" />,
     ];
-    return components[activeMenu] || <TemplateSelection />;
+    return components[activeMenu] || <TemplateSelection key="template-default" />;
   }, [activeMenu]);
 
   const renderCvTemplate = useMemo(() => {
