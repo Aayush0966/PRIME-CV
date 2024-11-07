@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { User, ChevronDown } from 'lucide-react';
-import { auth, signOut } from '@/auth';
+import { auth } from '@/auth';
 import { getUserFromDb } from '@/lib/dbConnect';
 import LogoutButton from './LogoutButton';
 
