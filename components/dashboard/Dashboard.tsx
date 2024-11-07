@@ -15,7 +15,7 @@ import Sections from './sections/Sections';
 const Dashboard = () => {
   const [activeMenu, setActiveMenu] = useState(0); 
   const { selectedTemplate } = useUser();
-  const { cvData } = useCvData();
+  const { cvData, loadCvData } = useCvData();
   const [showPreview, setShowPreview] = useState(false);
   const cvRef = useRef<HTMLDivElement>(null);
   const { data: session } = useSession(); 
@@ -24,15 +24,7 @@ const Dashboard = () => {
   useEffect(() => {
     if (session?.user) {
       const userData = session.user;
-      
-      const storedCvData = localStorage.getItem('cvData');
-      
-      if (storedCvData) {
-        userData.cvData = JSON.parse(storedCvData);
-      } else if (session.user.cvData) {
-        localStorage.setItem('cvData', JSON.stringify(session.user.cvData));
-      }
-      
+      loadCvData();
       setUser(userData);
     }
   }, [session, setUser]);

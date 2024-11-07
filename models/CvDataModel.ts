@@ -5,4 +5,6 @@ const CvDataSchema = new mongoose.Schema({
     data: { type: Object, required: true },
   });
 
-export default mongoose.models.CvData || mongoose.model('CvData', CvDataSchema);
+const CvData = mongoose.models?.CvData || mongoose.model('CvData', CvDataSchema);
+
+export default CvData;
