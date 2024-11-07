@@ -11,7 +11,7 @@ const TemplateSelection = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+          <h1 className="text-3xl font-bold text-primary mb-4">
             Choose Your Perfect CV Template
           </h1>
           <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">

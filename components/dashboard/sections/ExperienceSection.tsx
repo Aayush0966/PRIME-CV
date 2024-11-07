@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { MoveRight, Trash2, Wand2 } from 'lucide-react';
+import { MoveRight, Trash2 } from 'lucide-react';
 import { useCvData } from '@/context/CvDataContext';
 import ExperienceForm from './ExperienceForm';
 

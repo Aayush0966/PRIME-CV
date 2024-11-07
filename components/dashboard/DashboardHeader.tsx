@@ -10,7 +10,7 @@ const DashboardHeader = async () => {
   const userData = await getUserFromDb(session?.user?.email ?? '')
 
   return (
-    <header className="border-b border-background/10 bg-background dark:bg-darkBackground shadow-sm dark:shadow-lg">
+    <header className="border-b bg-white dark:bg-darkBackground shadow-sm dark:shadow-lg">
       <div className="h-14 sm:h-16 md:h-20 px-2 sm:px-4 md:px-6 flex items-center justify-between mx-auto">
         {/* Left side - Made more compact on mobile */}
         <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-5">
