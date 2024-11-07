@@ -7,11 +7,11 @@ interface CvDataContextType {
   cvData: CvData; 
   setCvData: (cvData: CvData | ((prev: CvData) => CvData)) => void;
   updateCvData: (data: Partial<CvData>) => void;
+  loadCvData: () => Promise<void>; // New function to load data
 }
 
 // Create the CvDataContext
 const CvDataContext = createContext<CvDataContextType | undefined>(undefined);
-
 
 export function CvDataProvider({ children }: { children: ReactNode }) {
   const initialCvData: CvData = {
@@ -52,7 +52,6 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
         githubUrl: "https://github.com/example/campaign-manager",
         period: "2021 - 2022"
       },
-     
     ],
     education: [
       {
@@ -126,7 +125,6 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
     ],
   };
 
-  // Load initial state from localStorage or use default
   const [cvData, setCvData] = useState<CvData>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('cvData');
@@ -143,7 +141,7 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({cvData: data}),
+        body: JSON.stringify({ cvData: data }),
       });
       if (!response.ok) {
         throw new Error('Failed to save data');
@@ -153,22 +151,36 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
     }
   };
 
-   const debouncedSaveCvDataToDB = useCallback(() => debounce(saveCvDataToDB, 1 * 60 * 1000), []);
+  const debouncedSaveCvDataToDB = useCallback(() => debounce(saveCvDataToDB, 1 * 60 * 1000), []); // 1 minute
 
   const updateCvData = (data: Partial<CvData>) => {
     setCvData(prev => {
-      const newState = {
-        ...prev,
-        ...data
-      };
+      const newState = { ...prev, ...data };
       localStorage.setItem('cvData', JSON.stringify(newState));
       debouncedSaveCvDataToDB()(newState); // Call the debounced function
       return newState;
     });
   };
 
+  // Fetch user cvData from the database after login
+  const loadCvData = async () => {
+    try {
+      const response = await fetch('/api/cvData'); // Assuming this fetches the logged-in user's cvData
+      if (response.ok) {
+        const resData = await response.json();
+        const cvData = resData?.cvData?.data;
+        setCvData(cvData);  
+        localStorage.setItem('cvData', JSON.stringify(cvData));
+      } else {
+        console.error('Failed to fetch cvData');
+      }
+    } catch (error) {
+      console.error('Error fetching cvData:', error);
+    }
+  };
+
   return (
-    <CvDataContext.Provider value={{ cvData, setCvData, updateCvData }}>
+    <CvDataContext.Provider value={{ cvData, setCvData, updateCvData, loadCvData }}>
       {children}
     </CvDataContext.Provider>
   );
@@ -181,4 +193,4 @@ export function useCvData() {
     throw new Error('useCvData must be used within a CvDataProvider');
   }
   return context;
-} 
+}

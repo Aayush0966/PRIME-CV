@@ -2,7 +2,7 @@ import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import GithubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
-import { createUserInDb, getUserFromDb, getUserFromDbWithPassword, getUserWithCVData, updateUserInDb } from "./lib/dbConnect";
+import { createUserInDb, getUserFromDb, getUserFromDbWithPassword, updateUserInDb } from "./lib/dbConnect";
 import { comparePasswords } from "@/lib/utils/password";
 import IUser from "./models/userModel";
 
@@ -113,10 +113,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         session.user.image = token.image as string;
         session.user._id = token._id as string;
 
-        const cvData = await getUserWithCVData(session.user._id);
-        if (cvData) {
-          session.user.cvData = cvData.data;
-        }
+        
       }
       return session;
     },

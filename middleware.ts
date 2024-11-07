@@ -1,39 +1,40 @@
 // middleware.ts
-import { NextResponse } from "next/server";
-import { getToken } from "next-auth/jwt"; // Make sure you have this package installed
-import type { NextRequest } from "next/server";
+import { auth } from "./auth"
+import { NextResponse } from "next/server"
+import type { NextRequest } from "next/server"
 
-export async function middleware(req: NextRequest) {
-  const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
+// Paths that require authentication
+const protectedPaths = ['/dashboard', '/settings']
+// Paths that are only for non-authenticated users
+const authPaths = ['/', '/signin', '/signup']
 
-  // Get the pathname of the request
-  const { pathname } = req.nextUrl;
+export async function middleware(request: NextRequest) {
+  const session = await auth()
 
-  // If the user is authenticated (token exists)
-  if (token !== null) {
-    // Allow access to dashboard and settings
-    if (pathname === "/" || pathname === "/signin" || pathname === "/signup") {
-      return NextResponse.redirect(new URL("/dashboard", req.url)); // Redirect to dashboard
-    }
-  } else {
-    // If not authenticated, allow access to landing page, signin, and signup
-    if (pathname === "/dashboard" || pathname === "/settings") {
-      return NextResponse.redirect(new URL("/", req.url)); // Redirect to landing page
-    }
+  const path = request.nextUrl.pathname
+
+  // If user is logged in and trying to access auth pages, redirect to dashboard
+  if (session && authPaths.includes(path)) {
+    return NextResponse.redirect(new URL('/dashboard', request.url))
   }
 
-  // Allow the request to continue for all other paths
-  return NextResponse.next();
+  // If user is not logged in and trying to access protected pages, redirect to signin
+  if (!session && protectedPaths.includes(path)) {
+    return NextResponse.redirect(new URL('/signin', request.url))
+  }
+
+  return NextResponse.next()
 }
 
-// Define the paths that the middleware should apply to
 export const config = {
   matcher: [
-    "/", // Landing page
-    "/signin",
-    "/signup",
-    "/dashboard",
-    "/settings",
-    // Add more routes as needed
+    /*
+     * Match all paths except:
+     * 1. /api (API routes)
+     * 2. /_next (Next.js internals)
+     * 3. /static (static files)
+     * 4. /favicon.ico (favicon file)
+     */
+    "/((?!api|_next/static|_next/image|favicon.ico).*)"
   ],
-};
+}

@@ -10,7 +10,6 @@ declare module "next-auth" {
       image: string;
       email: string;
       provider?: string;
-      cvData?: any;
     };
     message?: string;
   }

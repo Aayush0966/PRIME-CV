@@ -59,11 +59,7 @@ const updateUserInDb = async (id: string, updates: Partial<typeof User>) => {
     return updatedUser;
 }
 
-const getUserWithCVData = async (id: string) => {
-    await connectDB();
-    const cvData = await CvDataModel.findOne({ userId: id });
-    return cvData;
-}
 
 
-export { connectDB, getUserFromDb, getUserFromDbWithPassword, getUserWithCVData, createUserInDb, updateUserInDb };
+
+export { connectDB, getUserFromDb, getUserFromDbWithPassword, createUserInDb, updateUserInDb };
