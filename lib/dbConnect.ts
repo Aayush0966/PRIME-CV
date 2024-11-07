@@ -1,4 +1,3 @@
-import CvDataModel from "@/models/CvDataModel";
 import User from "@/models/userModel";
 import mongoose from "mongoose";
 
