@@ -172,10 +172,10 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
         setCvData(cvData);  
         localStorage.setItem('cvData', JSON.stringify(cvData));
       } else {
-        console.error('Failed to fetch cvData');
+        console.log('user has no cvData');
       }
     } catch (error) {
-      console.error('Error fetching cvData:', error);
+      console.log('Error fetching cvData:', error);
     }
   };
 

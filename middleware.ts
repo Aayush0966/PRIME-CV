@@ -1,40 +1,43 @@
-// middleware.ts
-import { auth } from "./auth"
-import { NextResponse } from "next/server"
-import type { NextRequest } from "next/server"
+import { NextResponse } from 'next/server';
 
-// Paths that require authentication
-const protectedPaths = ['/dashboard', '/settings']
-// Paths that are only for non-authenticated users
-const authPaths = ['/', '/signin', '/signup']
+export function middleware(req: Request) {
+  const cookies = req.headers.get('cookie');
+  const isLoggedIn = cookies?.includes('authjs.session-token');
+  
+  // Get the pathname from the URL
+  const { pathname } = new URL(req.url);
 
-export async function middleware(request: NextRequest) {
-  const session = await auth()
+  // Define protected and auth-only routes
+  const protectedRoutes = ['/dashboard', '/settings'];
+  const authOnlyRoutes = ['/', '/signin', '/signup'];
 
-  const path = request.nextUrl.pathname
+  // Check if current path is a protected route or starts with /dashboard
+  const isProtectedRoute = protectedRoutes.some(route => pathname === route || pathname.startsWith('/dashboard'));
+  const isAuthOnlyRoute = authOnlyRoutes.includes(pathname);
 
-  // If user is logged in and trying to access auth pages, redirect to dashboard
-  if (session && authPaths.includes(path)) {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
+  if (isLoggedIn) {
+    // Logged in users shouldn't access auth-only routes
+    if (isAuthOnlyRoute) {
+      return NextResponse.redirect(new URL('/dashboard', req.url));
+    }
+    return NextResponse.next();
+  } else {
+    // Non-logged in users can't access protected routes
+    if (isProtectedRoute) {
+      return NextResponse.redirect(new URL('/signin', req.url));
+    }
+    return NextResponse.next();
   }
-
-  // If user is not logged in and trying to access protected pages, redirect to signin
-  if (!session && protectedPaths.includes(path)) {
-    return NextResponse.redirect(new URL('/signin', request.url))
-  }
-
-  return NextResponse.next()
 }
 
 export const config = {
   matcher: [
-    /*
-     * Match all paths except:
-     * 1. /api (API routes)
-     * 2. /_next (Next.js internals)
-     * 3. /static (static files)
-     * 4. /favicon.ico (favicon file)
-     */
-    "/((?!api|_next/static|_next/image|favicon.ico).*)"
-  ],
-}
+    '/',
+    '/signin',
+    '/signup',
+    '/dashboard/:path*',
+    '/dashboard',
+    '/settings',
+    '/_next/data/:path*/dashboard/:path*.json'
+  ]
+};
