@@ -1,3 +1,4 @@
+import CvDataModel from "@/models/CvDataModel";
 import User from "@/models/userModel";
 import mongoose from "mongoose";
 
@@ -58,4 +59,11 @@ const updateUserInDb = async (id: string, updates: Partial<typeof User>) => {
     return updatedUser;
 }
 
-export { connectDB, getUserFromDb, getUserFromDbWithPassword, createUserInDb, updateUserInDb };
+const getUserWithCVData = async (id: string) => {
+    await connectDB();
+    const cvData = await CvDataModel.findOne({ userId: id });
+    return cvData;
+}
+
+
+export { connectDB, getUserFromDb, getUserFromDbWithPassword, getUserWithCVData, createUserInDb, updateUserInDb };

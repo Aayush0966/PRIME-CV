@@ -19,13 +19,13 @@ const SignInFormContent = () => {
     setError(null);
     
     const result = await authenticate(formData);
-    
     if (result.error) {
       setError(result.error);
       setIsLoading(false);
     } else if (result.success) {
+
       toast.success('Successfully signed in!');
-      window.location.href = '/dashboard'; 
+      window.location.href = '/dashboard';
     }
   };
 

@@ -29,3 +29,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: "CV data saved successfully" }, { status: 200 });
 
 }
+
+    export async function GET(request: NextRequest) {
+    await connectDB();
+    const session = await auth();
+    if (!session) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    const cvData = await CvDataModel.findOne({ userId: session.user._id });
+    if (!cvData) {
+        return NextResponse.json({ error: "CV data not found" }, { status: 404 });
+    }
+    return NextResponse.json({ cvData }, { status: 200 });
+}
