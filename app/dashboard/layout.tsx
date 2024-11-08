@@ -6,8 +6,8 @@ import { SessionProvider } from 'next-auth/react';
 import { SidebarProvider } from '@/components/ui/sidebar';
 
 export const metadata: Metadata = {
-  title: 'Dashboard',
-  description: 'Dashboard layout for the application',
+  title: 'Dashboard | PRIME CV',
+  description: 'Dashboard layout for PRIME CV',
 };
 
 interface DashboardLayoutProps {

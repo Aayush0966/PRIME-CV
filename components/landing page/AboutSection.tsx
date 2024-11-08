@@ -18,7 +18,7 @@ function AboutSection() {
         <div className="text-center mb-10 sm:mb-16">
           <h2 className="inline-flex items-center justify-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600 dark:from-primary dark:to-purple-400">
             <Sparkles className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 mr-2 sm:mr-3 md:mr-4 text-primary" />
-            FutureResume
+            PRIME CV
           </h2>
           <p className="mt-3 sm:mt-4 text-lg sm:text-xl md:text-2xl text-secondary/80 dark:text-gray-300">Crafting tomorrow&apos;s careers, today.</p>
         </div>
@@ -36,7 +36,7 @@ function AboutSection() {
             </h3>
             
             <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-secondary/80 dark:text-gray-300 leading-relaxed">
-              As a passionate developer, I created FutureResume to simplify professional resume creation. Built with Next.js, Node.js, Tailwind CSS, Shadcn UI, and TypeScript, this tool blends technology with user-focused design, giving every job seeker a chance to stand out.
+              As a passionate developer, I created PRIME CV to simplify professional resume creation. Built with Next.js, Node.js, Tailwind CSS, Shadcn UI, and TypeScript, this tool blends technology with user-focused design, giving every job seeker a chance to stand out.
             </p>
 
             <div className="mt-10 sm:mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 text-secondary/80 dark:text-gray-300">
@@ -70,7 +70,7 @@ function AboutSection() {
                 width={1000}
                 height={1000}
                 src="/about.svg" 
-                alt="About FutureResume" 
+                alt="About PRIME CV" 
                 
                 className="drop-shadow-2xl animate-float dark:brightness-90"
               />

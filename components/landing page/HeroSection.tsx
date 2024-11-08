@@ -39,10 +39,10 @@ function HeroSection() {
 
               <div className="mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-6">
                 <Link href="/signup">
-                <Button className="w-full sm:w-auto px-8 sm:px-10 py-6 sm:py-7 bg-primary text-white text-lg sm:text-xl font-semibold rounded-full hover:bg-primary/90 transition-all transform hover:scale-105">
-                  Get started free
-                  <ArrowRight className="ml-2 h-5 w-5 sm:h-6 sm:w-6" />
-                </Button>
+                  <Button className="w-full sm:w-auto px-8 sm:px-10 py-6 sm:py-7 bg-primary text-white text-lg sm:text-xl font-semibold rounded-full hover:bg-primary/90 transition-all transform hover:scale-105">
+                    Get started free
+                    <ArrowRight className="ml-2 h-5 w-5 sm:h-6 sm:w-6" />
+                  </Button>
                 </Link>
                 <a href="#templates">
                 <Button variant="outline" className="w-full text-gray-800 sm:w-auto px-8 sm:px-10 py-6 sm:py-7 text-lg sm:text-xl rounded-full dark:border-white/20 dark:hover:bg-white/10">

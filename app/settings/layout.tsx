@@ -2,8 +2,8 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Settings | CV Builder',
-  description: 'Manage your CV Builder settings and preferences'
+  title: 'Settings | PRIME CV',
+  description: 'Manage your PRIME CV settings and preferences'
 }
 
 export default function SettingsLayout({
