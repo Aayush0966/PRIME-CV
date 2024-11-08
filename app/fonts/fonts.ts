@@ -5,6 +5,7 @@ export const geist = localFont({
   src: './GeistVF.woff',
   variable: '--font-geist',
   display: 'swap',
+  preload: false,
 })
 
 export const poppins = Poppins({
@@ -12,6 +13,8 @@ export const poppins = Poppins({
   weight: ['400', '500', '600', '700'],
   variable: '--font-poppins',
   display: 'swap',
+  preload: false,
+
 })
 
 export const roboto = Roboto({
@@ -19,6 +22,7 @@ export const roboto = Roboto({
   weight: ['400', '500', '700'],
   variable: '--font-roboto',
   display: 'swap',
+  preload: false,
 })
 
 export const kurale = Kurale({
@@ -26,4 +30,5 @@ export const kurale = Kurale({
   weight: ['400'],
   variable: '--font-kurale',
   display: 'swap',
+  preload: false,
 }) 
