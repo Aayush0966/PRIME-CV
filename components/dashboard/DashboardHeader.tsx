@@ -67,7 +67,7 @@ const DashboardHeader = async () => {
             <div className="hidden sm:block text-lg font-semibold px-3 py-2">My Account</div>
             <div className="h-px bg-gray-200 my-2"></div>
             
-            <Link href="/settings" className="block">
+            <Link href="/settings" prefetch={true} className="block">
               <button className="w-full px-3 py-2 hover:bg-blue-50 hover:dark:text-gray-900 rounded-lg text-left">
                 <div className="flex flex-col">
                   <span className="font-medium text-sm sm:text-base">Preferences</span>

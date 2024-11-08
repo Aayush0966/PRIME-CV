@@ -1,11 +1,11 @@
-import { Session, User } from "next-auth";
+import { User } from "next-auth";
 import { updateProfile } from "@/app/actions/profile";
 import { redirect } from "next/navigation";
 import ProfileImageUpload from './ProfileImageUpload'
 
-export default function ProfileSettings({userData, session}: {userData: User, session: Session}) {
-  async function handleSubmit(formData: FormData) {
-    const isUpdated = await updateProfile(formData, session.user._id);
+export default function ProfileSettings({userData}: {userData: User}) {
+  async function handleSubmit(formData: FormData) {    
+    const isUpdated = await updateProfile(formData, userData._id);
 
     if (isUpdated.success === true) {
       redirect('/settings?success=Profile updated successfully!');
