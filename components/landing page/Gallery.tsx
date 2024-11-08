@@ -37,7 +37,7 @@ const Gallery = () => {
         <div className="flex items-center justify-center gap-2 mb-6 sm:hidden">
           <div className="flex items-center gap-3 px-4 py-2 rounded-full bg-secondary/5 dark:bg-white/5">
             <ChevronLeft className="w-4 h-4 text-primary animate-pulse" />
-            <span className="text-sm text-secondary/60">Swipe to explore</span>
+            <span className="text-sm text-secondary/60 dark:text-white/60">Swipe to explore</span>
             <ChevronRight className="w-4 h-4 text-primary animate-pulse" />
           </div>
         </div>
