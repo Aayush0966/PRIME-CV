@@ -14,6 +14,7 @@ const SocialAuth = () => {
       <button
         onClick={() => handleSignIn('google')}
         type="button"
+        aria-label="Sign in with Google"
         className="group inline-flex justify-center items-center px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all duration-300"
       >
         <svg className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24">
@@ -27,6 +28,7 @@ const SocialAuth = () => {
       <button
         onClick={() => handleSignIn('facebook')}
         type="button"
+        aria-label="Sign in with Facebook"
         className="group inline-flex justify-center items-center px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all duration-300"
       >
         <svg className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
@@ -37,6 +39,7 @@ const SocialAuth = () => {
       <button
         onClick={() => handleSignIn('github')}
         type="button"
+        aria-label="Sign in with GitHub"
         className="group inline-flex justify-center items-center px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all duration-300"
       >
         <svg className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">

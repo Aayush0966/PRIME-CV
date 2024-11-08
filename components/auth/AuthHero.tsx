@@ -1,4 +1,6 @@
 import { FileText, Star, Briefcase } from 'lucide-react';
+import Image from 'next/image';
+import logo from '@/public/image.png';
 
 const AuthHero = () => {
   return (
@@ -16,8 +18,8 @@ const AuthHero = () => {
       <div className="relative flex flex-col justify-center items-center w-full p-12 text-white">
         <div className="mb-12 transform hover:scale-105 transition-transform duration-300">
           <div className="flex items-center justify-center space-x-3">
-            <FileText className="w-12 h-12" />
-            <h1 className="text-4xl font-bold">FutureResume</h1>
+            <Image src={logo} alt="PRIME CV Logo" width={100} height={100} />
+            <h1 className="text-4xl font-bold">PRIME CV</h1>
           </div>
           <p className="text-lg text-center mt-2">Building tomorrow&apos;s careers, today</p>
         </div>

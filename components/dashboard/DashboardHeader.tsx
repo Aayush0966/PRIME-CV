@@ -5,6 +5,7 @@ import { User, ChevronDown } from 'lucide-react';
 import { auth } from '@/auth';
 import { getUserFromDb } from '@/lib/dbConnect';
 import LogoutButton from './LogoutButton';
+import logo from '@/public/image.png';
 
 const DashboardHeader = async () => {
   const session = await auth();
@@ -17,11 +18,11 @@ const DashboardHeader = async () => {
         <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-5">
           <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-xl">
             <Image 
-              src="https://img.icons8.com/external-kmg-design-outline-color-kmg-design/32/external-cv-human-resources-kmg-design-outline-color-kmg-design.png"  
+              src={logo}
               alt="Logo" 
-              width={24}
-              height={24}
-              className="rounded-full object-contain dark:brightness-0 dark:invert sm:w-7 sm:h-7 md:w-8 md:h-8"
+              width={120}
+              height={120}
+              className="rounded-full object-contain sm:w-7 sm:h-7 md:w-8 md:h-8"
             />
           </div>
           <div className="flex flex-col">

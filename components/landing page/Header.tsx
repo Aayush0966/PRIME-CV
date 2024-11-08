@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import MobileMenu from './MobileMenu';
+import logo from '@/public/image.png';
 
 function Header() {
   return (
@@ -14,15 +15,15 @@ function Header() {
             <div className="flex items-center">
               <div className="relative h-10 w-10">
                 <Image 
-                  src="https://img.icons8.com/external-kmg-design-outline-color-kmg-design/32/external-cv-human-resources-kmg-design-outline-color-kmg-design.png" 
-                  alt="FutureResume Logo" 
+                  src={logo}
+                  alt="PRIME CV Logo" 
                   fill
-                  sizes="(max-width: 768px) 40px, 40px"
+                  sizes="(max-width: 768px) 120px, 120px"
                   className="rounded-full object-contain"
                 />
               </div>
-              <span className="ml-3 text-xl sm:text-2xl font-bold text-secondary dark:text-white">
-                FutureResume
+              <span className="ml-3 text-3xl font-bold text-secondary dark:text-white">
+                PRIME CV
               </span>
             </div>
           </Link>
@@ -49,6 +50,7 @@ function Header() {
             <Link href="/signin">
             <Button 
               className="rounded-full px-6 bg-primary text-white hover:bg-primary/90 dark:bg-primary dark:text-white dark:hover:bg-primary/90 duration-300 transition-all transform hover:scale-105"
+              style={{ color: 'white' }}
             >
               Sign in
             </Button>

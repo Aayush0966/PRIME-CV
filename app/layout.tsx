@@ -6,9 +6,12 @@ import { SessionProvider } from "next-auth/react";
 import { geist, poppins, roboto, kurale } from '@/app/fonts/fonts'
 
 export const metadata: Metadata = {
-  title: "CV Builder",
+  title: "PRIME CV",
   description: "Build your CV with ease",
-};
+  icons: {
+    icon: '/image.png',
+  },
+}
 
 export default function RootLayout({
   children,

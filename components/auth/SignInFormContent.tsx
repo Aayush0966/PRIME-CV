@@ -131,7 +131,7 @@ const SignInFormContent = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          New to FutureResume?{' '}
+          New to PRIME CV?{' '}
           <Link
             href="/signup"
             className="font-medium text-primary hover:text-primary/80 transition-colors duration-300 hover:underline"

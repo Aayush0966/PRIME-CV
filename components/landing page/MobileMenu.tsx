@@ -13,6 +13,7 @@ export default function MobileMenu() {
     <div className="md:hidden">
       <Button 
         variant="ghost" 
+        aria-label={isOpen ? 'Close menu' : 'Open menu'} // Adding accessible name for the button
         className="text-secondary dark:text-white"
         onClick={() => setIsOpen(!isOpen)}
       >

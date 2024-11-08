@@ -2,7 +2,7 @@ import React from 'react'
 import Image from 'next/image'
 import { Github, Linkedin, Mail, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
-import { Button } from '../ui/button'
+import logo from '@/public/image.png';
 
 function Footer() {
   return (
@@ -14,15 +14,15 @@ function Footer() {
             <div className="flex items-center">
               <div className="relative h-12 w-12">
                 <Image 
-                  src="https://img.icons8.com/external-kmg-design-outline-color-kmg-design/32/external-cv-human-resources-kmg-design-outline-color-kmg-design.png" 
-                  alt="FutureResume Logo" 
+                  src={logo}
+                  alt="PRIME CV Logo" 
                   fill
-                  sizes="(max-width: 768px) 40px, 40px"
-                  className="rounded-full object-contain dark:brightness-0 dark:invert"
+                  sizes="(max-width: 768px) 120px, 120px"
+                  className="rounded-full object-contain"
                 />
               </div>
               <span className="ml-3 text-2xl font-bold text-secondary dark:text-white">
-                FutureResume
+                PRIME CV
               </span>
             </div>
             <p className="mt-4 text-sm text-gray-600 dark:text-gray-400 max-w-xs">
@@ -51,20 +51,19 @@ function Footer() {
           {/* Contact */}
           <div className="flex flex-col items-center md:items-start">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Get in Touch</h3>
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=aayushx699@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button 
-                className="w-full md:w-auto mb-4 rounded-full px-6 py-2 bg-primary text-white hover:bg-primary/90 dark:bg-primary dark:text-white dark:hover:bg-primary/90 transition-all transform hover:scale-105 flex items-center justify-center"
+            <div className="flex justify-center md:justify-start mb-4"> {/* Changed items-center to justify-center and added md:justify-start */}
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=aayushx699@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full px-6 py-2 bg-primary text-white hover:bg-primary/90 dark:bg-primary dark:text-white dark:hover:bg-primary/90 transition-all transform hover:scale-105 flex items-center justify-center"
               >
                 <Mail className="mr-2 h-4 w-4" />
                 Contact Me
-              </Button>
-            </a>
+              </a>
+            </div>
 
-            <div className="flex space-x-4">
+            <div className="flex justify-center space-x-4"> {/* Changed items-center to justify-center */}
               <a 
                 href="https://github.com/Aayush0966"
                 target="_blank"
@@ -99,7 +98,7 @@ function Footer() {
         {/* Bottom section */}
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800/30 text-center">
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            © {new Date().getFullYear()} FutureResume. Designed and built by Aayush Budhathoki. All rights reserved.
+            © {new Date().getFullYear()} PRIME CV. Designed and built by Aayush Budhathoki. All rights reserved.
           </p>
         </div>
       </div>

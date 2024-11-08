@@ -34,15 +34,44 @@ const nextConfig: NextConfig = {
       source: '/:path*',
       headers: [
         {
+          key: 'X-Content-Type-Options',
+          value: 'nosniff',
+        },
+        {
+          key: 'X-Frame-Options',
+          value: 'DENY',
+        },
+        {
+          key: 'X-XSS-Protection',
+          value: '1; mode=block',
+        },
+        {
+          key: 'Referrer-Policy',
+          value: 'strict-origin-when-cross-origin',
+        },
+        {
           key: 'Cache-Control',
           value: 's-maxage=1, stale-while-revalidate',
         },
         {
           key: 'Permissions-Policy',
-          value: 'geolocation=(self), microphone=(), camera=()' // Update as per requirements
+          value: 'geolocation=(self), microphone=(), camera=()'
         },
       ],
     },
+    {
+      source: '/sw.js',
+      headers: [
+        {
+          key: 'Content-Type',
+          value: 'application/javascript; charset=utf-8',
+        },
+        {
+          key: 'Cache-Control',
+          value: 'no-cache, no-store, must-revalidate',
+        },
+      ],
+    }
   ],
 }
 
