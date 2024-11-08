@@ -13,7 +13,7 @@ interface WebpackConfigContext {
 }
 
 const nextConfig: NextConfig = {
-  eslint:{
+  eslint: {
     ignoreDuringBuilds: true,
   },
   typescript: {
@@ -22,26 +22,11 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     remotePatterns: [
-      {
-        hostname: 'img.icons8.com',
-        protocol: 'https',
-      },
-      {
-        hostname: 'res.cloudinary.com',
-        protocol: 'https',
-      },
-      {
-        hostname: 'lh3.googleusercontent.com',
-        protocol: 'https',
-      },
-      {
-        hostname: 'avatars.githubusercontent.com',
-        protocol: 'https',
-      },
-      {
-        hostname: 'assets.aceternity.com',
-        protocol: 'https',
-      },
+      { hostname: 'img.icons8.com', protocol: 'https' },
+      { hostname: 'res.cloudinary.com', protocol: 'https' },
+      { hostname: 'lh3.googleusercontent.com', protocol: 'https' },
+      { hostname: 'avatars.githubusercontent.com', protocol: 'https' },
+      { hostname: 'assets.aceternity.com', protocol: 'https' },
     ],
   },
   headers: async () => [
@@ -51,6 +36,10 @@ const nextConfig: NextConfig = {
         {
           key: 'Cache-Control',
           value: 's-maxage=1, stale-while-revalidate',
+        },
+        {
+          key: 'Permissions-Policy',
+          value: 'geolocation=(self), microphone=(), camera=()' // Update as per requirements
         },
       ],
     },
@@ -74,22 +63,21 @@ module.exports = (phase: string): NextConfig => {
           new (require('terser-webpack-plugin'))({
             terserOptions: {
               compress: {
-                drop_console: true,
+                drop_console: true, // Removes console logs for production build
               },
               output: {
-                comments: false,
+                comments: false, // Removes comments in production build
               },
             },
           }) as WebpackPluginInstance
         )
 
-        // Add any additional webpack configurations here
-        // For example, you might want to adjust how WebSockets are handled
+        // Example Webpack custom configurations (adjust if needed)
         if (config.externals) {
-          config.externals = Array.isArray(config.externals) ? config.externals : [config.externals];
+          config.externals = Array.isArray(config.externals) ? config.externals : [config.externals]
           config.externals.push({
             'isomorphic-ws': 'isomorphic-ws',
-          });
+          })
         }
 
         // Important: return the modified config
