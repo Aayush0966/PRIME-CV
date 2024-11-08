@@ -1,8 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Menu } from 'lucide-react';
 import Link from 'next/link';
+import MobileMenu from './MobileMenu';
 
 function Header() {
   return (
@@ -11,25 +11,24 @@ function Header() {
         <div className="flex justify-between items-center h-20">
           {/* Logo and Brand */}
           <Link href="/">
-          <div className="flex items-center">
-            <div className="relative h-10 w-10">
-              <Image 
-                src="https://img.icons8.com/external-kmg-design-outline-color-kmg-design/32/external-cv-human-resources-kmg-design-outline-color-kmg-design.png" 
-                alt="FutureResume Logo" 
-                fill
-                sizes="(max-width: 768px) 40px, 40px"
-                className="rounded-full object-contain"
-              />
+            <div className="flex items-center">
+              <div className="relative h-10 w-10">
+                <Image 
+                  src="https://img.icons8.com/external-kmg-design-outline-color-kmg-design/32/external-cv-human-resources-kmg-design-outline-color-kmg-design.png" 
+                  alt="FutureResume Logo" 
+                  fill
+                  sizes="(max-width: 768px) 40px, 40px"
+                  className="rounded-full object-contain"
+                />
+              </div>
+              <span className="ml-3 text-xl sm:text-2xl font-bold text-secondary dark:text-white">
+                FutureResume
+              </span>
             </div>
-            <span className="ml-3 text-xl sm:text-2xl font-bold text-secondary dark:text-white">
-              FutureResume
-            </span>
-          </div>
           </Link>
-          {/* Mobile menu button */}
-          <Button variant="ghost" className="md:hidden text-secondary dark:text-white">
-            <Menu className="h-6 w-6" />
-          </Button>
+
+          {/* Mobile menu */}
+          <MobileMenu />
 
           {/* Desktop navigation */}
           <nav className="hidden md:flex items-center gap-8">
