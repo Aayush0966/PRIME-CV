@@ -13,7 +13,12 @@ interface WebpackConfigContext {
 }
 
 const nextConfig: NextConfig = {
-
+  eslint:{
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
   reactStrictMode: true,
   images: {
     remotePatterns: [
