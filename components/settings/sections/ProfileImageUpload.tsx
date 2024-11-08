@@ -49,6 +49,7 @@ export default function ProfileImageUpload({ userData, onImageChange }: ProfileI
     <div className="relative group">
       <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/50 to-purple-600/50 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 blur-lg"></div>
       <Image
+        priority
         src={previewUrl}
         width={128}
         height={128}

@@ -1,6 +1,5 @@
 import { deleteAccount, updatePassword } from "@/app/actions/profile";
 import {  signOut } from "@/auth";
-import { Session } from "next-auth";
 import { redirect } from "next/navigation";
 import {
   AlertDialog,
@@ -13,8 +12,9 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { User } from "next-auth";
 
-export default function AccountSettings({session}: {session: Session}) {  
+export default function AccountSettings({userData}: {userData: User}) {  
   async function handlePasswordChange(formData: FormData) {
     const currentPassword = formData.get('currentPassword')?.toString();
     const newPassword = formData.get('newPassword')?.toString();
@@ -24,12 +24,12 @@ export default function AccountSettings({session}: {session: Session}) {
       return;
     }
 
-    await updatePassword(currentPassword, newPassword, session.user._id);
+    await updatePassword(currentPassword, newPassword, userData._id);
     console.log('Password updated');
   }
 
   async function handleDeleteAccount() {
-    await deleteAccount(session.user._id);
+    await deleteAccount(userData._id);
     await signOut();
     redirect('/signin');
   }

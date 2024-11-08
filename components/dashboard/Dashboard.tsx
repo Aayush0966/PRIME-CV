@@ -27,7 +27,7 @@ const Dashboard = () => {
       loadCvData();
       setUser(userData);
     }
-  }, [session, setUser, loadCvData]);
+  }, [session, setUser]);
 
   useEffect(() => {
     if (selectedTemplate) {

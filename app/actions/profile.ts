@@ -3,6 +3,7 @@
 import { connectDB } from "@/lib/dbConnect";
 import User from "@/models/userModel";
 import { comparePasswords, saltAndHashPassword } from "@/lib/utils/password";
+import { revalidatePath } from 'next/cache'
 
 
 export async function getUser(id: string) {
@@ -37,6 +38,8 @@ export async function updateProfile(formData: FormData, id: string) {
     user.email = data.email;
     await user.save({validateBeforeSave: false});
 
+    revalidatePath('/settings')
+    
     return { success: true };
   } catch (error) {
     console.error('Error in updateProfile:', error);

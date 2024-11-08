@@ -5,7 +5,6 @@ import ThemeSettings from './sections/ThemeSettings'
 import AccountSettings from './sections/AccountSettings'
 import { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useSession } from 'next-auth/react'
 import { User } from 'next-auth'
 import { toast } from 'react-hot-toast'
 
@@ -14,7 +13,6 @@ const SettingsLayout = ({userData}: { userData: User}) => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const successMessage = searchParams.get('success')
-  const {data: session} = useSession()
 
   const menuItems = [
     { id: 'profile', label: 'Profile', icon: '👤', component: ProfileSettings },
@@ -25,11 +23,11 @@ const SettingsLayout = ({userData}: { userData: User}) => {
   const getActiveComponent = () => {
     switch (activeSection) {
       case 'profile':
-        return session ? <ProfileSettings userData={userData} session={session} /> : null;
+        return <ProfileSettings userData={userData} />;
       case 'theme':
         return <ThemeSettings />;
       case 'account':
-        return userData?.provider === "credentials" ? session ? <AccountSettings session={session} /> : null : null;
+        return userData?.provider === "credentials" ? <AccountSettings userData={userData} /> : null;
       default:
         return (
           <div className="text-center text-gray-500 dark:text-gray-400">
@@ -40,15 +38,7 @@ const SettingsLayout = ({userData}: { userData: User}) => {
   }
 
   useEffect(() => {
-    let toastId: string | undefined;
-    if (successMessage) {
-      toastId = toast.success(successMessage);
-    }
-    return () => {
-      if (toastId) {
-        toast.dismiss(toastId);
-      }
-    };
+    toast.success(successMessage);
   }, [successMessage]);
 
   return (
