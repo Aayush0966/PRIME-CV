@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { MoveRight, Trash2 } from 'lucide-react';
 import { useCvData } from '@/context/CvDataContext';
 import ExperienceForm from './ExperienceForm';
-
+import ExistingExperience from './ExistingExperience';
 
 const ExperienceSection = ({ changeMenu }: { changeMenu: (id: number) => void }) => {
   const { cvData, updateCvData } = useCvData();
@@ -32,38 +32,7 @@ const ExperienceSection = ({ changeMenu }: { changeMenu: (id: number) => void })
     updateCvData({ experience: updatedExperience });
   };
 
-  // Add this new component to display existing experience
-  const ExistingExperience = () => (
-    <div className="space-y-4 mb-6">
-      {cvData.experience.map((exp, index) => (
-        <div key={index} className="p-4 bg-background dark:bg-darkBackground rounded-lg border border-gray-200 dark:border-gray-800">
-          <div className="flex justify-between items-start">
-            <div className="flex-1">
-              <div className="flex justify-between items-start pr-4">
-                <h3 className="font-semibold text-primary">{exp.company}</h3>
-                <span className="text-sm text-secondary dark:text-gray-400">{exp.period}</span>
-              </div>
-              <p className="text-secondary dark:text-gray-300 font-medium">{exp.title}</p>
-              {exp.achievements.length > 0 && (
-                <ul className="mt-2 space-y-1 text-sm text-secondary dark:text-gray-400">
-                  {exp.achievements.map((achievement, i) => (
-                    <li key={i} className="list-disc ml-4">{achievement}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-            <button
-              onClick={() => removeExperience(index)}
-              className="p-2 text-gray-500 hover:text-red-500 transition-colors"
-              aria-label="Remove experience"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+  
 
   return (
     <div className="p-4 sm:p-6 w-full max-w-4xl mx-auto">
@@ -74,7 +43,7 @@ const ExperienceSection = ({ changeMenu }: { changeMenu: (id: number) => void })
         Add your professional experience to showcase your career journey.
       </p>
 
-      {cvData.experience?.length > 0 && <ExistingExperience />}
+      {cvData.experience?.length > 0 && <ExistingExperience removeExperience={(i) => removeExperience(i)} cvData={cvData} />}
 
       <div className="mt-6">
         <h2 className="text-xl font-semibold text-primary mb-4">Add New Experience</h2>

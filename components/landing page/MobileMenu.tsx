@@ -13,14 +13,13 @@ export default function MobileMenu() {
     <div className="md:hidden">
       <Button 
         variant="ghost" 
-        aria-label={isOpen ? 'Close menu' : 'Open menu'} // Adding accessible name for the button
+        aria-label={isOpen ? 'Close menu' : 'Open menu'} 
         className="text-secondary dark:text-white"
         onClick={() => setIsOpen(!isOpen)}
       >
         {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
       </Button>
 
-      {/* Mobile menu overlay */}
       <div
         className={cn(
           'fixed bg-background/80 dark:bg-darkBackground/80 z-50 transition-all duration-300',
@@ -29,7 +28,6 @@ export default function MobileMenu() {
         onClick={() => setIsOpen(false)}
       />
 
-      {/* Mobile menu content */}
       <div
         className={cn(
           'fixed right-0 top-[80px] w-full max-w-[300px] h-[calc(100vh-80px)] bg-background dark:bg-darkBackground border-l border-gray-200 dark:border-gray-800/30 p-6 z-50 transition-all duration-300 transform',

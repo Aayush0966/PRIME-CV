@@ -1,6 +1,11 @@
 import mongoose from "mongoose";
 
-const CvDataSchema = new mongoose.Schema({
+interface ICvData {
+    userId: mongoose.Schema.Types.ObjectId;
+    data: object;
+}
+
+const CvDataSchema = new mongoose.Schema<ICvData>({
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     data: { type: Object, required: true },
   });

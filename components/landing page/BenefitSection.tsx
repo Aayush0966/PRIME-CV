@@ -67,7 +67,6 @@ const benefits = [
 function BenefitSection() {
   return (
     <div id='features' className="relative py-24 bg-background dark:bg-[#1A1A1A]">
-      {/* Background patterns */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 dark:bg-primary/3 rounded-full mix-blend-multiply dark:mix-blend-overlay filter blur-xl animate-blob animation-delay-4000" />
         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-300/5 dark:bg-purple-500/3 rounded-full mix-blend-multiply dark:mix-blend-overlay filter blur-xl animate-blob" />

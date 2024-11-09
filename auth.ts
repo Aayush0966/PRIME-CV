@@ -15,6 +15,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             email: string;
             password: string;
           };
+          
           const user = await getUserFromDbWithPassword(email);
         
 

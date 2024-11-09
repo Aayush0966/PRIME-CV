@@ -27,7 +27,6 @@ function StepsSection() {
 
   return (
     <section className="relative py-24 md:py-32 bg-gradient-to-b from-background to-background/80 dark:from-[#1A1A1A] dark:to-[#1A1A1A]/80 overflow-hidden">
-      {/* Enhanced animated background patterns */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-primary/5 dark:bg-primary/10 rounded-full mix-blend-multiply dark:mix-blend-overlay filter blur-3xl animate-blob" />
         <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-purple-300/5 dark:bg-purple-500/10 rounded-full mix-blend-multiply dark:mix-blend-overlay filter blur-2xl animate-blob animation-delay-2000" />
@@ -39,7 +38,6 @@ function StepsSection() {
         </h2>
 
         <div className="relative">
-          {/* Timeline */}
           <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-primary/20 dark:bg-primary/10 transform -translate-x-1/2 hidden lg:block" />
 
           {steps.map((step, index) => (
