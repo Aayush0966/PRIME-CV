@@ -1,4 +1,4 @@
-import AuthHero from '@/components/auth/AuthHero';
+import AuthHero from '@/components/ui/AuthHero';
 import SignInForm from '@/components/auth/SignInForm';
 
 export const metadata = {

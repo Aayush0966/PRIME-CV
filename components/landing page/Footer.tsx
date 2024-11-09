@@ -9,7 +9,6 @@ function Footer() {
     <footer className="bg-white dark:bg-darkBackground border-t border-gray-200 dark:border-gray-800/30">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {/* Logo and Brand */}
           <div className="flex flex-col items-start">
             <div className="flex items-center">
               <div className="relative h-12 w-12">
@@ -30,7 +29,6 @@ function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
           <div className="flex flex-col items-center md:items-start">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Explore</h3>
             <ul className="space-y-2 text-center md:text-left">
@@ -48,10 +46,9 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div className="flex flex-col items-center md:items-start">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Get in Touch</h3>
-            <div className="flex justify-center md:justify-start mb-4"> {/* Changed items-center to justify-center and added md:justify-start */}
+            <div className="flex justify-center md:justify-start mb-4">
               <a
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=aayushx699@gmail.com"
                 target="_blank"
@@ -63,7 +60,7 @@ function Footer() {
               </a>
             </div>
 
-            <div className="flex justify-center space-x-4"> {/* Changed items-center to justify-center */}
+            <div className="flex justify-center space-x-4">
               <a 
                 href="https://github.com/Aayush0966"
                 target="_blank"
@@ -95,7 +92,6 @@ function Footer() {
           </div>
         </div>
 
-        {/* Bottom section */}
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800/30 text-center">
           <p className="text-sm text-gray-600 dark:text-gray-400">
             © {new Date().getFullYear()} PRIME CV. Designed and built by Aayush Budhathoki. All rights reserved.

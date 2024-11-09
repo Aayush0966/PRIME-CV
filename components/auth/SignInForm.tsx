@@ -1,4 +1,4 @@
-import MobileLogo from './MobileLogo';
+import MobileLogo from '../ui/MobileLogo';
 import SignInFormContent from './SignInFormContent';
 
 const SignInForm = () => {

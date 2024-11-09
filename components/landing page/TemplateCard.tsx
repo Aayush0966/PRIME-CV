@@ -12,10 +12,8 @@ const TemplateCard = ({
   }) => (
     <div className="group relative min-w-[280px] sm:min-w-[400px] h-[400px] sm:h-[650px] perspective">
       <div className="absolute inset-0 bg-white dark:bg-gray-800/90 rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl dark:shadow-black/30 overflow-hidden transition-all duration-500 ease-out transform active:scale-95 sm:group-hover:scale-105">
-        {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         
-        {/* Template image */}
         <Image
           src={src}
           alt={`CV Template ${(index % imageCount) + 1}`}
@@ -26,7 +24,6 @@ const TemplateCard = ({
           className="transition-transform duration-500 group-hover:scale-105"
         />
   
-        {/* Content overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-100 sm:opacity-0 group-hover:opacity-100 transition-all duration-300">
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-white text-center transform sm:translate-y-6 sm:group-hover:translate-y-0 transition-transform duration-500">
             <p className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">Template {(index % imageCount) + 1}</p>
@@ -43,7 +40,6 @@ const TemplateCard = ({
           </div>
         </div>
   
-        {/* Shine effect */}
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
           <div className="absolute top-0 -left-[100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent transform group-hover:translate-x-[400%] transition-transform duration-1000 ease-in-out" />
         </div>

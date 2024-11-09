@@ -4,9 +4,33 @@ import { BookOpen, Users, Gift, Sparkles, Code } from 'lucide-react';
 import Image from 'next/image';
 
 function AboutSection() {
+
+  const info = [
+    {
+      icon: <BookOpen/>,
+      title: "AI-Powered Updates",
+      description: "Stay ahead with AI-driven resume optimization.",
+    },
+    {
+      icon: <Users/>,
+      title: "Community-Driven",
+      description: "Leverage insights from successful job seekers.",
+    },
+    {
+      icon: <Gift/>,
+      title: "Always Free",
+      description: "Access all features at no cost, forever.",
+    },
+    {
+      icon: <Code/>,
+      title: "Built with Next.js",
+      description: "Modern, efficient, and built to scale.",
+    },
+
+  ];
+
   return (
     <div id='about' className="relative py-12 sm:py-16 md:py-20 lg:py-28 bg-gradient-to-b from-background via-background/95 to-background/90 dark:from-[#1A1A1A] dark:via-[#1A1A1A]/95 dark:to-[#1A1A1A]/90 overflow-hidden">
-      {/* Background Patterns */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-primary/10 dark:bg-primary/5 rounded-full blur-3xl animate-blob" />
         <div className="absolute top-3/4 right-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-purple-300/10 dark:bg-purple-500/5 rounded-full blur-3xl animate-blob animation-delay-2000" />
@@ -14,7 +38,6 @@ function AboutSection() {
       </div>
 
       <div className="relative max-w-[1800px] mx-auto px-6 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="text-center mb-10 sm:mb-16">
           <h2 className="inline-flex items-center justify-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600 dark:from-primary dark:to-purple-400">
             <Sparkles className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 mr-2 sm:mr-3 md:mr-4 text-primary" />
@@ -24,7 +47,6 @@ function AboutSection() {
         </div>
 
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
-          {/* Left Content */}
           <div className="flex-1 w-full max-w-2xl lg:max-w-none text-center lg:text-left">
             <Badge variant="outline" className="mb-6 sm:mb-8 px-4 sm:px-5 py-1.5 sm:py-2 text-sm sm:text-base font-medium dark:bg-white/10 rounded-full">
               About Our Mission
@@ -40,30 +62,19 @@ function AboutSection() {
             </p>
 
             <div className="mt-10 sm:mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 text-secondary/80 dark:text-gray-300">
-              <div className="flex flex-col items-center lg:items-start gap-2 p-3 sm:p-4 rounded-xl bg-white/50 dark:bg-white/5 backdrop-blur-sm transition-all hover:scale-105">
-                <BookOpen className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
-                <span className="text-sm sm:text-base font-semibold">AI-Powered Updates</span>
-                <p className="text-xs sm:text-sm text-center lg:text-left">Stay ahead with AI-driven resume optimization.</p>
-              </div>
-              <div className="flex flex-col items-center lg:items-start gap-2 p-3 sm:p-4 rounded-xl bg-white/50 dark:bg-white/5 backdrop-blur-sm transition-all hover:scale-105">
-                <Users className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
-                <span className="text-sm sm:text-base font-semibold">Community-Driven</span>
-                <p className="text-xs sm:text-sm text-center lg:text-left">Leverage insights from successful job seekers.</p>
-              </div>
-              <div className="flex flex-col items-center lg:items-start gap-2 p-3 sm:p-4 rounded-xl bg-white/50 dark:bg-white/5 backdrop-blur-sm transition-all hover:scale-105">
-                <Gift className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
-                <span className="text-sm sm:text-base font-semibold">Always Free</span>
-                <p className="text-xs sm:text-sm text-center lg:text-left">Access all features at no cost, forever.</p>
-              </div>
-              <div className="flex flex-col items-center lg:items-start gap-2 p-3 sm:p-4 rounded-xl bg-white/50 dark:bg-white/5 backdrop-blur-sm transition-all hover:scale-105">
-                <Code className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
-                <span className="text-sm sm:text-base font-semibold">Built with Next.js</span>
-                <p className="text-xs sm:text-sm text-center lg:text-left">Modern, efficient, and built to scale.</p>
-              </div>
+              {info.map((item, index) => (
+                <div key={index} className="flex flex-col items-center lg:items-start gap-2 p-3 sm:p-4 rounded-xl bg-white/50 dark:bg-white/5 backdrop-blur-sm transition-all hover:scale-105">
+                  <div className="h-6 w-6 sm:h-8 sm:w-8 text-primary">
+                    {item.icon}
+                  </div>
+                  <span className="text-sm sm:text-base font-semibold">{item.title}</span>
+                  <p className="text-xs sm:text-sm text-center lg:text-left">{item.description}</p>
+                </div>
+              ))}
             </div>
+           
           </div>
 
-          {/* Right Content */}
           <div className="flex-1 relative w-full max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-xl">
             <div className="relative w-full aspect-square">
               <Image 

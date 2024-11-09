@@ -1,5 +1,5 @@
 import React from 'react'
-import AuthHero from '@/components/auth/AuthHero';
+import AuthHero from '@/components/ui/AuthHero';
 import SignUpForm from '@/components/auth/SignUpForm';
 
 export const metadata = {

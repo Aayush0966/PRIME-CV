@@ -3,14 +3,18 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import SocialAuth from './SocialAuth';
-import FormField from './FormFields';
-import SubmitButton from './SubmitButton';
+import FormField from '../ui/FormFields';
+import SubmitButton from '../ui/SubmitButton';
 import { FileText, Mail, User, Lock } from 'lucide-react';
 import { toast } from 'sonner';
+import { signUpSchema } from '@/lib/validations/auth';
+import { useRouter } from 'next/navigation';
 
 const SignUpForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
+
 
   const handleSignUp = async (formData: FormData) => {
     setIsLoading(true);
@@ -18,20 +22,18 @@ const SignUpForm = () => {
     
     try {
       const formObject = Object.fromEntries(formData.entries());
-      const requiredFields = ['name', 'email', 'password', 'confirmPassword'];
-      const emptyFields = requiredFields.filter(field => !formObject[field]);
-      
-      if (emptyFields.length > 0) {
-        throw new Error(`Please fill in the following fields: ${emptyFields.join(', ')}`);
-      }
-      
-      // Basic validation
-      if (formObject.password !== formObject.confirmPassword) {
-        throw new Error('Passwords do not match');
-      }
-      
-      if (!formObject.terms) {
-        throw new Error('Please accept the Terms and Conditions');
+      const signUpData = {
+        name: formObject.name,
+        email: formObject.email,
+        password: formObject.password,
+        confirmPassword: formObject.confirmPassword,
+        terms: formObject.terms === 'on' ? true : false,
+      };
+      const validationResult = signUpSchema.safeParse(signUpData);
+
+      if (!validationResult.success) {
+        setError(validationResult.error.errors[0].message);
+        return;
       }
 
       const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/signup`;
@@ -40,7 +42,7 @@ const SignUpForm = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formObject),
+        body: JSON.stringify(signUpData),
       });
   
       if (!res.ok) {
@@ -48,8 +50,8 @@ const SignUpForm = () => {
         setError(data.error || 'Signup failed. Please try again.');
         return;
       }
-
-      toast.success('Account created successfully! Please check your email to verify your account.');
+      router.push('/signin'); 
+      toast.success('Account created successfully!');
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred';
       setError(errorMessage);

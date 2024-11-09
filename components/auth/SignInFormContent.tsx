@@ -3,12 +3,14 @@
 import { Mail, Lock } from 'lucide-react';
 import Link from 'next/link';
 import { authenticate } from '@/app/actions/authenticate';
-import FormField from './FormFields';
-import SubmitButton from './SubmitButton';
+import FormField from '../ui/FormFields';
+import SubmitButton from '../ui/SubmitButton';
 import SocialAuth from './SocialAuth';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
+import { signInSchema } from '@/lib/validations/auth';
+import { z } from 'zod';
 
 const SignInFormContent = () => {
   const [error, setError] = useState<string | null>(null);
@@ -17,6 +19,21 @@ const SignInFormContent = () => {
   const handleSubmit = async (formData: FormData) => {
     setIsLoading(true);
     setError(null);
+
+    try {
+      signInSchema.parse({
+        email: formData.get('email') || '',
+        password: formData.get('password') || '',
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        setError(error.errors[0].message || 'Invalid form data');
+      } else {
+        setError('An unexpected error occurred');
+      }
+      setIsLoading(false);
+      return;
+    }
     
     const result = await authenticate(formData);
     if (result.error) {

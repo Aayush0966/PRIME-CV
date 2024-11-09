@@ -17,9 +17,6 @@ export function formatDate(input: string | number): string {
   })
 }
 
-export function absoluteUrl(path: string) {
-  return `${process.env.NEXT_PUBLIC_APP_URL}${path}`
-}
 
 export const templates = [
   {
@@ -51,8 +48,8 @@ export const templates = [
 export const handleDownload = async (cvRef: React.RefObject<HTMLDivElement>) => {
   if (cvRef.current) {
     const canvas = await html2canvas(cvRef.current, {
-      scale: 2, // Higher quality output
-      useCORS: true // If you have any external images
+      scale: 2, 
+      useCORS: true
     });
     const imgData = canvas.toDataURL('image/png');
     const pdf = new jsPDF('p', 'mm', 'a4');

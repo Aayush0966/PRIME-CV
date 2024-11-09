@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
 
 }
 
-    export async function GET() {
+export async function GET() {
     await connectDB();
     const session = await auth();
     if (!session) {

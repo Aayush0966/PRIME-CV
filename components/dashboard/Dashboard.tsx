@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Sidebar from '@/components/dashboard/Sidebar';
-import TemplateSelection from '@/components/dashboard/sections/TemplateSelection';
+import TemplateSelection from '@/components/dashboard/sections/Template/TemplateSelection';
 import { toast } from 'react-hot-toast';
 import { useCvData } from '@/context/CvDataContext';
 import { useUser } from '@/context/UserContext';

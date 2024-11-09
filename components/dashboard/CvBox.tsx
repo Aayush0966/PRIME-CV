@@ -14,32 +14,20 @@ const CvBox = () => {
   const {cvData} = useCvData();
   const cvRef = useRef<HTMLDivElement>(null);
 
+  const cvTemplates: { [key: number]: JSX.Element } = {
+    1: <DevelopersCv ref={cvRef} cvData={cvData} />,
+    2: <ModernCv ref={cvRef} cvData={cvData} />,
+    3: <MinimalistCv ref={cvRef} cvData={cvData} />,
+    4: <CreativeCv ref={cvRef} cvData={cvData} />,
+  }
   
-
   const renderTemplate = () => {
     if (preview === 0 && selectedTemplate !== 0) {
-      switch (selectedTemplate) {
-        case 1:
-          return <DevelopersCv ref={cvRef} cvData={cvData} />;
-        case 2:
-          return <ModernCv ref={cvRef} cvData={cvData} />;
-        case 3:
-          return <MinimalistCv ref={cvRef} cvData={cvData} />;
-        case 4:
-          return <CreativeCv ref={cvRef} cvData={cvData} />;  
-      }
-    }
-    switch (preview) {
-      case 1:
-        return <DevelopersCv cvData={cvData} />;
-      case 2:
-        return <ModernCv cvData={cvData} />;
-      case 3:
-        return <MinimalistCv cvData={cvData} />;
-      case 4:
-        return <CreativeCv cvData={cvData} />;
-      default:
-        return <div>Select a template to preview.</div>;
+      return cvTemplates[selectedTemplate];
+    } else {
+      const selectedTemplateKey = preview || selectedTemplate;
+      const selectedCv = cvTemplates[selectedTemplateKey];
+      return selectedCv ? selectedCv : <div>Select a template to preview.</div>;
     }
   };
 
