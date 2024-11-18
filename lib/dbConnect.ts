@@ -1,32 +1,22 @@
 import User from "@/models/userModel";
 import mongoose from "mongoose";
 
-type ConnectionObject = {
-    isConnected?: number;
-}
-
-const connection: ConnectionObject = {};
+mongoose.connection.setMaxListeners(10);
 
 const connectDB = async () => {
-    
-    if (connection.isConnected) {
+    // Check if we already have a connection
+    if (mongoose.connections[0].readyState) {
+        console.log("Using existing MongoDB connection");
         return;
     }
+
     try {
         const db = await mongoose.connect(process.env.MONGO_URI as string);
-        connection.isConnected = db.connections[0].readyState;  
-
         console.log(`MongoDB connected: ${db.connection.host}`);
-        
-        // Handle connection errors after initial connection
-        mongoose.connection.on('error', (err) => {
-            console.error('MongoDB connection error:', err);
-        });
-
-        return connection;
+        return;
     } catch (error) {
         console.error('Error connecting to MongoDB:', error);
-        
+        throw error;
     }
 }
 
@@ -58,7 +48,21 @@ const updateUserInDb = async (id: string, updates: Partial<typeof User>) => {
     return updatedUser;
 }
 
+const createResetToken = async (email: string) => {
+    await connectDB();
+    const token = crypto.randomUUID();
+    const expiry = new Date(Date.now() + 3600000);
+    await User.findOneAndUpdate({email}, {resetToken: token, resetTokenExpiry: expiry}, {new: true});
+    return token;
+}
 
+const getUserByToken = async (token: string) => {
+    await connectDB();
+    const user = await User.findOne({ resetToken: token }).select('-password');
+    if (!user) {
+        return null;
+    }
+    return user;
+}
 
-
-export { connectDB, getUserFromDb, getUserFromDbWithPassword, createUserInDb, updateUserInDb };
+export { connectDB, createResetToken, getUserFromDb, getUserFromDbWithPassword, createUserInDb, updateUserInDb, getUserByToken };

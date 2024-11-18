@@ -8,7 +8,7 @@ import { useCvData } from '@/context/CvDataContext';
 import { useUser } from '@/context/UserContext';
 import { useSession } from 'next-auth/react';
 import ShinyButton from '../ui/shiny-button';
-import { handleDownload } from '@/lib/utils/utils';
+import { handleDownload } from '@/lib/utils/pdf-utils';
 import cvTemplates from '../CV/CV'; 
 import Sections from './sections/Sections';
 
