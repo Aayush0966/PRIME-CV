@@ -8,6 +8,8 @@ interface IUser extends mongoose.Document {
     image?: string;
     provider?: string;  
     providerId?: string; 
+    resetToken?: string;
+    resetTokenExpiry?: Date;
 }
 
 const userSchema: mongoose.Schema<IUser> = new mongoose.Schema({
@@ -17,6 +19,8 @@ const userSchema: mongoose.Schema<IUser> = new mongoose.Schema({
     image: { type: String, required: false },
     provider: { type: String, required: false }, 
     providerId: { type: String, required: false }, 
+    resetToken: { type: String, required: false },
+    resetTokenExpiry: { type: Date, required: false },
 });
 
 const User = (mongoose.models?.User as mongoose.Model<IUser>) || mongoose.model<IUser>("User", userSchema);

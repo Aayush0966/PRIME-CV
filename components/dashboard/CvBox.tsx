@@ -5,7 +5,7 @@ import DevelopersCv from '../CV/DevelopersCv';
 import ModernCv from '../CV/ModernCv';
 import MinimalistCv from '../CV/MinimalistCv';
 import ShinyButton from '../ui/shiny-button';
-import { handleDownload } from '@/lib/utils/utils';
+import { handleDownload } from '@/lib/utils/pdf-utils';
 import { useCvData } from '@/context/CvDataContext';
 import CreativeCv from '../CV/CreativeCv';
 import { useUser } from '@/context/UserContext';

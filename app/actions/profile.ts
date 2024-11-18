@@ -53,13 +53,26 @@ export async function updatePassword(currentPassword: string, newPassword: strin
   if (!user) {
     return { success: false, error: 'User not found' };
   }
-
   const isMatch = await comparePasswords(currentPassword, user.password as string);
   if (!isMatch) {
     return { success: false, error: 'Incorrect current password' };
   }
   const hashedPassword = await saltAndHashPassword(newPassword);   
   user.password = hashedPassword;
+  await user.save({validateBeforeSave: false});
+  return { success: true };
+}
+
+export async function updatePasswordForgot(newPassword: string, id: string) {
+  await connectDB();
+  const user = await User.findById(id);
+  if (!user) {
+    return { success: false, error: 'User not found' };
+  }
+  const hashedPassword = await saltAndHashPassword(newPassword);   
+  user.password = hashedPassword;
+  user.resetToken = undefined;
+  user.resetTokenExpiry = undefined;
   await user.save({validateBeforeSave: false});
   return { success: true };
 }

@@ -1,8 +1,7 @@
 import { clsx, type ClassValue } from "clsx"
-import { jsPDF } from "jspdf"
 import { twMerge } from "tailwind-merge"
-import html2canvas from 'html2canvas';
-
+import { EmailTemplate } from "@/components/forgot-password/email-template";
+import { Resend } from 'resend';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -45,18 +44,18 @@ export const templates = [
   }
 ];
 
-export const handleDownload = async (cvRef: React.RefObject<HTMLDivElement>) => {
-  if (cvRef.current) {
-    const canvas = await html2canvas(cvRef.current, {
-      scale: 2, 
-      useCORS: true
-    });
-    const imgData = canvas.toDataURL('image/png');
-    const pdf = new jsPDF('p', 'mm', 'a4');
-    const imgWidth = 210;
-    const imgHeight = (canvas.height * imgWidth) / canvas.width;
 
-    pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
-    pdf.save('Your_CV.pdf');
+export const sendEmail = async (email: string, token: string) => {
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const { data, error } = await resend.emails.send({
+    from: 'onboarding@resend.dev',
+    to: email,
+    subject: 'Reset Password',
+    react: EmailTemplate({ email, token }),
+  });
+
+  if (error) {
+    return error;
   }
-};
+  return data;
+}
