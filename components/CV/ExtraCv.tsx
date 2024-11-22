@@ -45,7 +45,7 @@ const ExtraCv = forwardRef<HTMLDivElement, {cvData: CvData}>((props, ref) => {
           <p className="text-sm leading-relaxed text-gray-700">{cvData.profile.about}</p>
         </Card>
 
-        <div className="mb-8">
+        <div>
           <h2 className="text-xl font-bold mb-4 text-black">WORK EXPERIENCE</h2>
           <div className="space-y-6">
             {cvData.experience.map((job, index) => (
@@ -64,8 +64,8 @@ const ExtraCv = forwardRef<HTMLDivElement, {cvData: CvData}>((props, ref) => {
             ))}
           </div>
         </div>
-        <div className="page-break"></div>
       </div>
+      <div className="page-break"></div>
 
       <div className="p-8">
         <div className="mb-8">
@@ -101,16 +101,39 @@ const ExtraCv = forwardRef<HTMLDivElement, {cvData: CvData}>((props, ref) => {
 
         <div className="mb-8">
           <h2 className="text-xl font-bold mb-4 text-black">LANGUAGES</h2>
-          <ul className="list-disc ml-4 space-y-2">
-            {cvData.languages?.map((lang, index) => (
-              <li key={index} className="text-gray-700">
-                {lang.name} - {lang.level}
-              </li>
-            ))}
-          </ul>
+          <table className="w-full border-collapse">
+            <thead>
+              <tr className="bg-gray-100">
+                <th className="border p-2 text-left text-gray-800">Language</th>
+                <th className="border p-2 text-left text-gray-800">Speaking</th>
+                <th className="border p-2 text-left text-gray-800">Writing</th>
+                <th className="border p-2 text-left text-gray-800">Understanding</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="border p-2 text-gray-700">English</td>
+                <td className="border p-2 text-gray-700">Very Good</td>
+                <td className="border p-2 text-gray-700">Excellent</td>
+                <td className="border p-2 text-gray-700">Excellent</td>
+              </tr>
+              <tr>
+                <td className="border p-2 text-gray-700">Nepali</td>
+                <td className="border p-2 text-gray-700">Excellent</td>
+                <td className="border p-2 text-gray-700">Excellent</td>
+                <td className="border p-2 text-gray-700">Excellent</td>
+              </tr>
+              <tr>
+                <td className="border p-2 text-gray-700">Hindi</td>
+                <td className="border p-2 text-gray-700">Very Good</td>
+                <td className="border p-2 text-gray-700">Very Good</td>
+                <td className="border p-2 text-gray-700">Excellent</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div className="page-break"></div>
       </div>
+      <div className="page-break"></div>
 
       <div className="p-8">
         <div className="mb-8">
