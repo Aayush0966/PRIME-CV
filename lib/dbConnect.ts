@@ -40,7 +40,11 @@ const createUserInDb = async (user: typeof User) => {
 const createFeedbackInDb = async (id: string, feedback: string, rating: number) => {
     try {
         await connectDB();
-        const updatedUser = await User.findOneAndUpdate({_id: id}, {feedback, rating}, {new: true});
+        const updatedUser = await User.findOneAndUpdate(
+            { uuid: id }, // Use uuid field instead of _id since id is a UUID string
+            { feedback, rating },
+            { new: true }
+        );
         return updatedUser;
     } catch (error) {
         console.error('Error creating feedback:', error);

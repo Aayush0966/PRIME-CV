@@ -36,7 +36,7 @@ const ExtraCv = forwardRef<HTMLDivElement, {cvData: CvData}>((props, ref) => {
             </div>
           </div>
           <div className="w-32 h-40 border-2 border-gray-300">
-            <img src={cvData.profile.imageUrl} alt="Profile" className="w-full h-full object-cover" />
+            <img src={cvData.profile.imageUrl} alt="Profile" className="w-full h-full object-cover object-center scale-125" />
           </div>
         </div>
 
