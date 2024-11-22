@@ -41,6 +41,12 @@ export const templates = [
     title: "Creative",
     imageUrl: "/cv/TemplatesImage4.png",
     category: "Creative",
+  },
+  {
+    id: 5,
+    title: "Extra",
+    imageUrl: "/cv/TemplatesImage5.png",
+    category: "Extra",
   }
 ];
 

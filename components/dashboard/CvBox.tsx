@@ -9,6 +9,7 @@ import { handleDownload } from '@/lib/utils/pdf-utils';
 import { useCvData } from '@/context/CvDataContext';
 import CreativeCv from '../CV/CreativeCv';
 import { useUser } from '@/context/UserContext';
+import ExtraCv from '../CV/ExtraCv';
 const CvBox = () => {
   const { preview, selectedTemplate } = useUser();
   const {cvData} = useCvData();
@@ -19,6 +20,7 @@ const CvBox = () => {
     2: <ModernCv ref={cvRef} cvData={cvData} />,
     3: <MinimalistCv ref={cvRef} cvData={cvData} />,
     4: <CreativeCv ref={cvRef} cvData={cvData} />,
+    5: <ExtraCv ref={cvRef} cvData={cvData} />,
   }
   
   const renderTemplate = () => {
