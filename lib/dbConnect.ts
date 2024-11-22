@@ -1,8 +1,6 @@
 import User from "@/models/userModel";
 import mongoose from "mongoose";
 
-mongoose.connection.setMaxListeners(10);
-
 const connectDB = async () => {
     // Check if we already have a connection
     if (mongoose.connections[0].readyState) {
@@ -12,6 +10,7 @@ const connectDB = async () => {
 
     try {
         const db = await mongoose.connect(process.env.MONGO_URI as string);
+        mongoose.connection.setMaxListeners(10);
         console.log(`MongoDB connected: ${db.connection.host}`);
         return;
     } catch (error) {
