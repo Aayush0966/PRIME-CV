@@ -71,3 +71,11 @@ body {
     @apply bg-background text-foreground;
   }
 }
+.page-break {
+  page-break-before: always;
+}
+
+/* Add these classes to prevent unwanted breaks */
+.no-break {
+  page-break-inside: avoid;
+}

@@ -12,7 +12,15 @@ export const handleDownload = async (cvRef: React.RefObject<HTMLDivElement>) => 
         useCORS: true,
         allowTaint: false,
       },
-      jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+      jsPDF: { 
+        unit: 'mm',
+        format: 'a4',
+        orientation: 'portrait'
+      },
+      pagebreak: {
+        mode: ['avoid-all', 'css', 'legacy'],
+        before: '.page-break'
+      }
     };
 
     html2pdf()
