@@ -6,6 +6,10 @@ export const initialCvData: CvData = {
       lastName: "Anderson",
       jobTitle: "Marketing Manager",
       imageUrl: "/avatar/avatar1.jpeg",
+      dateOfBirth: "1990-01-01",
+      gender: "Male",
+      maritalStatus: "Single",
+      religion: "Christianity",
       philosophy: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
       about: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     },
@@ -51,6 +55,16 @@ export const initialCvData: CvData = {
         gpa: "3.8/4.0",
       },
     ],
+    languages: [
+        {
+        name: "French",
+        level: "Native",
+      },
+      {
+        name: "English",
+        level: "Fluent",
+      },
+    ],
     softSkills: [
       "Project Management",
       "Public Relations",
@@ -67,12 +81,7 @@ export const initialCvData: CvData = {
       "Buffer",
       "Python",
     ],
-    languages: [
-      { name: "English", level: "Fluent" },
-      { name: "French", level: "Fluent" },
-      { name: "German", level: "Basic" },
-      { name: "Spanish", level: "Intermediate" },
-    ],
+   
     experience: [
       {
         company: "Marketing Studio",

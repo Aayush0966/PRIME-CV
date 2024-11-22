@@ -37,6 +37,17 @@ const createUserInDb = async (user: typeof User) => {
     return newUser;
 }
 
+const createFeedbackInDb = async (id: string, feedback: string, rating: number) => {
+    try {
+        await connectDB();
+        const updatedUser = await User.findOneAndUpdate({_id: id}, {feedback, rating}, {new: true});
+        return updatedUser;
+    } catch (error) {
+        console.error('Error creating feedback:', error);
+        throw error;
+    }
+}
+
 const updateUserInDb = async (id: string, updates: Partial<typeof User>) => {
     await connectDB();
     const updatedUser = await User.findByIdAndUpdate(
@@ -64,4 +75,4 @@ const getUserByToken = async (token: string) => {
     return user;
 }
 
-export { connectDB, createResetToken, getUserFromDb, getUserFromDbWithPassword, createUserInDb, updateUserInDb, getUserByToken };
+export { connectDB, createResetToken, getUserFromDb, getUserFromDbWithPassword, createUserInDb, updateUserInDb, getUserByToken, createFeedbackInDb };

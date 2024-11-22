@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import DevelopersCv from '../CV/DevelopersCv';
 import ModernCv from '../CV/ModernCv';
 import MinimalistCv from '../CV/MinimalistCv';
@@ -10,10 +10,13 @@ import { useCvData } from '@/context/CvDataContext';
 import CreativeCv from '../CV/CreativeCv';
 import { useUser } from '@/context/UserContext';
 import ExtraCv from '../CV/ExtraCv';
+import DownloadingSection from './DownloadingSection';
+
 const CvBox = () => {
   const { preview, selectedTemplate } = useUser();
   const {cvData} = useCvData();
   const cvRef = useRef<HTMLDivElement>(null);
+  const [showDownloadModal, setShowDownloadModal] = useState(false);
 
   const cvTemplates: { [key: number]: JSX.Element } = {
     1: <DevelopersCv ref={cvRef} cvData={cvData} />,
@@ -33,15 +36,25 @@ const CvBox = () => {
     }
   };
 
+  const handleDownloadClick = async () => {
+    setShowDownloadModal(true);
+    await handleDownload(cvRef);
+  };
+
   return (
     <div className="p-6 w-full h-full bg-white dark:bg-darkBackground shadow-md flex flex-col">
       <h2 className="text-2xl text-darkBackground dark:text-white font-bold mb-4">Your CV</h2>
-      <ShinyButton onClick={() => handleDownload(cvRef)} className='mb-4 bg-green-500 dark:bg-darkBackground'>
+      <ShinyButton onClick={handleDownloadClick} className='mb-4 bg-green-500 dark:bg-darkBackground'>
         Download CV
       </ShinyButton>
       <div className="border-2 w-full flex-1 overflow-y-scroll scrollbar-hide border-dashed border-gray-300 h-full rounded-lg p-4">
         {renderTemplate()}
       </div>
+
+      <DownloadingSection 
+        isOpen={showDownloadModal}
+        onClose={() => setShowDownloadModal(false)}
+      />
     </div>
   );
 };
