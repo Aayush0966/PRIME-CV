@@ -6,6 +6,13 @@ export interface CvData {
       imageUrl: string;
       about: string;
       philosophy: string;
+      dateOfBirth: string;
+      gender: string;
+      maritalStatus: string;
+      religion: string;
+      passportNo?: string;
+      passportIssueDate?: string;
+      passportExpiryDate?: string;
     };
     contact: {
       phone: string;

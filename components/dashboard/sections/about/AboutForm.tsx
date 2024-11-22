@@ -16,7 +16,7 @@ const AboutForm = ({changeMenu }: { changeMenu: (id: number) => void }) => {
     philosophy: false
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
 
     if (name.includes('profile.')) {
@@ -200,7 +200,7 @@ const AboutForm = ({changeMenu }: { changeMenu: (id: number) => void }) => {
             <input
               type="text"
               name="profile.firstName"
-              value={cvData.profile.firstName}
+              value={cvData.profile.firstName || ''}
               onChange={handleChange}
               className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
               placeholder="John"
@@ -213,7 +213,7 @@ const AboutForm = ({changeMenu }: { changeMenu: (id: number) => void }) => {
             <input
               type="text"
               name="profile.lastName"
-              value={cvData.profile.lastName}
+              value={cvData.profile.lastName || ''}
               onChange={handleChange}
               className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
               placeholder="Doe"
@@ -226,11 +226,115 @@ const AboutForm = ({changeMenu }: { changeMenu: (id: number) => void }) => {
             <input
               type="text"
               name="profile.jobTitle"
-              value={cvData.profile.jobTitle}
+              value={cvData.profile.jobTitle || ''}
               onChange={handleChange}
               className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
               placeholder="Software Engineer"
             />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              Date of Birth
+            </label>
+            <input
+              type="date"
+              name="profile.dateOfBirth"
+              value={cvData.profile.dateOfBirth || ''}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              Gender
+            </label>
+            <select
+              name="profile.gender"
+              value={cvData.profile.gender || ''}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+            >
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              Marital Status
+            </label>
+            <select
+              name="profile.maritalStatus"
+              value={cvData.profile.maritalStatus || ''}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+            >
+              <option value="">Select Status</option>
+              <option value="Single">Single</option>
+              <option value="Married">Married</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              Religion
+            </label>
+            <input
+              type="text"
+              name="profile.religion"
+              value={cvData.profile.religion || ''}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+              placeholder="Optional"
+            />
+          </div>
+
+          <div className="space-y-4 border-t pt-4 mt-4">
+            <h3 className="font-medium text-gray-700 dark:text-gray-300">Passport Details (Optional)</h3>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Passport Number
+              </label>
+              <input
+                type="text"
+                name="profile.passportNo"
+                value={cvData.profile.passportNo || ''}
+                onChange={handleChange}
+                className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+                placeholder="Enter passport number"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Issue Date
+              </label>
+              <input
+                type="date"
+                name="profile.passportIssueDate"
+                value={cvData.profile.passportIssueDate || ''}
+                onChange={handleChange}
+                className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Expiry Date
+              </label>
+              <input
+                type="date"
+                name="profile.passportExpiryDate"
+                value={cvData.profile.passportExpiryDate || ''}
+                onChange={handleChange}
+                className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -244,7 +348,7 @@ const AboutForm = ({changeMenu }: { changeMenu: (id: number) => void }) => {
           <input
             type="email"
             name="contact.email"
-            value={cvData.contact.email}
+            value={cvData.contact.email || ''}
             onChange={handleChange}
             className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
             placeholder="john@example.com"
@@ -257,7 +361,7 @@ const AboutForm = ({changeMenu }: { changeMenu: (id: number) => void }) => {
           <input
             type="tel"
             name="contact.phone"
-            value={cvData.contact.phone}
+            value={cvData.contact.phone || ''}
             onChange={handleChange}
             className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
             placeholder="+1 234 567 890"
@@ -270,7 +374,7 @@ const AboutForm = ({changeMenu }: { changeMenu: (id: number) => void }) => {
           <input
             type="text"
             name="contact.address"
-            value={cvData.contact.address}
+            value={cvData.contact.address || ''}
             onChange={handleChange}
             className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary"
             placeholder="City, Country"
@@ -294,7 +398,7 @@ const AboutForm = ({changeMenu }: { changeMenu: (id: number) => void }) => {
           <textarea
             name="profile.about"
             rows={4}
-            value={cvData.profile.about}
+            value={cvData.profile.about || ''}
             onChange={handleChange}
             className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary resize-y min-h-[100px]"
             placeholder="Write a brief professional summary..."
@@ -318,7 +422,7 @@ const AboutForm = ({changeMenu }: { changeMenu: (id: number) => void }) => {
           <textarea
             name="profile.philosophy"
             rows={4}
-            value={cvData.profile.philosophy}
+            value={cvData.profile.philosophy || ''}
             onChange={handleChange}
             className="w-full px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 bg-background dark:bg-darkBackground text-secondary dark:text-gray-300 focus:ring-2 focus:ring-primary resize-y min-h-[100px]"
             placeholder="Write a brief professional philosophy..."
