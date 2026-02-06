@@ -4,12 +4,12 @@ import Image from 'next/image';
 import { Code, Mail, Phone, MapPin } from 'lucide-react';
 import { CvData } from '../../types/CvData';
 
-const DevelopersCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
-  ({cvData}, ref) => {
-    const data =  cvData;
+const DevelopersCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
+  ({ cvData }, ref) => {
+    const data = cvData;
 
     return (
-      <div ref={ref} className="w-[210mm] h-auto bg-white mx-auto shadow-lg font-sans">
+      <div ref={ref} className="w-[210mm] h-auto bg-white mx-auto shadow-lg font-sans pb-8">
         {/* Header Section */}
         <header className="px-8 pt-8 pb-6 border-b-2 border-gray-200">
           <div className="flex items-start justify-between">
@@ -25,7 +25,7 @@ const DevelopersCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
               </p>
             </div>
             {data?.profile?.imageUrl && (
-              <Image 
+              <Image
                 src={data.profile.imageUrl}
                 alt={`${data?.profile?.firstName} ${data?.profile?.lastName}`}
                 width={100}
@@ -34,25 +34,25 @@ const DevelopersCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
               />
             )}
           </div>
-          
+
           {/* Contact Information */}
           <div className="mt-4 flex flex-wrap gap-4 text-sm text-gray-600">
             {data?.contact?.email && (
-              <div className="flex items-center gap-1">
-                <Mail size={16} />
-                <span>{data.contact.email}</span>
+              <div className="inline-flex items-center gap-1.5">
+                <Mail size={14} className="flex-shrink-0" />
+                <span className="leading-none">{data.contact.email}</span>
               </div>
             )}
             {data?.contact?.phone && (
-              <div className="flex items-center gap-1">
-                <Phone size={16} />
-                <span>{data.contact.phone}</span>
+              <div className="inline-flex items-center gap-1.5">
+                <Phone size={14} className="flex-shrink-0" />
+                <span className="leading-none">{data.contact.phone}</span>
               </div>
             )}
             {data?.contact?.address && (
-              <div className="flex items-center gap-1">
-                <MapPin size={16} />
-                <span>{data.contact.address}</span>
+              <div className="inline-flex items-center gap-1.5">
+                <MapPin size={14} className="flex-shrink-0" />
+                <span className="leading-none">{data.contact.address}</span>
               </div>
             )}
           </div>
@@ -63,9 +63,9 @@ const DevelopersCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
           <div className="col-span-8 space-y-6">
             {/* Technical Skills */}
             <section>
-              <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <Code size={20} />
-                Technical Skills
+              <h3 className="text-lg font-bold text-gray-900 mb-3 inline-flex items-center gap-2">
+                <Code size={18} className="flex-shrink-0" />
+                <span>Technical Skills</span>
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 {data?.hardSkills?.map((skill, index) => (
