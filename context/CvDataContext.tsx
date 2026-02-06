@@ -5,7 +5,7 @@ import debounce from 'lodash/debounce';
 import { initialCvData } from './initialData';
 
 interface CvDataContextType {
-  cvData: CvData; 
+  cvData: CvData;
   setCvData: (cvData: CvData | ((prev: CvData) => CvData)) => void;
   updateCvData: (data: Partial<CvData>) => void;
   loadCvData: () => Promise<void>; // New function to load data
@@ -41,13 +41,18 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const debouncedSaveCvDataToDB = useCallback(() => debounce(saveCvDataToDB, 1 * 60 * 1000), []); // 1 minute
+  // Create the debounced function once
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const debouncedSaveCvDataToDB = useCallback(
+    debounce((data: CvData) => saveCvDataToDB(data), 1 * 60 * 1000),
+    []
+  );
 
   const updateCvData = (data: Partial<CvData>) => {
     setCvData(prev => {
       const newState = { ...prev, ...data };
       localStorage.setItem('cvData', JSON.stringify(newState));
-      debouncedSaveCvDataToDB()(newState); // Call the debounced function
+      debouncedSaveCvDataToDB(newState);
       return newState;
     });
   };
@@ -59,7 +64,7 @@ export function CvDataProvider({ children }: { children: ReactNode }) {
       if (response.ok) {
         const resData = await response.json();
         const cvData = resData?.cvData?.data;
-        setCvData(cvData);  
+        setCvData(cvData);
         localStorage.setItem('cvData', JSON.stringify(cvData));
       } else {
         console.log('user has no cvData');

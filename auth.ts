@@ -7,17 +7,15 @@ import { comparePasswords } from "@/lib/utils/password";
 import IUser from "./models/userModel";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true,
   providers: [
     Credentials({
-      async authorize(credentials) {
+      async authorize(credentials: any) {
         try {
-          const { email, password } = credentials as {
-            email: string;
-            password: string;
-          };
-          
+          const { email, password } = credentials;
+
           const user = await getUserFromDbWithPassword(email);
-        
+
 
           if (!user) {
             return null;
@@ -27,12 +25,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             password,
             user.password as string
           );
-          
+
 
           if (!isValidPassword) {
             return null;
           }
-        
+
 
           return {
             id: user._id.toString(),
@@ -47,12 +45,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
     }),
     GithubProvider({
-      clientId: process.env.GITHUB_ID,
-      clientSecret: process.env.GITHUB_SECRET,
+      clientId: process.env.AUTH_GITHUB_ID,
+      clientSecret: process.env.AUTH_GITHUB_SECRET,
     }),
     GoogleProvider({
-      clientId: process.env.GOOGLE_ID,
-      clientSecret: process.env.GOOGLE_SECRET,
+      clientId: process.env.AUTH_GOOGLE_ID,
+      clientSecret: process.env.AUTH_GOOGLE_SECRET,
     }),
   ],
   pages: {
@@ -65,9 +63,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     maxAge: 30 * 24 * 60 * 60,
   },
   callbacks: {
-    async signIn({ user, account, profile }) {
+    async signIn({ user, account, profile }: any) {
       if (!user) return false;
-      
+
       const existingUser = await getUserFromDb(user?.email ?? '');
       user._id = existingUser?._id ?? user._id;
 
@@ -96,17 +94,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         return true;
       }
     },
-    async jwt({ token, user, account }) {
+    async jwt({ token, user, account }: any) {
       if (user) {
-        token.id = user.id; 
+        token.id = user.id;
         token.name = user.name;
         token.email = user.email;
-        token.image = user.image; 
-        token._id = user._id;
+        token.image = user.image;
+        token._id = user._id?.toString();
       }
       return token;
     },
-    async session({ session, token }) {
+    async session({ session, token }: any) {
       if (session.user) {
         session.user.id = token.id as string;
         session.user.name = token.name as string;
@@ -114,7 +112,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         session.user.image = token.image as string;
         session.user._id = token._id as string;
 
-        
+
       }
       return session;
     },
