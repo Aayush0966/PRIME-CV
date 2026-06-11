@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { authenticate } from '@/app/actions/authenticate';
 import FormField from '../ui/FormFields';
 import SubmitButton from '../ui/SubmitButton';
-import SocialAuth from './SocialAuth';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
@@ -86,6 +85,7 @@ const SignInFormContent = () => {
           placeholder="••••••••"
           icon={Lock}
           aria-describedby={error ? 'signin-error' : undefined}
+          showPasswordToggle
         />
       </div>
 
@@ -117,30 +117,6 @@ const SignInFormContent = () => {
           icon={isLoading ? true : false}
           disabled={isLoading}
         />
-
-        <motion.div
-          className="relative"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-        >
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-200 dark:border-gray-700" />
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-2 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400">
-              Or continue with
-            </span>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-        >
-          <SocialAuth />
-        </motion.div>
 
         <motion.p
           className="text-center text-sm text-gray-600 dark:text-gray-400"
