@@ -1,26 +1,24 @@
-import axios from 'axios';
-
-const GEMINI_API_URL = process.env.NEXT_PUBLIC_GEMINI_API_URL || 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
-const GEMINI_API_KEY = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
-
 export const getGeminiSuggestions = async (prompt: string) => {
-  if (!GEMINI_API_KEY) {
-    throw new Error('Gemini API key is not configured.');
-  }
-
   try {
-    const response = await axios.post(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
-      contents: [
-        {
-          parts: [
-            {
-              text: prompt
-            }
-          ]
-        }
-      ]
+    const response = await fetch('/api/gemini/suggestions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ prompt }),
     });
-    return response.data.candidates[0].content;
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    
+    if (!result.success) {
+      throw new Error(result.error || 'Failed to get suggestions');
+    }
+
+    return result.data;
   } catch (error) {
     console.error("Gemini API Error:", error);
     throw error;
