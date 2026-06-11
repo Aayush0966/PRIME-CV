@@ -1,0 +1,34 @@
+/*
+ * Print stylesheet for the dedicated /print route.
+ *
+ * This route is rendered exclusively inside headless Chromium for PDF export,
+ * so it is free of app chrome (sidebars, toasts, theme switching). The PDF is
+ * emitted as a SINGLE continuous page (A4 width, height fits all content), so
+ * there are intentionally no @page size or page-break rules here.
+ */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+
+/* Preserve every background color / gradient in the exported PDF. */
+* {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* The print page is always light, regardless of the user's app theme. */
+html.dark {
+  color-scheme: light;
+}
+
+/* Center the CV and pin it to the A4 content width. Templates already declare
+ * w-[210mm]; this guarantees it even if a template relies on a flex parent. */
+.print-root {
+  width: 210mm;
+  margin: 0 auto;
+  background: #ffffff;
+}

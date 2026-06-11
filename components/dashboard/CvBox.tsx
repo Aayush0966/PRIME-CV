@@ -5,7 +5,7 @@ import DevelopersCv from '../CV/DevelopersCv';
 import ModernCv from '../CV/ModernCv';
 import MinimalistCv from '../CV/MinimalistCv';
 import ShinyButton from '../ui/shiny-button';
-import { handleDownload } from '@/lib/utils/pdf-utils';
+import { downloadCvPdf } from '@/lib/utils/download-pdf';
 import { useCvData } from '@/context/CvDataContext';
 import CreativeCv from '../CV/CreativeCv';
 import { useUser } from '@/context/UserContext';
@@ -40,9 +40,9 @@ const CvBox = () => {
   const handleDownloadClick = useCallback(async () => {
     if (isDownloading) return;
 
-    // Validate ref is available
-    if (!cvRef.current) {
-      toast.error('Please wait for the CV to fully load.');
+    const templateKey = preview !== 0 ? preview : selectedTemplate;
+    if (!templateKey) {
+      toast.error('Please select a template first.');
       return;
     }
 
@@ -50,7 +50,7 @@ const CvBox = () => {
     const loadingToast = toast.loading('Generating PDF...');
 
     try {
-      await handleDownload(cvRef, `${cvData?.profile?.firstName || 'cv'}_resume.pdf`);
+      await downloadCvPdf(templateKey, cvData);
       toast.success('PDF downloaded successfully!', { id: loadingToast });
     } catch (error) {
       console.error('Download error:', error);
@@ -58,7 +58,7 @@ const CvBox = () => {
     } finally {
       setIsDownloading(false);
     }
-  }, [isDownloading, cvData?.profile?.firstName]);
+  }, [isDownloading, preview, selectedTemplate, cvData]);
 
   return (
     <div className="p-6 w-full h-full bg-white dark:bg-darkBackground shadow-md flex flex-col">

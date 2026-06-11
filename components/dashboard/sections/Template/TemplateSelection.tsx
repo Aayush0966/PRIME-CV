@@ -20,9 +20,9 @@ const TemplateSelection = () => {
         </div>
 
         {/* Templates Grid */}
-        <div className="flex flex-wrap gap-6 justify-center">
+        <div className="flex flex-wrap gap-6 justify-center items-start">
           {templates.map((template) => (
-            <div className="max-w-56" key={template.id}>
+            <div className="w-44 sm:w-56" key={template.id}>
               <TemplateCard template={template} />
             </div>
           ))}

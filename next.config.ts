@@ -13,6 +13,9 @@ interface WebpackConfigContext {
 }
 
 const nextConfig: NextConfig = {
+  // Keep the Playwright + Chromium packages as external server-only modules so
+  // Next/webpack never tries to bundle their native binaries.
+  serverExternalPackages: ['playwright', 'playwright-core', '@sparticuz/chromium'],
   eslint: {
     ignoreDuringBuilds: true,
   },
