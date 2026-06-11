@@ -1,166 +1,277 @@
-import React from 'react';
-import { Card } from '@/components/ui/card';
-import { forwardRef } from 'react';
+import React, { forwardRef } from 'react';
+import Image from 'next/image';
 import { CvData } from '@/types/CvData';
 
-const ExtraCv = forwardRef<HTMLDivElement, {cvData: CvData}>((props, ref) => {
-  const { cvData } = props;
+/**
+ * Formal Curriculum Vitae — a structured, traditional biodata layout.
+ * Refined typography and clean tables; uses real CV data throughout.
+ * Single continuous page, ATS-friendly (plain text, standard section labels).
+ */
 
-  const professionalStrengths = [...cvData.hardSkills, ...cvData.softSkills];
+const SectionTitle = ({ children }: { children: React.ReactNode }) => (
+  <h2 className="text-[14px] font-bold uppercase text-gray-900 pb-1.5 mb-3 border-b-2 border-gray-800">
+    {children}
+  </h2>
+);
+
+const ExtraCv = forwardRef<HTMLDivElement, { cvData: CvData }>((props, ref) => {
+  const { cvData } = props;
+  const p = cvData?.profile;
+  const c = cvData?.contact;
+
+  const fullName = `${p?.firstName ?? ''} ${p?.lastName ?? ''}`.trim();
 
   const personalDetails = [
-    { label: 'Name', value: `${cvData.profile.firstName} ${cvData.profile.lastName}` },
-    { label: 'Date of Birth', value: cvData.profile.dateOfBirth },
-    { label: 'Sex', value: cvData.profile.gender },
-    { label: 'Marital Status', value: cvData.profile.maritalStatus },
-    { label: 'Religion', value: cvData.profile.religion },
-    { label: 'Language known', value: cvData.languages?.map(lang => lang.name).join(', ') },
-    { label: 'Permanent Address', value: cvData.contact.address },
-    { label: 'Passport No', value: cvData.profile.passportNo },
-    { label: 'Date of Issue', value: cvData.profile.passportIssueDate },
-    { label: 'Date of Expiry', value: cvData.profile.passportExpiryDate },
+    { label: 'Full Name', value: fullName },
+    { label: 'Date of Birth', value: p?.dateOfBirth },
+    { label: 'Gender', value: p?.gender },
+    { label: 'Marital Status', value: p?.maritalStatus },
+    { label: 'Religion', value: p?.religion },
+    {
+      label: 'Languages Known',
+      value: cvData?.languages?.map((lang) => lang.name).join(', '),
+    },
+    { label: 'Address', value: c?.address },
+    { label: 'Passport No.', value: p?.passportNo },
+    { label: 'Date of Issue', value: p?.passportIssueDate },
+    { label: 'Date of Expiry', value: p?.passportExpiryDate },
+  ].filter((detail) => detail.value);
+
+  const strengths = [
+    ...(cvData?.hardSkills ?? []),
+    ...(cvData?.softSkills ?? []),
   ];
 
   return (
-    <div ref={ref} className="w-[210mm] bg-white mx-auto shadow-lg">
-      {/* Page 1 */}
-      <div className="p-8">
-        <div className="flex justify-between mb-8">
-          <div className="flex-1">
-            <h1 className="text-3xl font-bold mb-6 text-black">CURRICULUM VITAE</h1>
-            <div className="space-y-2">
-              <p className="font-bold text-lg text-gray-800">{`${cvData.profile.firstName} ${cvData.profile.lastName}`}</p>
-              <p className="text-gray-700">Email: {cvData.contact.email}</p>
-              <p className="text-gray-700">Phone: {cvData.contact.phone}</p>
-              <p className="text-gray-700">Address: {cvData.contact.address}</p>
+    <div
+      ref={ref}
+      className="w-[210mm] bg-white mx-auto shadow-lg font-sans text-gray-800"
+    >
+      <div className="px-12 py-11 space-y-8">
+        {/* Header */}
+        <header className="flex justify-between items-start gap-8 pb-6 border-b-4 border-gray-900">
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-gray-500">
+              Curriculum Vitae
+            </p>
+            <h1 className="mt-1 text-[30px] leading-tight font-extrabold text-gray-900">
+              {fullName}
+            </h1>
+            <p className="text-[14px] font-medium text-gray-600">
+              {p?.jobTitle}
+            </p>
+            <div className="mt-3 space-y-0.5 text-[12px] text-gray-700">
+              {c?.email && (
+                <p>
+                  <span className="font-semibold">Email: </span>
+                  {c.email}
+                </p>
+              )}
+              {c?.phone && (
+                <p>
+                  <span className="font-semibold">Phone: </span>
+                  {c.phone}
+                </p>
+              )}
+              {c?.address && (
+                <p>
+                  <span className="font-semibold">Address: </span>
+                  {c.address}
+                </p>
+              )}
             </div>
           </div>
-          <div className="w-32 h-40 border-2 border-gray-300">
-            <img src={cvData.profile.imageUrl} alt="Profile" className="w-full h-full object-cover object-center scale-125" />
-          </div>
-        </div>
+          {p?.imageUrl && (
+            <div className="w-[112px] h-[140px] border border-gray-300 overflow-hidden shrink-0">
+              <Image
+                src={p.imageUrl}
+                alt={fullName || 'Profile'}
+                width={112}
+                height={140}
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+          )}
+        </header>
 
-        <Card className="p-6 bg-white mb-8">
-          <h2 className="text-xl font-bold mb-4 text-black">CAREER OBJECTIVE</h2>
-          <p className="text-sm leading-relaxed text-gray-700">{cvData.profile.about}</p>
-        </Card>
+        {/* Career Objective */}
+        {p?.about && (
+          <section>
+            <SectionTitle>Career Objective</SectionTitle>
+            <p className="text-[12.5px] leading-relaxed text-gray-700">
+              {p.about}
+            </p>
+          </section>
+        )}
 
-        <div>
-          <h2 className="text-xl font-bold mb-4 text-black">WORK EXPERIENCE</h2>
-          <div className="space-y-6">
-            {cvData.experience.map((job, index) => (
-              <div key={index} className="border-l-4 border-black pl-4">
-                <h3 className="font-bold text-lg text-gray-800">{job.company}</h3>
-                <p className="text-gray-700">{job.title}</p>
-                <p className="text-sm text-gray-600">{job.period}</p>
-                {job.achievements && (
-                  <ul className="list-disc ml-4 mt-2 text-sm">
-                    {job.achievements.map((achievement, idx) => (
-                      <li key={idx} className="text-gray-700">{achievement}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="page-break"></div>
-
-      <div className="p-8">
-        <div className="mb-8">
-          <h2 className="text-xl font-bold mb-4 text-black">PROFESSIONAL STRENGTH</h2>
-          <ul className="list-disc ml-4 space-y-2">
-            {professionalStrengths.map((strength, index) => (
-              <li key={index} className="text-gray-700">{strength}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mb-8">
-          <h2 className="text-xl font-bold mb-4 text-black">ACADEMIC QUALIFICATION</h2>
-          <table className="w-full border-collapse">
-            <thead>
-              <tr className="bg-gray-100">
-                <th className="border p-2 text-left text-gray-800">Passed </th>
-                <th className="border p-2 text-left text-gray-800">Institution</th>
-                <th className="border p-2 text-left text-gray-800">Degree</th>
-              </tr>
-            </thead>
-            <tbody>
-              {cvData.education.map((edu, index) => (
-                <tr key={index}>
-                  <td className="border p-2 text-gray-700">{edu.period}</td>
-                  <td className="border p-2 text-gray-700">{edu.institution}</td>
-                  <td className="border p-2 text-gray-700">{edu.degree || '-'}</td>
-                </tr>
+        {/* Work Experience */}
+        {cvData?.experience?.length > 0 && (
+          <section>
+            <SectionTitle>Work Experience</SectionTitle>
+            <div className="space-y-5">
+              {cvData.experience.map((job, index) => (
+                <div key={index}>
+                  <div className="flex justify-between items-baseline gap-4">
+                    <h3 className="text-[13.5px] font-bold text-gray-900">
+                      {job?.company}
+                    </h3>
+                    <span className="text-[11.5px] text-gray-500 whitespace-nowrap">
+                      {job?.period}
+                    </span>
+                  </div>
+                  <p className="text-[12.5px] font-medium text-gray-600">
+                    {job?.title}
+                  </p>
+                  {job?.achievements?.length > 0 && (
+                    <ul className="mt-1.5 space-y-1">
+                      {job.achievements.map((achievement, idx) => (
+                        <li
+                          key={idx}
+                          className="text-[12.5px] leading-relaxed text-gray-700 pl-4 relative"
+                        >
+                          <span className="absolute left-0 top-0 text-gray-400">
+                            •
+                          </span>
+                          {achievement}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </div>
+          </section>
+        )}
 
-        <div className="mb-8">
-          <h2 className="text-xl font-bold mb-4 text-black">LANGUAGES</h2>
-          <table className="w-full border-collapse">
-            <thead>
-              <tr className="bg-gray-100">
-                <th className="border p-2 text-left text-gray-800">Language</th>
-                <th className="border p-2 text-left text-gray-800">Speaking</th>
-                <th className="border p-2 text-left text-gray-800">Writing</th>
-                <th className="border p-2 text-left text-gray-800">Understanding</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="border p-2 text-gray-700">English</td>
-                <td className="border p-2 text-gray-700">Very Good</td>
-                <td className="border p-2 text-gray-700">Excellent</td>
-                <td className="border p-2 text-gray-700">Excellent</td>
-              </tr>
-              <tr>
-                <td className="border p-2 text-gray-700">Nepali</td>
-                <td className="border p-2 text-gray-700">Excellent</td>
-                <td className="border p-2 text-gray-700">Excellent</td>
-                <td className="border p-2 text-gray-700">Excellent</td>
-              </tr>
-              <tr>
-                <td className="border p-2 text-gray-700">Hindi</td>
-                <td className="border p-2 text-gray-700">Very Good</td>
-                <td className="border p-2 text-gray-700">Very Good</td>
-                <td className="border p-2 text-gray-700">Excellent</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div className="page-break"></div>
+        {/* Professional Strengths */}
+        {strengths.length > 0 && (
+          <section>
+            <SectionTitle>Professional Strengths</SectionTitle>
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-1.5">
+              {strengths.map((strength, index) => (
+                <li
+                  key={index}
+                  className="text-[12.5px] text-gray-700 pl-4 relative"
+                >
+                  <span className="absolute left-0 top-0 text-gray-400">•</span>
+                  {strength}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-      <div className="p-8">
-        <div className="mb-8">
-          <h2 className="text-xl font-bold mb-4 text-gray-900">PERSONAL DETAILS:</h2>
-          <div className="space-y-2">
-            {personalDetails.map((detail, index) => (
-              <div key={index} className="flex">
-                <span className="w-40 font-semibold text-gray-800">{detail.label}</span>
-                <span className="text-gray-700">: {detail.value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Academic Qualification */}
+        {cvData?.education?.length > 0 && (
+          <section>
+            <SectionTitle>Academic Qualification</SectionTitle>
+            <table className="w-full border-collapse text-[12px]">
+              <thead>
+                <tr className="bg-gray-100 text-left">
+                  <th className="border border-gray-300 px-3 py-2 font-semibold text-gray-800">
+                    Year
+                  </th>
+                  <th className="border border-gray-300 px-3 py-2 font-semibold text-gray-800">
+                    Institution
+                  </th>
+                  <th className="border border-gray-300 px-3 py-2 font-semibold text-gray-800">
+                    Degree
+                  </th>
+                  <th className="border border-gray-300 px-3 py-2 font-semibold text-gray-800">
+                    GPA
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {cvData.education.map((edu, index) => (
+                  <tr key={index}>
+                    <td className="border border-gray-300 px-3 py-2 text-gray-700">
+                      {edu?.period || '-'}
+                    </td>
+                    <td className="border border-gray-300 px-3 py-2 text-gray-700">
+                      {edu?.institution || '-'}
+                    </td>
+                    <td className="border border-gray-300 px-3 py-2 text-gray-700">
+                      {edu?.degree || '-'}
+                    </td>
+                    <td className="border border-gray-300 px-3 py-2 text-gray-700">
+                      {edu?.gpa || '-'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
 
-        <div className="mt-8 pt-8 border-t border-gray-200">
-          <p className="text-sm text-gray-700">
-            Hereby, I promise that all the above information is true, and I am ready to work in your company
-            according to your company's rules and regulations.
+        {/* Languages */}
+        {cvData?.languages?.length > 0 && (
+          <section>
+            <SectionTitle>Languages</SectionTitle>
+            <table className="w-full border-collapse text-[12px]">
+              <thead>
+                <tr className="bg-gray-100 text-left">
+                  <th className="border border-gray-300 px-3 py-2 font-semibold text-gray-800">
+                    Language
+                  </th>
+                  <th className="border border-gray-300 px-3 py-2 font-semibold text-gray-800">
+                    Proficiency
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {cvData.languages.map((lang, index) => (
+                  <tr key={index}>
+                    <td className="border border-gray-300 px-3 py-2 text-gray-700">
+                      {lang?.name}
+                    </td>
+                    <td className="border border-gray-300 px-3 py-2 text-gray-700">
+                      {lang?.level}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
+
+        {/* Personal Details */}
+        {personalDetails.length > 0 && (
+          <section>
+            <SectionTitle>Personal Details</SectionTitle>
+            <div className="space-y-1.5">
+              {personalDetails.map((detail, index) => (
+                <div key={index} className="flex text-[12.5px]">
+                  <span className="w-44 font-semibold text-gray-800 shrink-0">
+                    {detail.label}
+                  </span>
+                  <span className="text-gray-700">: {detail.value}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Declaration */}
+        <section className="pt-2">
+          <p className="text-[12px] leading-relaxed text-gray-700">
+            I hereby declare that the above information is true and correct to
+            the best of my knowledge and belief.
           </p>
-          <div className="mt-4 text-right">
-            <p className="font-bold text-gray-800">{`${cvData.profile.firstName} ${cvData.profile.lastName}`}</p>
+          <div className="mt-6 flex justify-end">
+            <div className="text-center">
+              <div className="w-48 border-t border-gray-400 pt-1" />
+              <p className="text-[12.5px] font-semibold text-gray-800">
+                {fullName}
+              </p>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );
 });
 
 ExtraCv.displayName = 'ExtraCv';
+
 export default ExtraCv;

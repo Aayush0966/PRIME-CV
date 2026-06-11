@@ -8,7 +8,7 @@ import { useCvData } from '@/context/CvDataContext';
 import { useUser } from '@/context/UserContext';
 import { useSession } from 'next-auth/react';
 import ShinyButton from '../ui/shiny-button';
-import { handleDownload } from '@/lib/utils/pdf-utils';
+import { downloadCvPdf } from '@/lib/utils/download-pdf';
 import cvTemplates from '../CV/CV'; 
 import Sections from './sections/Sections';
 
@@ -76,7 +76,7 @@ const Dashboard = () => {
         {showPreview && (
           <div className="fixed inset-0 bg-black bg-opacity-50 z-50 xl:hidden flex items-center justify-center p-4">
             <div className="relative rounded-lg w-full h-[90vh] max-w-4xl overflow-hidden">
-              <ShinyButton onClick={() => handleDownload(cvRef)} className='absolute top-4 left-4 z-10 bg-green-500 dark:bg-darkBackground'>
+              <ShinyButton onClick={() => downloadCvPdf(selectedTemplate, cvData)} className='absolute top-4 left-4 z-10 bg-green-500 dark:bg-darkBackground'>
                 Download CV
               </ShinyButton>
               <button

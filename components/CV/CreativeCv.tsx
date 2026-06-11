@@ -1,188 +1,250 @@
 import React, { forwardRef } from 'react';
-import { Palette, Award, Link, Lightbulb, BookOpen, Globe2, Star, MapPin, Phone, Linkedin, MailCheckIcon } from 'lucide-react';
 import { CvData } from '../../types/CvData';
 
+/**
+ * Creative CV — bold gradient banner with a refined two-column body.
+ * Keeps a distinctive look while preserving ATS-friendly real text and a
+ * logical reading order. The tinted sidebar stretches via flex `items-stretch`.
+ */
 
-const CreativeDesignerCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
-  ({cvData}, ref) => {
+const MainTitle = ({ children }: { children: React.ReactNode }) => (
+  <h3 className="text-[15px] font-bold text-gray-900 mb-3 flex items-center gap-3">
+    <span className="w-6 h-[3px] rounded-full bg-purple-600" />
+    {children}
+  </h3>
+);
+
+const SideTitle = ({ children }: { children: React.ReactNode }) => (
+  <h3 className="text-[12px] font-bold uppercase text-purple-700 mb-3">
+    {children}
+  </h3>
+);
+
+const CreativeCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
+  ({ cvData }, ref) => {
+    const data = cvData;
+    const p = data?.profile;
+    const c = data?.contact;
+    const initials = `${p?.firstName?.[0] ?? ''}${p?.lastName?.[0] ?? ''}`;
+
     return (
-      <div ref={ref} className="w-[210mm] h-auto bg-white mx-auto shadow-lg font-sans relative">
-        {/* Unique Header Design with Overlapping Elements */}
-        <div className="relative h-72 overflow-hidden">
-          {/* Background Elements */}
-          <div className="absolute top-0 right-0 w-2/3 h-full bg-purple-600" />
-          <div className="absolute top-0 right-0 w-1/2 h-full bg-pink-500 opacity-90 
-                         transform -skew-x-12" />
-          
-          {/* Content Container */}
-          <div className="relative h-full px-12 py-10">
-            {/* Left Column */}
-            <div className="flex gap-8 items-start">
-              <div className="w-1/2">
-                <h1 className="text-5xl font-bold text-gray-800 leading-tight">
-                  {cvData.profile.firstName}
-                  <br />
-                  {cvData.profile.lastName}
-                </h1>
-                <div className="w-24 h-1 bg-purple-600 mt-4 mb-4" />
-                <h2 className="text-2xl text-gray-700 font-light">
-                  {cvData.profile.jobTitle}
-                </h2>
-              </div>
-              
-              {/* Right Column - Profile */}
-              <div className="w-1/2 text-white pt-8">
-                <p className="text-lg leading-relaxed">{cvData.profile.about}</p>
-              </div>
+      <div
+        ref={ref}
+        className="w-[210mm] bg-white mx-auto shadow-lg font-sans text-gray-800"
+      >
+        {/* Gradient banner */}
+        <header className="bg-gradient-to-r from-indigo-700 via-purple-700 to-fuchsia-600 text-white px-12 py-10">
+          <div className="flex items-center gap-6">
+            <div className="w-[78px] h-[78px] rounded-full bg-white/15 ring-2 ring-white/40 flex items-center justify-center text-[28px] font-bold tracking-wide shrink-0">
+              {initials || '·'}
+            </div>
+            <div>
+              <h1 className="text-[36px] leading-none font-extrabold tracking-tight">
+                {p?.firstName} {p?.lastName}
+              </h1>
+              <p className="mt-2 text-[15px] font-light tracking-[0.04em] uppercase text-white/90">
+                {p?.jobTitle}
+              </p>
             </div>
           </div>
-        </div>
 
-        <div className="grid grid-cols-12 gap-8 px-12 py-8">
-          {/* Main Content */}
-          <div className="col-span-8 space-y-10">
-            {/* Design Philosophy */}
-            <section className="bg-gray-50 p-6 rounded-lg">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center 
-                               justify-center">
-                  <Star className="w-6 h-6 text-purple-600" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800">Design Philosophy</h3>
-              </div>
-              <p className="text-gray-600 leading-relaxed">
-                {cvData.profile.philosophy}
-              </p>
-            </section>
-
-            {/* Expertise Grid */}
-            <section>
-              <div className="flex items-center gap-3 mb-6">
-                <Palette className="w-6 h-6 text-purple-600" />
-                <h3 className="text-xl font-bold text-gray-800">Core Competencies</h3>
-              </div>
-              <div className="grid grid-cols-3 gap-4">
-                {cvData.softSkills.map((skill) => (
-                  <div key={skill} 
-                       className="p-4 bg-white border-l-4 border-purple-600 shadow-sm">
-                    <span className="text-gray-800 font-medium">{skill}</span>
-                  </div>
+          {(c?.phone || c?.email || c?.address || c?.linkedin) && (
+            <p className="mt-5 text-[11.5px] text-white/90 flex flex-wrap gap-x-2 gap-y-1">
+              {[c?.phone, c?.email, c?.address, c?.linkedin]
+                .filter(Boolean)
+                .map((item, i) => (
+                  <span key={i} className="inline-flex items-center gap-2">
+                    {i > 0 && <span className="text-white/40">|</span>}
+                    <span>{item}</span>
+                  </span>
                 ))}
-              </div>
-            </section>
+            </p>
+          )}
+        </header>
 
-            {/* Featured Projects */}
-            <section>
-              <div className="flex items-center gap-3 mb-6">
-                <Award className="w-6 h-6 text-purple-600" />
-                <h3 className="text-xl font-bold text-gray-800">Selected Works</h3>
-              </div>
-              <div className="space-y-6">
-                {cvData.projects.map((project, i) => (
-                  <div key={i} className="bg-white p-6 border-l-4 border-pink-500">
-                    <h4 className="text-lg font-semibold text-gray-800 mb-2">
-                      {project.title}
-                    </h4>
-                    <p className="text-gray-600 mb-3">{project.description}</p>
-                    <div className="flex gap-2">
-                      {project.technologies.map((technology) => (
-                        <span key={technology} className="px-3 py-1 bg-gray-100 text-gray-600 text-sm">
-                          {technology}
+        {/* Body */}
+        <div className="flex items-stretch">
+          {/* Main */}
+          <main className="flex-1 px-10 py-9 space-y-7">
+            {p?.about && (
+              <section>
+                <MainTitle>Profile</MainTitle>
+                <p className="text-[12.5px] leading-relaxed text-gray-700">
+                  {p.about}
+                </p>
+              </section>
+            )}
+
+            {p?.philosophy && (
+              <section>
+                <MainTitle>Philosophy</MainTitle>
+                <p className="text-[12.5px] leading-relaxed text-gray-700 border-l-2 border-purple-300 pl-4 italic">
+                  {p.philosophy}
+                </p>
+              </section>
+            )}
+
+            {data?.experience?.length > 0 && (
+              <section>
+                <MainTitle>Experience</MainTitle>
+                <div className="space-y-5">
+                  {data.experience.map((exp, index) => (
+                    <div key={index}>
+                      <div className="flex justify-between items-baseline gap-4">
+                        <h4 className="text-[13.5px] font-bold text-gray-900">
+                          {exp?.title}
+                        </h4>
+                        <span className="text-[11px] text-gray-500 whitespace-nowrap">
+                          {exp?.period}
                         </span>
-                      ))}
+                      </div>
+                      <p className="text-[12px] font-semibold text-purple-700">
+                        {exp?.company}
+                      </p>
+                      {exp?.achievements?.length > 0 && (
+                        <ul className="mt-1.5 space-y-1">
+                          {exp.achievements.map((achievement, i) => (
+                            <li
+                              key={i}
+                              className="text-[12px] leading-relaxed text-gray-700 pl-4 relative"
+                            >
+                              <span className="absolute left-0 top-0 text-purple-500">
+                                •
+                              </span>
+                              {achievement}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {data?.projects?.length > 0 && (
+              <section>
+                <MainTitle>Selected Work</MainTitle>
+                <div className="space-y-4">
+                  {data.projects.map((project, index) => (
+                    <div
+                      key={index}
+                      className="border-l-2 border-fuchsia-400 pl-4"
+                    >
+                      <div className="flex justify-between items-baseline gap-4">
+                        <h4 className="text-[13px] font-bold text-gray-900">
+                          {project?.title}
+                        </h4>
+                        <span className="text-[11px] text-gray-500 whitespace-nowrap">
+                          {project?.period}
+                        </span>
+                      </div>
+                      {project?.description && (
+                        <p className="text-[12px] leading-relaxed text-gray-700 mt-0.5">
+                          {project.description}
+                        </p>
+                      )}
+                      {project?.technologies?.length > 0 && (
+                        <p className="text-[11px] text-gray-600 mt-1">
+                          {project.technologies.join(' · ')}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </main>
 
           {/* Sidebar */}
-          <div className="col-span-4 space-y-8">
-            {/* Contact Information */}
-            <section className="bg-gray-50 p-6 rounded-lg">
-              <div className="flex items-center gap-3 mb-4">
-                <Globe2 className="w-5 h-5 text-purple-600" />
-                <h3 className="text-lg font-bold text-gray-800">Connect</h3>
-              </div>
-              <div className="space-y-3 text-sm">
-                <div className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-purple-600" />
-                  <span className="text-gray-700">{cvData.contact.phone}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MailCheckIcon className="w-4 h-4 text-purple-600" />
-                  <span className="text-gray-700">{cvData.contact.email}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-purple-600" />
-                  <span className="text-gray-700">{cvData.contact.address}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Linkedin className="w-4 h-4 text-purple-600" />
-                  <a href={cvData.contact.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:text-purple-600">
-                    LinkedIn Profile
-                  </a>
-                </div>
-              </div>
-            </section>
+          <aside className="w-[35%] bg-purple-50 px-7 py-9 space-y-7">
+            {data?.softSkills?.length > 0 && (
+              <section>
+                <SideTitle>Core Strengths</SideTitle>
+                <ul className="space-y-1.5 text-[12px] text-gray-700">
+                  {data.softSkills.map((skill, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0" />
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-            {/* Software Expertise */}
-            <section>
-              <div className="flex items-center gap-3 mb-4">
-                <Lightbulb className="w-5 h-5 text-purple-600" />
-                <h3 className="text-lg font-bold text-gray-800">Tools & Software</h3>
-              </div>
-              <div className="space-y-4">
-                {cvData.hardSkills.map((skill ) => (
-                  <div key={skill} className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-700 font-medium">{skill}</span>
-                    </div>
-                    
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Professional Experience */}
-            <section>
-              <div className="flex items-center gap-3 mb-4">
-                <Link className="w-5 h-5 text-purple-600" />
-                <h3 className="text-lg font-bold text-gray-800">Experience</h3>
-              </div>
-              <div className="space-y-4">
-                {cvData.experience.map((exp, i) => (
-                  <div key={i} className="border-l-2 border-gray-200 pl-4">
-                    <p className="font-semibold text-gray-800">{exp.title}</p>
-                    <p className="text-purple-600 text-sm">{exp.company}</p>
-                    <p className="text-gray-600 text-sm">{exp.period}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Education */}
-            <section>
-              <div className="flex items-center gap-3 mb-4">
-                <BookOpen className="w-5 h-5 text-purple-600" />
-                <h3 className="text-lg font-bold text-gray-800">Education</h3>
-              </div>
-              {cvData.education.map((edu, i) => (
-                <div key={i} className="border-l-2 border-gray-200 pl-4">
-                  <p className="font-semibold text-gray-800">{edu.degree}</p>
-                  <p className="text-purple-600 text-sm">{edu.institution}</p>
-                  <p className="text-gray-600 text-sm">{edu.period}</p>
+            {data?.hardSkills?.length > 0 && (
+              <section>
+                <SideTitle>Tools &amp; Software</SideTitle>
+                <div className="flex flex-wrap gap-1.5">
+                  {data.hardSkills.map((skill, i) => (
+                    <span
+                      key={i}
+                      className="text-[11px] bg-white text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
-              ))}
-            </section>
-          </div>
+              </section>
+            )}
+
+            {data?.education?.length > 0 && (
+              <section>
+                <SideTitle>Education</SideTitle>
+                <ul className="space-y-3 text-[11.5px]">
+                  {data.education.map((edu, i) => (
+                    <li key={i}>
+                      {edu?.degree && (
+                        <p className="font-semibold text-gray-900">
+                          {edu.degree}
+                        </p>
+                      )}
+                      <p className="text-gray-700">{edu?.institution}</p>
+                      <p className="text-gray-500">{edu?.period}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {data?.languages?.length > 0 && (
+              <section>
+                <SideTitle>Languages</SideTitle>
+                <ul className="space-y-1.5 text-[11.5px] text-gray-700">
+                  {data.languages.map((lang, i) => (
+                    <li key={i} className="flex justify-between">
+                      <span>{lang.name}</span>
+                      <span className="text-gray-500">{lang.level}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {data?.awards?.length > 0 && (
+              <section>
+                <SideTitle>Awards</SideTitle>
+                <ul className="space-y-2 text-[11.5px] text-gray-700">
+                  {data.awards.map((award, i) => (
+                    <li key={i}>
+                      <span className="font-semibold text-gray-900">
+                        {award.title}
+                      </span>
+                      {award.year && (
+                        <span className="text-gray-500"> · {award.year}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </aside>
         </div>
       </div>
     );
-  }
+  },
 );
 
-CreativeDesignerCv.displayName = 'CreativeDesignerCv';
+CreativeCv.displayName = 'CreativeCv';
 
-export default CreativeDesignerCv;
+export default CreativeCv;

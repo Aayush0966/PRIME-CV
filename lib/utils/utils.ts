@@ -21,31 +21,26 @@ export const templates = [
   {
     id: 1,
     title: "Developer",
-    imageUrl: "/cv/TemplatesImage1.png",
     category: "Developer",
   },
   {
     id: 2,
     title: "Modern",
-    imageUrl: "/cv/TemplatesImage2.png",
     category: "Modern",
   },
   {
     id: 3,
     title: "Minimalist",
-    imageUrl: "/cv/TemplatesImage3.png",
     category: "Universal",
   },
   {
     id: 4,
     title: "Creative",
-    imageUrl: "/cv/TemplatesImage4.png",
     category: "Creative",
   },
   {
     id: 5,
     title: "Extra",
-    imageUrl: "/cv/TemplatesImage5.png",
     category: "Extra",
   }
 ];

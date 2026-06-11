@@ -1,153 +1,199 @@
-
 import React, { forwardRef } from 'react';
-import { Mail, Phone, MapPin, Award, Briefcase, GraduationCap, Code, Languages } from 'lucide-react';
-
 import { CvData } from '../../types/CvData';
 
-const MinimalistCv = forwardRef<HTMLDivElement, {cvData: CvData}>(
-  ({cvData}, ref) => {
-    const data =  cvData;
+/**
+ * Minimalist CV — pure single-column, no icons, generous whitespace.
+ * The most ATS-safe layout: linear reading order and plain-text contact line.
+ */
+
+const Heading = ({ children }: { children: React.ReactNode }) => (
+  <h3 className="text-[12px] font-semibold uppercase tracking-wide text-gray-500 mb-3">
+    {children}
+  </h3>
+);
+
+const MinimalistCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
+  ({ cvData }, ref) => {
+    const data = cvData;
+    const p = data?.profile;
+    const c = data?.contact;
+
+    const contactItems = [c?.phone, c?.email, c?.address, c?.linkedin].filter(
+      Boolean,
+    );
 
     return (
-      <div ref={ref} className="w-[210mm] h-auto bg-white mx-auto shadow-lg">
-        {/* Header Section */}
-        <header className="border-b-2 border-gray-300 p-8">
-          <h1 className="text-4xl font-bold text-gray-800">
-            {`${data?.profile?.firstName} ${data?.profile?.lastName}`}
-          </h1>
-          <h2 className="text-2xl text-blue-600 mt-1">{data?.profile?.jobTitle}</h2>
-          
-          <div className="flex flex-wrap gap-6 mt-4 text-gray-600">
-            <div className="flex items-center gap-2">
-              <Mail className="w-4 h-4" /> {data?.contact?.email}
-            </div>
-            <div className="flex items-center gap-2">
-              <Phone className="w-4 h-4" /> {data?.contact?.phone}
-            </div>
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4" /> {data?.contact?.address}
-            </div>
-          </div>
-        </header>
-
-        {/* Main Content */}
-        <div className="p-8">
-          {/* Summary Section */}
-          <section className="mt-8">
-            <div className="flex items-center gap-2 mb-4">
-              <Award className="w-5 h-5 text-blue-600" />
-              <h3 className="text-xl font-semibold text-gray-800">Professional Summary</h3>
-            </div>
-            <p className="text-gray-600 leading-relaxed">
-              {data?.profile?.about}
+      <div
+        ref={ref}
+        className="w-[210mm] bg-white mx-auto shadow-lg font-sans text-gray-800"
+      >
+        <div className="px-14 py-14">
+          {/* Header */}
+          <header className="text-center pb-6 border-b border-gray-300">
+            <h1 className="text-[36px] leading-none font-light tracking-[0.04em] text-gray-900">
+              {p?.firstName}{' '}
+              <span className="font-semibold">{p?.lastName}</span>
+            </h1>
+            <p className="mt-2.5 text-[14px] uppercase tracking-[0.08em] text-gray-500">
+              {p?.jobTitle}
             </p>
-          </section>
+            {contactItems.length > 0 && (
+              <p className="mt-4 text-[11.5px] text-gray-600">
+                {contactItems.join('   ·   ')}
+              </p>
+            )}
+          </header>
 
-          {/* Experience Section */}
-          <section className="mt-8">
-            <div className="flex items-center gap-2 mb-4">
-              <Briefcase className="w-5 h-5 text-blue-600" />
-              <h3 className="text-xl font-semibold text-gray-800">Work Experience</h3>
-            </div>
-            
-            {data?.experience?.map((exp, index) => (
-              <div key={index} className="mb-6">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h4 className="font-semibold text-gray-800">{exp?.title}</h4>
-                    <div className="text-blue-600">{exp?.company}</div>
-                  </div>
-                  <div className="text-gray-600">{exp?.period}</div>
-                </div>
-                <ul className="list-disc ml-5 mt-2 text-gray-600 space-y-1">
-                  {exp?.achievements?.map((achievement, i) => (
-                    <li key={i}>{achievement}</li>
+          <div className="mt-9 space-y-8">
+            {/* Summary */}
+            {p?.about && (
+              <section>
+                <Heading>Profile</Heading>
+                <p className="text-[12.5px] leading-[1.8] text-gray-700">
+                  {p.about}
+                </p>
+              </section>
+            )}
+
+            {/* Experience */}
+            {data?.experience?.length > 0 && (
+              <section>
+                <Heading>Experience</Heading>
+                <div className="space-y-5">
+                  {data.experience.map((exp, index) => (
+                    <div key={index}>
+                      <div className="flex justify-between items-baseline gap-4">
+                        <h4 className="text-[13.5px] font-semibold text-gray-900">
+                          {exp?.title}
+                        </h4>
+                        <span className="text-[11.5px] text-gray-500 whitespace-nowrap">
+                          {exp?.period}
+                        </span>
+                      </div>
+                      <p className="text-[12.5px] italic text-gray-600">
+                        {exp?.company}
+                      </p>
+                      {exp?.achievements?.length > 0 && (
+                        <ul className="mt-1.5 space-y-1">
+                          {exp.achievements.map((achievement, i) => (
+                            <li
+                              key={i}
+                              className="text-[12.5px] leading-relaxed text-gray-700 pl-4 relative"
+                            >
+                              <span className="absolute left-0 top-0 text-gray-400">
+                                –
+                              </span>
+                              {achievement}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   ))}
-                </ul>
-              </div>
-            ))}
-          </section>
-
-          {/* Projects Section */}
-          <section className="mt-8">
-            <div className="flex items-center gap-2 mb-4">
-              <Code className="w-5 h-5 text-blue-600" />
-              <h3 className="text-xl font-semibold text-gray-800">Projects</h3>
-            </div>
-            {data?.projects?.map((project, index) => (
-              <div key={index} className="mb-6">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h4 className="font-semibold text-gray-800">{project?.title}</h4>
-                    <p className="text-gray-600">{project?.description}</p>
-                  </div>
-                  <div className="text-gray-600">{project?.period}</div>
                 </div>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {project?.technologies?.map((tech, i) => (
-                    <span key={i} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
-                      {tech}
-                    </span>
+              </section>
+            )}
+
+            {/* Projects */}
+            {data?.projects?.length > 0 && (
+              <section>
+                <Heading>Projects</Heading>
+                <div className="space-y-4">
+                  {data.projects.map((project, index) => (
+                    <div key={index}>
+                      <div className="flex justify-between items-baseline gap-4">
+                        <h4 className="text-[13px] font-semibold text-gray-900">
+                          {project?.title}
+                        </h4>
+                        <span className="text-[11.5px] text-gray-500 whitespace-nowrap">
+                          {project?.period}
+                        </span>
+                      </div>
+                      {project?.description && (
+                        <p className="text-[12.5px] leading-relaxed text-gray-700 mt-0.5">
+                          {project.description}
+                        </p>
+                      )}
+                      {project?.technologies?.length > 0 && (
+                        <p className="text-[11.5px] text-gray-500 mt-1">
+                          {project.technologies.join(' · ')}
+                        </p>
+                      )}
+                    </div>
                   ))}
                 </div>
-              </div>
-            ))}
-          </section>
+              </section>
+            )}
 
-          {/* Skills Section */}
-          <section className="mt-8">
-            <div className="flex items-center gap-2 mb-4">
-              <Code className="w-5 h-5 text-blue-600" />
-              <h3 className="text-xl font-semibold text-gray-800">Technical Skills</h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {data?.hardSkills?.map((skill) => (
-                <span key={skill} className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </section>
-
-          {/* Education Section */}
-          <section className="mt-8">
-            <div className="flex items-center gap-2 mb-4">
-              <GraduationCap className="w-5 h-5 text-blue-600" />
-              <h3 className="text-xl font-semibold text-gray-800">Education</h3>
-            </div>
-            {data?.education?.map((edu, index) => (
-              <div key={index} className="flex justify-between items-start mb-4">
-                <div>
-                  {edu?.degree && (
-                    <h4 className="font-semibold text-gray-800">{edu?.degree}</h4>
+            {/* Skills */}
+            {(data?.hardSkills?.length > 0 || data?.softSkills?.length > 0) && (
+              <section>
+                <Heading>Skills</Heading>
+                <div className="space-y-1.5 text-[12.5px] text-gray-700">
+                  {data?.hardSkills?.length > 0 && (
+                    <p>{data.hardSkills.join('   ·   ')}</p>
                   )}
-                  <div className="text-blue-600">{edu?.institution}</div>
-                  {edu?.gpa && <div className="text-gray-600">GPA: {edu?.gpa}</div>}
+                  {data?.softSkills?.length > 0 && (
+                    <p className="text-gray-600">
+                      {data.softSkills.join('   ·   ')}
+                    </p>
+                  )}
                 </div>
-                <div className="text-gray-600">{edu?.period}</div>
-              </div>
-            ))}
-          </section>
+              </section>
+            )}
 
-          {/* Languages Section */}
-          <section className="mt-8">
-            <div className="flex items-center gap-2 mb-4">
-              <Languages className="w-5 h-5 text-blue-600" />
-              <h3 className="text-xl font-semibold text-gray-800">Languages</h3>
-            </div>
-            <div className="flex flex-wrap gap-4 text-gray-600">
-              {data?.languages?.map((lang, index) => (
-                <span key={index}>
-                  {lang?.name} ({lang?.level})
-                </span>
-              ))}
-            </div>
-          </section>
+            {/* Education */}
+            {data?.education?.length > 0 && (
+              <section>
+                <Heading>Education</Heading>
+                <div className="space-y-3">
+                  {data.education.map((edu, index) => (
+                    <div
+                      key={index}
+                      className="flex justify-between items-baseline gap-4"
+                    >
+                      <div>
+                        {edu?.degree && (
+                          <p className="text-[13px] font-semibold text-gray-900">
+                            {edu.degree}
+                          </p>
+                        )}
+                        <p className="text-[12.5px] italic text-gray-600">
+                          {edu?.institution}
+                        </p>
+                        {edu?.gpa && (
+                          <p className="text-[11.5px] text-gray-500">
+                            GPA: {edu.gpa}
+                          </p>
+                        )}
+                      </div>
+                      <span className="text-[11.5px] text-gray-500 whitespace-nowrap">
+                        {edu?.period}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Languages */}
+            {data?.languages?.length > 0 && (
+              <section>
+                <Heading>Languages</Heading>
+                <p className="text-[12.5px] text-gray-700">
+                  {data.languages
+                    .map((lang) => `${lang.name} (${lang.level})`)
+                    .join('   ·   ')}
+                </p>
+              </section>
+            )}
+          </div>
         </div>
       </div>
     );
-  }
+  },
 );
 
 MinimalistCv.displayName = 'MinimalistCv';
+
 export default MinimalistCv;

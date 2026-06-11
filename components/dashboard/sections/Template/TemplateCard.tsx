@@ -1,13 +1,12 @@
 'use client'
 
 import React from 'react'
-import Image from 'next/image'
 import { Eye, Layout, X, Check } from 'lucide-react'
 import { useUser } from '@/context/UserContext'
+import TemplateThumbnail from './TemplateThumbnail'
 
 interface Template {
   id: number;
-  imageUrl: string;
   title: string;
 }
 
@@ -46,15 +45,9 @@ function TemplateCard({ template }: { template: Template}) {
           </div>
         )}
 
-        {/* Template Image Container */}
-        <div className="relative aspect-[3/4] sm:aspect-[4/5] overflow-hidden rounded-xl">
-          <Image
-            src={template.imageUrl}
-            alt={template.title}
-            width={500}
-            height={500}
-            className="w-full h-full object-contain"
-          />
+        {/* Live Template Thumbnail */}
+        <div className="relative overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white">
+          <TemplateThumbnail id={template.id} />
 
           {/* Hover Overlay */}
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all duration-200 flex items-center justify-center">
@@ -92,21 +85,17 @@ function TemplateCard({ template }: { template: Template}) {
       {/* Mobile Preview Modal */}
       {showMobilePreview && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="relative bg-white dark:bg-gray-800 rounded-2xl max-w-3xl w-full">
+          <div className="relative bg-white dark:bg-gray-800 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col">
             <button
               onClick={() => setShowMobilePreview(false)}
-              className="absolute right-4 top-4 p-2 rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+              className="absolute right-4 top-4 z-10 p-2 rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
             >
               <X className="w-5 h-5 text-gray-600 dark:text-gray-300" />
             </button>
-            <div className="p-4">
-              <Image
-                src={template.imageUrl}
-                alt={template.title}
-                width={1200}
-                height={800}
-                className="w-full h-auto rounded-lg"
-              />
+            <div className="p-4 overflow-y-auto scrollbar-hide">
+              <div className="rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+                <TemplateThumbnail id={template.id} />
+              </div>
             </div>
           </div>
         </div>
