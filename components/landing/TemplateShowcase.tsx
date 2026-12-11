@@ -29,7 +29,7 @@ export default function TemplateShowcase() {
         {TEMPLATES.map((t) => (
           <li key={t.id}>
             <Link href={`/dashboard?template=${t.id}`} className="group block">
-              <div className="overflow-hidden rounded-md border border-border bg-white shadow-sm transition-[box-shadow,transform] duration-200 ease-out group-hover:-translate-y-1 group-hover:shadow-lg">
+              <div className="overflow-hidden rounded-md border border-border bg-white shadow-xs transition-[box-shadow,transform] duration-200 ease-out group-hover:-translate-y-1 group-hover:shadow-lg">
                 <div className="max-h-[300px] overflow-hidden"><CvPaper templateId={t.id} cv={pick(t.fits)} /></div>
               </div>
               <p className="mt-3 text-[15px] font-semibold">{t.name}</p>

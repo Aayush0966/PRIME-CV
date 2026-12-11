@@ -49,7 +49,7 @@ export default function ProfileSettings({userData}: {userData: User}) {
                     type="text"
                     defaultValue={userData.name || ''}
                     placeholder="Enter your full name"
-                    className="w-full px-5 py-3.5 rounded-xl border-2 border-gray-100 dark:border-gray-700 bg-surface/50 focus:border-primary dark:focus:border-primary outline-none transition-all duration-300 focus:shadow-lg focus:shadow-primary/10"
+                    className="w-full px-5 py-3.5 rounded-xl border-2 border-gray-100 dark:border-gray-700 bg-surface/50 focus:border-primary dark:focus:border-primary outline-hidden transition-all duration-300 focus:shadow-lg focus:shadow-primary/10"
                   />
                 </div>
 
@@ -62,7 +62,7 @@ export default function ProfileSettings({userData}: {userData: User}) {
                     type="email"
                     defaultValue={userData.email || ''}
                     placeholder="Enter your email"
-                    className="w-full px-5 py-3.5 rounded-xl border-2 border-gray-100 dark:border-gray-700 bg-surface/50 focus:border-primary dark:focus:border-primary outline-none transition-all duration-300 focus:shadow-lg focus:shadow-primary/10"
+                    className="w-full px-5 py-3.5 rounded-xl border-2 border-gray-100 dark:border-gray-700 bg-surface/50 focus:border-primary dark:focus:border-primary outline-hidden transition-all duration-300 focus:shadow-lg focus:shadow-primary/10"
                   />
                 </div>
               </div>

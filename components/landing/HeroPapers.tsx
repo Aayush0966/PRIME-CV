@@ -13,7 +13,7 @@ export default function HeroPapers() {
       <div className="animate-fade-up absolute right-0 top-10 w-[62%] rotate-[2.5deg] overflow-hidden rounded-sm shadow-paper" style={{ animationDelay: '140ms' }}>
         <CvPaper templateId={7} cv={design} />
       </div>
-      <div className="animate-fade-up relative w-[68%] -rotate-[1.5deg] overflow-hidden rounded-sm shadow-paper">
+      <div className="animate-fade-up relative w-[68%] rotate-[-1.5deg] overflow-hidden rounded-sm shadow-paper">
         <CvPaper templateId={6} cv={dev} />
       </div>
       <p className="mt-6 text-xs text-muted-foreground">Sample content. The templates shown are Stack and Studio.</p>

@@ -30,7 +30,7 @@ const SubmitButton = ({
         bg-primary hover:bg-primary/90 
         rounded-lg transition-all duration-300
         disabled:opacity-50 disabled:cursor-not-allowed
-        focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary
+        focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-primary
         dark:focus:ring-offset-gray-800
       `}
     >

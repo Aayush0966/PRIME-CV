@@ -73,7 +73,7 @@ export default function AboutStep() {
                 {p.imageUrl && (
                   <Button type="button" variant="ghost" size="sm" onClick={() => setProfile({ imageUrl: '' })} className="text-muted-foreground"><Trash2 /> Remove</Button>
                 )}
-                <p className="max-w-[9rem] text-xs text-muted-foreground">Stays on this device. Only some templates show it.</p>
+                <p className="max-w-36 text-xs text-muted-foreground">Stays on this device. Only some templates show it.</p>
               </div>
             </div>
             <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
@@ -107,7 +107,7 @@ export default function AboutStep() {
           </div>
         </Group>
 
-        <details className="group rounded-xl border border-border bg-surface shadow-sm">
+        <details className="group rounded-xl border border-border bg-surface shadow-xs">
           <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-5 py-4 text-[15px] font-semibold marker:hidden sm:px-6">
             <span>
               Personal details

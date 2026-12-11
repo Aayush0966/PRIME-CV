@@ -105,7 +105,7 @@ const StudioCv = forwardRef<HTMLDivElement, { cvData: CvData }>(({ cvData }, ref
           {(contact.length > 0 || web.length > 0) && (
             <section>
               <RailTitle>Contact</RailTitle>
-              <ul className="space-y-1 text-[11.5px] leading-[1.5] text-[#44403c] [overflow-wrap:anywhere]">
+              <ul className="space-y-1 text-[11.5px] leading-normal text-[#44403c] wrap-anywhere">
                 {contact.map((x, i) => <li key={i}>{x}</li>)}
                 {web.map((x, i) => <li key={`w${i}`} className={ACCENT}>{x}</li>)}
               </ul>

@@ -16,7 +16,7 @@ Deep links: `/dashboard?role=developer:frontend&template=6`.
 
 ## Stack
 
-Next.js 15 (App Router), React 18, TypeScript, Tailwind CSS 3, Radix UI, next-auth 5 (JWT sessions), MongoDB/Mongoose, zod, Playwright/Chromium for PDF rendering, docx.
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, Radix UI, next-auth 5 (JWT sessions), MongoDB/Mongoose, zod, Playwright/Chromium for PDF rendering, docx.
 
 ## Getting started
 

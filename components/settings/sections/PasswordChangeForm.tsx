@@ -31,7 +31,7 @@ export function PasswordChangeForm({ userId }: { userId: string }) {
             type="password"
             name="currentPassword"
             id="currentPassword"
-            className="mt-1 block w-full rounded-lg border border-border bg-surface dark:bg-gray-700 px-3 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            className="mt-1 block w-full rounded-lg border border-border bg-surface dark:bg-gray-700 px-3 py-2 text-foreground focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary"
             required
           />
         </div>
@@ -43,7 +43,7 @@ export function PasswordChangeForm({ userId }: { userId: string }) {
             type="password"
             name="newPassword"
             id="newPassword"
-            className="mt-1 block w-full rounded-lg border border-border bg-surface dark:bg-gray-700 px-3 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            className="mt-1 block w-full rounded-lg border border-border bg-surface dark:bg-gray-700 px-3 py-2 text-foreground focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary"
             required
           />
         </div>
@@ -55,13 +55,13 @@ export function PasswordChangeForm({ userId }: { userId: string }) {
             type="password"
             name="confirmPassword"
             id="confirmPassword"
-            className="mt-1 block w-full rounded-lg border border-border bg-surface dark:bg-gray-700 px-3 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            className="mt-1 block w-full rounded-lg border border-border bg-surface dark:bg-gray-700 px-3 py-2 text-foreground focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary"
             required
           />
         </div>
         <button
           type="submit"
-          className="w-full rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+          className="w-full rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2"
         >
           Update Password
         </button>

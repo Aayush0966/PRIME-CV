@@ -33,7 +33,7 @@ const StackCv = forwardRef<HTMLDivElement, { cvData: CvData }>(({ cvData }, ref)
     <div ref={ref} className={`mx-auto w-[210mm] bg-white font-sans ${INK}`}>
       <div className="px-12 py-11">
         <header>
-          <h1 className="text-[36px] font-bold leading-none tracking-[-0.025em]">
+          <h1 className="text-[36px] font-bold leading-none tracking-tight">
             {p?.firstName} {p?.lastName}
           </h1>
           <p className={`mt-2 text-[16px] font-medium ${ACCENT}`}>{p?.jobTitle}</p>
