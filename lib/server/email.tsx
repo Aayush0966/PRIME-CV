@@ -8,7 +8,7 @@ export async function sendEmail(email: string, token: string) {
     from: 'onboarding@resend.dev',
     to: email,
     subject: 'Reset your Prime CV password',
-    react: EmailTemplate({ email, token }),
+    react: <EmailTemplate email={email} token={token} />,
   });
   if (error) return error;
   return data;
