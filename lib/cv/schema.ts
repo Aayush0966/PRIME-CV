@@ -99,6 +99,16 @@ export const cvSchema = z.object({
     )
     .max(10)
     .default([]),
+  target: z
+    .object({ company: str(120), role: str(120), description: str(8000) })
+    .optional(),
+  coverLetter: z
+    .object({
+      recipient: str(120),
+      tone: z.enum(['professional', 'warm', 'direct']).default('professional'),
+      body: str(6000),
+    })
+    .optional(),
   meta: z
     .object({
       category: z.string().max(40).optional(),

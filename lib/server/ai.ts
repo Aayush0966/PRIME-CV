@@ -13,9 +13,9 @@ const SYSTEM =
   'write it as a bracketed placeholder such as [30%] so the user must replace it. ' +
   'Do not use buzzwords such as "passionate", "synergy", "results-driven" or "go-getter". Output only what is asked, with no preface.';
 
-export async function generate(prompt: string, maxTokens = 500): Promise<string> {
+export async function generate(prompt: string, maxTokens = 500, timeoutMs = 25_000): Promise<string> {
   if (process.env.ANTHROPIC_API_KEY) {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch(process.env.AI_ANTHROPIC_URL || 'https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
@@ -28,7 +28,7 @@ export async function generate(prompt: string, maxTokens = 500): Promise<string>
         system: SYSTEM,
         messages: [{ role: 'user', content: prompt }],
       }),
-      signal: AbortSignal.timeout(25_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) throw new Error(`Anthropic ${res.status}`);
     const json = await res.json();
@@ -46,7 +46,7 @@ export async function generate(prompt: string, maxTokens = 500): Promise<string>
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { maxOutputTokens: maxTokens, temperature: 0.7 },
     }),
-    signal: AbortSignal.timeout(25_000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw new Error(`Gemini ${res.status}`);
   const json = await res.json();

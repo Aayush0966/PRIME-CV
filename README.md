@@ -8,7 +8,10 @@ Build a role-specific CV, edit it with a live A4 preview, and download a clean P
 - **8 templates**, all real text in a logical order so applicant tracking systems can read them: Stack, Developer, Studio, Creative, Executive, Modern, Minimalist, Formal CV. Switch at any time without retyping.
 - **Editor.** In-place editing, reordering, undo and redo (Ctrl/Cmd+Z), and delete-with-undo. The preview is the real template with dashed A4 page-break guides.
 - **Export.** PDF (A4 pages or one long page), Word (.docx), plain text, Markdown, JSON backup and import, and the browser print dialog.
-- **CV check.** Flags placeholders, weak bullets and missing numbers. Paste a job posting to see which of its key terms your CV covers.
+- **CV check.** Flags placeholders, weak bullets and missing numbers. 
+- **Import a CV.** From a text-based PDF, a LinkedIn data export (ZIP or CSV) or a JSON backup. Files are read in the browser and are not uploaded. A review screen shows what was found before anything replaces your CV. LinkedIn profile URLs cannot be imported, because LinkedIn blocks it; use the data export or the profile's "Save to PDF". Scanned PDFs are not supported.
+- **Tailor to a job.** Paste a posting to see which of its terms your CV covers. Optional AI suggests a rewritten summary and bullets with a before/after view; you apply each change yourself. Skills are only reordered, never invented, and new figures are flagged.
+- **Cover letter.** A no-AI draft built only from facts in your CV, or an AI-written one when a key is set. Export as PDF, Word or text.
 - **Optional AI drafting** for summaries and bullets, when an AI key is configured on the server.
 - **Guest first.** Your CV is saved in the browser. Signing in is optional and only adds cloud sync across devices. When you sign in, the newest copy wins and the other stays one Undo away.
 
@@ -33,7 +36,8 @@ The editor, templates and PDF export work with almost no configuration (PDF expo
 | `AUTH_SECRET`, `MONGO_URI` | Accounts and cloud sync |
 | `NEXT_PUBLIC_BASE_URL` | Absolute URLs (reset emails, metadata) |
 | `PDF_CHROMIUM_PATH` | Local Chromium for PDF export. On serverless, `@sparticuz/chromium` is used |
-| `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` | Optional AI drafting (`ANTHROPIC_MODEL` / `GEMINI_MODEL` override the model) |
+| `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` | Optional AI drafting, tailoring and cover letters (`ANTHROPIC_MODEL` / `GEMINI_MODEL` override the model) |
+| `AI_ANTHROPIC_URL` | Override the Anthropic endpoint (used for local test mocks) |
 | `RESEND_API_KEY` | Password reset emails |
 | `CLOUDINARY_*` | Profile photo upload in Settings |
 | `AUTH_GOOGLE_*`, `AUTH_GITHUB_*` | Social sign-in |

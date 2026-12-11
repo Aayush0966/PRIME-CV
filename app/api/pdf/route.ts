@@ -15,11 +15,14 @@ export const runtime = 'nodejs';
 // PDF generation spins up Chromium; give it room on serverless platforms.
 export const maxDuration = 60;
 
-const body = z.object({
-  template: z.number().int().refine((id) => TEMPLATES.some((t) => t.id === id), 'Unknown template'),
-  layout: z.enum(['a4', 'single']).default('a4'),
-  cvData: cvSchema.optional(),
-});
+const body = z
+  .object({
+    kind: z.enum(['cv', 'cover']).default('cv'),
+    template: z.number().int().default(0),
+    layout: z.enum(['a4', 'single']).default('a4'),
+    cvData: cvSchema.optional(),
+  })
+  .refine((b) => b.kind === 'cover' || TEMPLATES.some((t) => t.id === b.template), { message: 'Unknown template', path: ['template'] });
 
 /** Export works for everyone. No account is needed to download your own CV. */
 export async function POST(req: NextRequest) {
@@ -39,7 +42,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: 'Invalid export request.' }, { status: 400 });
   }
-  const { template, layout } = parsed.data;
+  const { template, layout, kind } = parsed.data;
 
   // Prefer the live editor state so the PDF matches the preview exactly. Signed-in
   // users who send nothing fall back to their saved cloud copy.
@@ -58,12 +61,12 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const pdf = await generateCvPdf({ origin: req.nextUrl.origin, template, cvData, layout });
+    const pdf = await generateCvPdf({ origin: req.nextUrl.origin, template, cvData, layout: kind === 'cover' ? 'a4' : layout, kind });
     return new NextResponse(pdf as unknown as BodyInit, {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="${fileSafeName(cvData)}_cv.pdf"`,
+        'Content-Disposition': `attachment; filename="${fileSafeName(cvData)}_${kind === 'cover' ? 'cover_letter' : 'cv'}.pdf"`,
         'Content-Length': String(pdf.length),
         'Cache-Control': 'no-store',
       },

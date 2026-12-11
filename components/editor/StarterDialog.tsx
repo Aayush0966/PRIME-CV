@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { ArrowLeft, BarChart3, Briefcase, Code2, Compass, FileUp, GraduationCap, Megaphone, PenTool, type LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCv } from '@/context/CvContext';
@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { ROLE_CATEGORIES, buildPresetCv } from '@/lib/cv/roles';
 import { templatesForCategory } from '@/lib/cv/templates';
 import { emptyCv } from '@/lib/cv/schema';
-import { importJson } from '@/lib/cv/export';
 import { cn } from '@/lib/utils/utils';
 
 const ICONS: Record<string, LucideIcon> = { Code2, PenTool, Compass, BarChart3, Megaphone, Briefcase, GraduationCap };
@@ -21,12 +20,13 @@ interface Props {
   onDone: () => void;
   /** First run: no cancel affordance until something is chosen. */
   firstRun?: boolean;
+  /** Opens the import dialog (PDF, LinkedIn, backup). */
+  onImport: () => void;
 }
 
-export default function StarterDialog({ open, onOpenChange, onDone, firstRun }: Props) {
+export default function StarterDialog({ open, onOpenChange, onDone, firstRun, onImport: openImport }: Props) {
   const { replace, setTemplateId, undo, hasContent } = useCv();
   const [catId, setCatId] = useState<string | null>(null);
-  const file = useRef<HTMLInputElement>(null);
   const cat = ROLE_CATEGORIES.find((c) => c.id === catId);
 
   const finish = (message: string) => {
@@ -48,17 +48,6 @@ export default function StarterDialog({ open, onOpenChange, onDone, firstRun }: 
     finish('Started a blank CV');
   };
 
-  const onImport = async (f?: File) => {
-    if (!f) return;
-    try {
-      replace(await importJson(f));
-      finish('Backup imported');
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Could not import that file.');
-    } finally {
-      if (file.current) file.current.value = '';
-    }
-  };
 
   return (
     <Dialog open={open} onOpenChange={(o) => (firstRun && !o ? undefined : onOpenChange(o))}>
@@ -109,8 +98,7 @@ export default function StarterDialog({ open, onOpenChange, onDone, firstRun }: 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted/50 px-6 py-3.5">
           <p className="text-[13px] text-muted-foreground">Not in the list? Start blank, then use any template.</p>
           <div className="flex gap-2">
-            <input ref={file} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => onImport(e.target.files?.[0])} />
-            <Button variant="ghost" size="sm" onClick={() => file.current?.click()}><FileUp /> Import backup</Button>
+            <Button variant="ghost" size="sm" onClick={openImport}><FileUp /> Import a CV</Button>
             <Button variant="secondary" size="sm" onClick={blank}>Start blank</Button>
           </div>
         </div>

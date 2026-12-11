@@ -14,6 +14,7 @@ import TopBar from './TopBar';
 import PreviewPanel from './PreviewPanel';
 import StarterDialog from './StarterDialog';
 import ExportDialog from './ExportDialog';
+import ImportDialog from './ImportDialog';
 import { STEPS, type StepId } from './steps';
 import StartStep from './steps/StartStep';
 import AboutStep from './steps/AboutStep';
@@ -23,6 +24,8 @@ import EducationStep from './steps/EducationStep';
 import SkillsStep from './steps/SkillsStep';
 import ExtrasStep from './steps/ExtrasStep';
 import ReviewStep from './steps/ReviewStep';
+import TailorStep from './steps/TailorStep';
+import CoverStep from './steps/CoverStep';
 
 export default function Editor() {
   const { cv, hydrated, hasContent, replace, setTemplateId } = useCv();
@@ -33,6 +36,7 @@ export default function Editor() {
   const [step, setStep] = useState<StepId>('about');
   const [starter, setStarter] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [importing, setImporting] = useState(false);
   const [previewing, setPreviewing] = useState(false);
 
   // First visit: ask for a role before showing an empty form.
@@ -92,13 +96,15 @@ export default function Editor() {
       case 'education': return <EducationStep />;
       case 'skills': return <SkillsStep />;
       case 'extras': return <ExtrasStep />;
+      case 'tailor': return <TailorStep go={go} />;
+      case 'cover': return <CoverStep go={go} />;
       case 'review': return <ReviewStep go={go} onExport={() => setExporting(true)} />;
     }
   })();
 
   return (
     <div className="flex h-dvh flex-col bg-background">
-      <TopBar onExport={() => setExporting(true)} onPreview={() => setPreviewing(true)} />
+      <TopBar onExport={() => setExporting(true)} onPreview={() => setPreviewing(true)} onImport={() => setImporting(true)} />
 
       <div className="flex min-h-0 flex-1">
         {/* Step rail (desktop) */}
@@ -151,7 +157,7 @@ export default function Editor() {
 
         {/* Live preview (wide screens) */}
         <aside aria-label="CV preview" className="hidden w-[44%] max-w-[700px] shrink-0 border-l border-border bg-muted/70 xl:flex xl:flex-col">
-          <PreviewPanel className="h-full" />
+          <PreviewPanel className="h-full" mode={step === 'cover' ? 'cover' : 'cv'} />
         </aside>
       </div>
 
@@ -162,14 +168,15 @@ export default function Editor() {
             <DialogTitle>Preview</DialogTitle>
             <DialogDescription>Exactly what the PDF will look like.</DialogDescription>
           </DialogHeader>
-          <PreviewPanel className="min-h-0 flex-1" />
+          <PreviewPanel className="min-h-0 flex-1" mode={step === 'cover' ? 'cover' : 'cv'} />
           <div className="border-t border-border bg-surface p-3">
             <Button className="w-full" onClick={() => { setPreviewing(false); setExporting(true); }}><Eye /> Download this CV</Button>
           </div>
         </DialogContent>
       </Dialog>
 
-      <StarterDialog open={starter} onOpenChange={setStarter} firstRun={firstRun} onDone={() => go(step === 'start' ? 'start' : 'about')} />
+      <StarterDialog open={starter} onOpenChange={setStarter} firstRun={firstRun} onDone={() => go(step === 'start' ? 'start' : 'about')} onImport={() => { setStarter(false); setImporting(true); }} />
+      <ImportDialog open={importing} onOpenChange={setImporting} onDone={() => go('about')} />
       <ExportDialog open={exporting} onOpenChange={setExporting} go={go} />
     </div>
   );

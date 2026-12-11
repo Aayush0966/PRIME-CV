@@ -1,12 +1,10 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { AlertCircle, ArrowRight, Check, Info, Plus } from 'lucide-react';
+import { useMemo } from 'react';
+import { AlertCircle, ArrowRight, Check, Info } from 'lucide-react';
 import { useCv } from '@/context/CvContext';
 import { Button } from '@/components/ui/button';
-import { Field } from '@/components/ui/field';
-import { Textarea } from '@/components/ui/input';
-import { analyzeCv, matchJob, type Check as CheckT, type JobMatch } from '@/lib/cv/analyze';
+import { analyzeCv, type Check as CheckT } from '@/lib/cv/analyze';
 import { cn } from '@/lib/utils/utils';
 import { Group, StepHeader } from '../kit';
 import type { StepId } from '../steps';
@@ -15,18 +13,10 @@ const ICON = { fix: AlertCircle, improve: Info, ok: Check } as const;
 const TONE = { fix: 'text-destructive', improve: 'text-accent-foreground', ok: 'text-success' } as const;
 
 export default function ReviewStep({ go, onExport }: { go: (s: StepId) => void; onExport: () => void }) {
-  const { cv, update } = useCv();
+  const { cv } = useCv();
   const analysis = useMemo(() => analyzeCv(cv), [cv]);
-  const [jd, setJd] = useState('');
-  const [match, setMatch] = useState<JobMatch | null>(null);
   const open = analysis.checks.filter((c) => c.severity !== 'ok');
   const done = analysis.checks.filter((c) => c.severity === 'ok');
-
-  const addSkill = (term: string) => {
-    const label = term.replace(/\b\w/g, (m) => m.toUpperCase());
-    if (!cv.hardSkills.some((s) => s.toLowerCase() === term.toLowerCase())) update({ hardSkills: [...cv.hardSkills, label] });
-    setMatch((m) => (m ? { ...m, matched: [...m.matched, term], missing: m.missing.filter((x) => x !== term) } : m));
-  };
 
   return (
     <div>
@@ -59,37 +49,11 @@ export default function ReviewStep({ go, onExport }: { go: (s: StepId) => void; 
           )}
         </Group>
 
-        <Group title="Match a job description" description="Paste a posting to see which of its key terms your CV already mentions. Tailor honestly: add only skills you have.">
-          <Field label="Job description" htmlFor="jd">
-            <Textarea id="jd" rows={7} value={jd} onChange={(e) => setJd(e.target.value)} placeholder="Paste the job posting here" />
-          </Field>
-          <div className="mt-3 flex items-center gap-3">
-            <Button variant="secondary" disabled={jd.trim().length < 80} onClick={() => setMatch(matchJob(cv, jd))}>Compare with my CV</Button>
-            {jd.trim().length > 0 && jd.trim().length < 80 && <span className="text-[13px] text-muted-foreground">Paste a longer posting for a useful result.</span>}
+        <Group title="Applying for a specific job?" description="Paste the posting to see which of its key terms your CV covers, get tailored wording, and write a cover letter.">
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" onClick={() => go('tailor')}>Tailor to a job</Button>
+            <Button variant="ghost" onClick={() => go('cover')}>Write a cover letter</Button>
           </div>
-          {match && (
-            <div className="mt-5 space-y-4 animate-fade-up">
-              <p className="text-[15px]"><span className="font-display text-3xl font-semibold tabular">{match.score}%</span> <span className="text-muted-foreground">of {match.total} key terms found</span></p>
-              {match.missing.length > 0 && (
-                <div>
-                  <p className="mb-1.5 text-[13px] font-medium">Not on your CV yet <span className="font-normal text-muted-foreground">(click to add as a skill, only if true)</span></p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {match.missing.map((t) => (
-                      <button key={t} onClick={() => addSkill(t)} className="inline-flex items-center gap-1 rounded-md border border-dashed border-input px-2 py-1 text-[13px] text-muted-foreground transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground"><Plus className="h-3 w-3" />{t}</button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {match.matched.length > 0 && (
-                <div>
-                  <p className="mb-1.5 text-[13px] font-medium">Already covered</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {match.matched.map((t) => <span key={t} className="rounded-md bg-success/12 px-2 py-1 text-[13px] text-success">{t}</span>)}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
         </Group>
       </div>
     </div>

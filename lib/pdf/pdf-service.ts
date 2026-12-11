@@ -6,8 +6,10 @@ export type PdfLayout = 'a4' | 'single';
 export interface GenerateCvPdfArgs {
   /** Absolute origin of the running app, e.g. https://app.example.com */
   origin: string;
-  /** Template id (see lib/cv/templates.ts) */
+  /** Template id (see lib/cv/templates.ts). Ignored for the cover letter. */
   template: number;
+  /** What to print: the CV (default) or the cover letter. */
+  kind?: 'cv' | 'cover';
   cvData: CvData;
   layout?: PdfLayout;
 }
@@ -25,6 +27,7 @@ export async function generateCvPdf({
   template,
   cvData,
   layout = 'a4',
+  kind = 'cv',
 }: GenerateCvPdfArgs): Promise<Buffer> {
   const browser = await launchBrowser();
 
@@ -38,7 +41,8 @@ export async function generateCvPdf({
       (window as unknown as { __CV_DATA__?: CvData }).__CV_DATA__ = data as CvData;
     }, cvData);
 
-    await page.goto(`${origin}/print/${template}?layout=${layout}`, { waitUntil: 'networkidle', timeout: 30_000 });
+    const path = kind === 'cover' ? '/print/cover' : `/print/${template}`;
+    await page.goto(`${origin}${path}?layout=${layout}`, { waitUntil: 'networkidle', timeout: 30_000 });
     await page.waitForSelector('[data-print-ready="true"]', { timeout: 30_000 });
     await page.emulateMedia({ media: 'print' });
 

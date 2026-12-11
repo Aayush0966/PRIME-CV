@@ -65,6 +65,17 @@ export interface CvData {
     phone: string;
     email: string;
   }>;
+  /** The job being applied for. Shared by CV tailoring and the cover letter. */
+  target?: {
+    company: string;
+    role: string;
+    description: string;
+  };
+  coverLetter?: {
+    recipient: string;
+    tone: 'professional' | 'warm' | 'direct';
+    body: string;
+  };
   /** Bookkeeping that never renders on the CV itself. */
   meta?: {
     /** Role category id, e.g. "developer". */
