@@ -23,7 +23,7 @@ export default function StartStep({ onChangeRole, onNext }: { onChangeRole: () =
     <div>
       <StepHeader title="Role and template" description="Your role picks the starter content and suggestions. The template only changes how it looks, so you can switch any time." />
 
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 shadow-sm sm:px-5">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 shadow-xs sm:px-5">
         <div>
           <p className="text-xs text-muted-foreground">Your role</p>
           <p className="text-[17px] font-semibold">{preset ? preset.label : cat ? cat.label : 'Custom CV'}</p>
@@ -37,7 +37,7 @@ export default function StartStep({ onChangeRole, onNext }: { onChangeRole: () =
         {cat && (
           <div className="inline-flex rounded-lg border border-border bg-muted p-0.5 text-[13px]" role="group" aria-label="Filter templates">
             {[{ v: true, l: `For ${cat.label.toLowerCase()}s` }, { v: false, l: 'All' }].map((o) => (
-              <button key={o.l} aria-pressed={onlyFit === o.v} onClick={() => setOnlyFit(o.v)} className={cn('rounded-md px-3 py-1 font-medium transition-colors', onlyFit === o.v ? 'bg-surface text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>{o.l}</button>
+              <button key={o.l} aria-pressed={onlyFit === o.v} onClick={() => setOnlyFit(o.v)} className={cn('rounded-md px-3 py-1 font-medium transition-colors', onlyFit === o.v ? 'bg-surface text-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground')}>{o.l}</button>
             ))}
           </div>
         )}
@@ -51,13 +51,13 @@ export default function StartStep({ onChangeRole, onNext }: { onChangeRole: () =
               <button
                 onClick={() => setTemplateId(t.id)}
                 aria-pressed={active}
-                className={cn('group block w-full rounded-xl border bg-surface p-2.5 text-left shadow-sm transition-[border-color,box-shadow] duration-150 hover:shadow-md', active ? 'border-primary ring-2 ring-primary/30' : 'border-border hover:border-foreground/30')}
+                className={cn('group block w-full rounded-xl border bg-surface p-2.5 text-left shadow-xs transition-[border-color,box-shadow] duration-150 hover:shadow-md', active ? 'border-primary ring-2 ring-primary/30' : 'border-border hover:border-foreground/30')}
               >
                 <div className="relative max-h-72 overflow-hidden rounded-md border border-border bg-white">
                   <CvPaper templateId={t.id} cv={cv} />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white/90 to-transparent" aria-hidden />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-linear-to-t from-white/90 to-transparent" aria-hidden />
                   {active && (
-                    <span className="absolute right-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground shadow"><Check className="h-3.5 w-3.5" aria-label="Selected" /></span>
+                    <span className="absolute right-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm"><Check className="h-3.5 w-3.5" aria-label="Selected" /></span>
                   )}
                 </div>
                 <div className="px-1 pb-0.5 pt-2.5">

@@ -24,7 +24,7 @@ export function StepHeader({ title, description, children }: { title: string; de
 
 export function Group({ title, description, children, className }: { title?: string; description?: string; children: ReactNode; className?: string }) {
   return (
-    <section className={cn('rounded-xl border border-border bg-surface p-5 shadow-sm sm:p-6', className)}>
+    <section className={cn('rounded-xl border border-border bg-surface p-5 shadow-xs sm:p-6', className)}>
       {(title || description) && (
         <header className="mb-4">
           {title && <h2 className="text-[15px] font-semibold">{title}</h2>}
@@ -47,7 +47,7 @@ export function AiButton({ label, onClick, busy }: { label: string; onClick: () 
   if (!enabled) return null;
   return (
     <Button type="button" variant="soft" size="sm" onClick={onClick} loading={busy} className="h-7 px-2.5 text-xs">
-      {!busy && <Sparkles className="!size-3.5" />}
+      {!busy && <Sparkles className="size-3.5!" />}
       {label}
     </Button>
   );
@@ -94,7 +94,7 @@ export function TagInput({ id, values, onChange, placeholder, suggestions = [], 
   return (
     <div>
       <div
-        className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-lg border border-input bg-surface px-2 py-1.5 shadow-sm transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30 hover:border-foreground/30"
+        className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-lg border border-input bg-surface px-2 py-1.5 shadow-xs transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30 hover:border-foreground/30"
         onClick={() => ref.current?.focus()}
       >
         {values.map((v) => (
@@ -122,7 +122,7 @@ export function TagInput({ id, values, onChange, placeholder, suggestions = [], 
             if (/[,\n;]/.test(t)) { e.preventDefault(); add(t); }
           }}
           placeholder={values.length ? '' : placeholder}
-          className="min-w-[8rem] flex-1 bg-transparent px-1 py-1 text-[15px] outline-none placeholder:text-muted-foreground/80"
+          className="min-w-32 flex-1 bg-transparent px-1 py-1 text-[15px] outline-hidden placeholder:text-muted-foreground/80"
         />
       </div>
       {open.length > 0 && (
@@ -207,7 +207,7 @@ export function EntryList<T>({ items, onChange, blank, title, subtitle, noun, em
         const t = title(item).trim();
         const s = subtitle?.(item).trim();
         return (
-          <div key={i} className={cn('overflow-hidden rounded-xl border bg-surface shadow-sm transition-colors', isOpen ? 'border-foreground/25' : 'border-border')}>
+          <div key={i} className={cn('overflow-hidden rounded-xl border bg-surface shadow-xs transition-colors', isOpen ? 'border-foreground/25' : 'border-border')}>
             <div className="flex items-center gap-1 pr-2">
               <button
                 type="button"

@@ -33,7 +33,7 @@ const CreativeCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
         className="w-[210mm] bg-white mx-auto shadow-lg font-sans text-gray-800"
       >
         {/* Gradient banner */}
-        <header className="bg-gradient-to-r from-indigo-700 via-purple-700 to-fuchsia-600 text-white px-12 py-10">
+        <header className="bg-linear-to-r from-indigo-700 via-purple-700 to-fuchsia-600 text-white px-12 py-10">
           <div className="flex items-center gap-6">
             <div className="w-[78px] h-[78px] rounded-full bg-white/15 ring-2 ring-white/40 flex items-center justify-center text-[28px] font-bold tracking-wide shrink-0">
               {initials || '·'}

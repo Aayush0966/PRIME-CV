@@ -112,7 +112,7 @@ const ExecutiveCv = forwardRef<HTMLDivElement, { cvData: CvData }>(({ cvData }, 
               <Heading>Core competencies</Heading>
               <ul className="grid grid-cols-3 gap-x-6 gap-y-1">
                 {skills.map((s, i) => (
-                  <li key={i} className="text-[12px] leading-[1.5]">{s}</li>
+                  <li key={i} className="text-[12px] leading-normal">{s}</li>
                 ))}
               </ul>
             </section>

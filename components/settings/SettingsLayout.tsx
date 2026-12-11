@@ -50,7 +50,7 @@ const SettingsLayout = ({ userData }: { userData: User }) => {
             ))}
           </nav>
 
-          <section className="rounded-xl border border-border bg-surface p-5 shadow-sm sm:p-8">
+          <section className="rounded-xl border border-border bg-surface p-5 shadow-xs sm:p-8">
             {activeSection === 'profile' && <ProfileSettings userData={userData} />}
             {activeSection === 'theme' && <ThemeSettings />}
             {activeSection === 'account' && userData?.provider === 'credentials' && <AccountSettings userData={userData} />}

@@ -45,7 +45,7 @@ const FormField = ({
           name={name}
           autoComplete={autoComplete}
           aria-describedby={describedBy}
-          className="block h-11 w-full rounded-lg border border-input bg-surface pl-11 pr-11 text-[15px] text-foreground shadow-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground/70 hover:border-foreground/30 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+          className="block h-11 w-full rounded-lg border border-input bg-surface pl-11 pr-11 text-[15px] text-foreground shadow-xs transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground/70 hover:border-foreground/30 focus-visible:border-ring focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/30"
           placeholder={placeholder}
           required={required}
         />
@@ -53,7 +53,7 @@ const FormField = ({
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
-            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             aria-pressed={showPassword}
           >
