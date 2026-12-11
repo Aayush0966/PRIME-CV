@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-interface IUser extends mongoose.Document {
+interface IUser extends Omit<mongoose.Document, '_id'> {
     _id: string;
     name: string;
     email: string;

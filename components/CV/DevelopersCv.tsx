@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import { CvData } from '../../types/CvData';
+import { contactItems } from '@/lib/cv/format';
 
 /**
  * Developer / Technical CV — single-column, ATS-first layout.
@@ -21,11 +22,8 @@ const DevelopersCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
   ({ cvData }, ref) => {
     const data = cvData;
     const p = data?.profile;
-    const c = data?.contact;
 
-    const contactItems = [c?.email, c?.phone, c?.address, c?.linkedin].filter(
-      Boolean,
-    );
+    const contactList = contactItems(data);
 
     return (
       <div
@@ -41,9 +39,9 @@ const DevelopersCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
             <p className={`mt-2 text-[16px] font-semibold ${ACCENT}`}>
               {p?.jobTitle}
             </p>
-            {contactItems.length > 0 && (
+            {contactList.length > 0 && (
               <p className="mt-3 text-[12px] text-gray-600 flex flex-wrap gap-x-2 gap-y-1">
-                {contactItems.map((item, i) => (
+                {contactList.map((item, i) => (
                   <span key={i} className="inline-flex items-center gap-2">
                     {i > 0 && <span className="text-gray-300">|</span>}
                     <span>{item}</span>

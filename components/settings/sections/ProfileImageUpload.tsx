@@ -47,14 +47,13 @@ export default function ProfileImageUpload({ userData, onImageChange }: ProfileI
 
   return (
     <div className="relative group">
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/50 to-purple-600/50 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 blur-lg"></div>
       <Image
         priority
         src={previewUrl}
         width={128}
         height={128}
         alt="Profile"
-        className="relative w-32 h-32 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-xl transition-all duration-300 group-hover:scale-105"
+        className="relative w-32 h-32 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-md transition-all duration-300 group-hover:scale-105"
       />
       <div className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
         <label htmlFor="photo-upload" className="cursor-pointer w-full h-full flex items-center justify-center">
