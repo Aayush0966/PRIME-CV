@@ -36,15 +36,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'User not authenticated' }, { status: 401 });
     }
 
-    const updateResult = await User.updateOne(
+    await User.updateOne(
       { email: session.user.email },
       { $set: { image: uploadResponse.secure_url } }
     );
 
     return NextResponse.json({ image: uploadResponse.secure_url }, { status: 200 });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: 'Error uploading file.', message: error.message },
+      { error: 'Error uploading file.', message: error instanceof Error ? error.message : 'Unknown error' },
       { status: 500 }
     );
   }

@@ -4,9 +4,9 @@ const MobileLogo = () => (
   <div className="lg:hidden text-center mb-8">
     <div className="flex items-center justify-center space-x-2 mb-4">
       <FileText className="w-8 h-8 text-primary" />
-      <h1 className="text-3xl font-bold text-gray-900 dark:text-white">PRIME CV</h1>
+      <h1 className="text-3xl font-bold text-foreground">PRIME CV</h1>
     </div>
-    <p className="text-gray-600 dark:text-gray-400">Building tomorrow&apos;s careers, today</p>
+    <p className="text-muted-foreground">Building tomorrow&apos;s careers, today</p>
   </div>
 );
 

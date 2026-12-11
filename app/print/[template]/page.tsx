@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import cvTemplates from '@/components/CV/CV';
+import { loadCv } from '@/lib/cv/storage';
 import type { CvData } from '@/types/CvData';
 
 declare global {
@@ -13,67 +14,42 @@ declare global {
 }
 
 /**
- * Print view rendered inside headless Chromium for PDF export.
+ * Print view. Used two ways:
+ *  1. Headless Chromium (PDF export): data arrives via `window.__CV_DATA__`.
+ *  2. A person clicking "Print": data comes from this browser's local copy, and
+ *     with `?autoprint=1` the print dialog opens as soon as everything is laid out.
  *
- * Data is normally injected via `window.__CV_DATA__` by the PDF service. When
- * the route is opened directly in a browser (manual preview / debugging) it
- * falls back to the authenticated `/api/cvData` endpoint.
- *
- * Once data is mounted and all fonts + images have loaded, it sets
- * `data-print-ready="true"`, which the PDF service waits for before printing.
+ * `data-print-ready="true"` is set once fonts and images have loaded.
  */
 export default function PrintPage() {
   const params = useParams<{ template: string }>();
+  const search = useSearchParams();
   const templateId = Number(params?.template);
+  const paged = search.get('layout') !== 'single';
+  const autoprint = search.get('autoprint') === '1';
 
   const [cvData, setCvData] = useState<CvData | null>(null);
   const [ready, setReady] = useState(false);
 
-  // Force a light render regardless of the user's app theme.
+  // Always render light, regardless of the app theme.
   useEffect(() => {
     document.documentElement.classList.remove('dark');
   }, []);
 
-  // Resolve the CV data: injected first, API fallback for manual preview.
   useEffect(() => {
-    let active = true;
-
-    const resolveData = async () => {
-      if (typeof window !== 'undefined' && window.__CV_DATA__) {
-        setCvData(window.__CV_DATA__);
-        return;
-      }
-
-      try {
-        const res = await fetch('/api/cvData');
-        if (res.ok) {
-          const json = await res.json();
-          if (active) setCvData(json?.cvData?.data ?? null);
-        }
-      } catch {
-        // No data available; the loading sentinel stays in place.
-      }
-    };
-
-    resolveData();
-    return () => {
-      active = false;
-    };
+    setCvData(window.__CV_DATA__ ?? loadCv());
   }, []);
 
-  // Signal readiness only after fonts + images are fully loaded.
   useEffect(() => {
     if (!cvData) return;
-
     let cancelled = false;
 
-    const markReady = async () => {
+    (async () => {
       try {
         await document.fonts?.ready;
       } catch {
-        // document.fonts may be unavailable; continue regardless.
+        /* document.fonts may be unavailable */
       }
-
       await Promise.all(
         Array.from(document.images).map((img) =>
           img.complete
@@ -85,26 +61,42 @@ export default function PrintPage() {
         ),
       );
 
-      if (!cancelled) {
-        // One frame so the final layout is painted before we flag readiness.
-        requestAnimationFrame(() => !cancelled && setReady(true));
+      // Let the page background follow the template so no white strips show
+      // around coloured or paper-tinted designs.
+      const first = document.querySelector('.print-root > *') as HTMLElement | null;
+      if (first) {
+        const bg = getComputedStyle(first).backgroundColor;
+        if (bg && bg !== 'rgba(0, 0, 0, 0)') {
+          document.body.style.background = bg;
+          document.documentElement.style.background = bg;
+        }
       }
-    };
 
-    markReady();
+      requestAnimationFrame(() => {
+        if (cancelled) return;
+        setReady(true);
+        if (autoprint) setTimeout(() => window.print(), 250);
+      });
+    })();
+
     return () => {
       cancelled = true;
     };
-  }, [cvData]);
+  }, [cvData, autoprint]);
 
   const Template = cvTemplates[templateId];
 
-  if (!Template || !cvData) {
-    return <div data-print-status="loading" />;
+  if (!Template) return <div data-print-status="unknown-template" className="p-8 font-sans">Unknown template.</div>;
+  if (!cvData) {
+    return (
+      <div data-print-status="loading" className="p-8 font-sans text-sm text-neutral-600">
+        No CV found in this browser. Open the editor first.
+      </div>
+    );
   }
 
   return (
-    <div className="print-root" data-print-ready={ready ? 'true' : 'false'}>
+    <div className={`print-root ${paged ? 'print-paged' : 'print-single'}`} data-print-ready={ready ? 'true' : 'false'}>
       <Template cvData={cvData} />
     </div>
   );

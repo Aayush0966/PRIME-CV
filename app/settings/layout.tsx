@@ -11,5 +11,5 @@ export default function SettingsLayout({
 }: {
   children: React.ReactNode
 }) {
-  return <div className="font-roboto">{children}</div>;
+  return <div className="">{children}</div>;
 }

@@ -1,68 +1,31 @@
-import { FileText, Star, Briefcase } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import logo from '@/public/image.png';
 
-const AuthHero = () => {
-  return (
-    <div className="hidden lg:flex lg:w-1/2 relative bg-gradient-to-br from-primary via-purple-600 to-blue-600">
-      {/* Animated background patterns */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute w-96 h-96 -top-10 -left-10 bg-white/10 rounded-full mix-blend-overlay animate-pulse" />
-        <div className="absolute w-96 h-96 -bottom-10 -right-10 bg-white/10 rounded-full mix-blend-overlay animate-pulse delay-300" />
-        <div className="absolute top-1/4 left-1/4 w-12 h-12 border-4 border-white/20 rounded-lg animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-8 h-8 bg-white/20 rounded-full animate-float-delay" />
-        <div className="absolute top-1/2 right-1/3 w-6 h-6 bg-white/20 rotate-45 animate-float" />
-      </div>
-      
-      {/* Brand and Welcome Content */}
-      <div className="relative flex flex-col justify-center items-center w-full p-12 text-white">
-        <div className="mb-12 transform hover:scale-105 transition-transform duration-300">
-          <div className="flex items-center justify-center space-x-3">
-            <Image src={logo} alt="PRIME CV Logo" width={100} height={100} />
-            <h1 className="text-4xl font-bold">PRIME CV</h1>
-          </div>
-          <p className="text-lg text-center mt-2">Building tomorrow&apos;s careers, today</p>
-        </div>
+/** Left panel on sign-in / sign-up. Honest about what an account adds, and offers the no-account route. */
+const AuthHero = () => (
+  <aside className="relative hidden flex-col justify-between bg-foreground p-12 text-background lg:flex lg:w-[44%]">
+    <Link href="/" className="flex items-center gap-3" aria-label="PRIME CV home">
+      <Image src={logo} alt="" width={40} height={40} className="rounded-full" />
+      <span className="font-display text-2xl font-semibold tracking-tight">PRIME CV</span>
+    </Link>
 
-        <div className="max-w-md space-y-12">
-          <div className="space-y-6">
-            <h2 className="text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
-              Craft Your Future
-            </h2>
-            <p className="text-xl text-white/90 leading-relaxed">
-              Elevate your career with our AI-powered resume builder, trusted by thousands of professionals.
-            </p>
-          </div>
-
-          <FeatureList />
-        </div>
-      </div>
+    <div className="max-w-md">
+      <h2 className="font-display text-5xl font-semibold leading-[1.05] tracking-[-0.03em]">
+        Your CV, on every device you use.
+      </h2>
+      <ul className="mt-8 space-y-4 text-[17px] leading-snug text-background/75">
+        <li>An account saves your CV to the cloud and syncs it between your phone and laptop.</li>
+        <li>Everything else works without one: roles, templates, live preview and PDF export.</li>
+        <li>If you already started a CV in this browser, signing in keeps it.</li>
+      </ul>
     </div>
-  );
-};
 
-const FeatureList = () => {
-  const features = [
-    { icon: Star, title: 'AI-Powered Optimization', description: 'Smart suggestions to enhance your resume', hoverColor: 'yellow-300' },
-    { icon: FileText, title: 'Modern Templates', description: 'ATS-friendly, professional designs', hoverColor: 'green-300' },
-    { icon: Briefcase, title: 'Career Insights', description: 'Real-time job market analysis', hoverColor: 'blue-300' },
-  ];
-
-  return (
-    <div className="space-y-6">
-      {features.map((feature, index) => (
-        <div key={index} className="flex items-center space-x-4 group p-4 rounded-xl hover:bg-white/10 transition-all duration-300 cursor-default">
-          <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <feature.icon className={`w-6 h-6 group-hover:text-${feature.hoverColor} transition-colors duration-300`} />
-          </div>
-          <div>
-            <h3 className="text-xl font-semibold mb-1">{feature.title}</h3>
-            <p className="text-white/80">{feature.description}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
+    <Link href="/dashboard" className="group inline-flex w-fit items-center gap-2 text-[15px] font-medium text-background underline-offset-4 hover:underline">
+      Continue without an account <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+    </Link>
+  </aside>
+);
 
 export default AuthHero;

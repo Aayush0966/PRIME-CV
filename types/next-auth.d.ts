@@ -7,7 +7,7 @@ declare module "next-auth" {
       _id: string;
       id: string;
       name: string;
-      image: string;
+      image?: string | null;
       email: string;
       provider?: string;
     };
@@ -17,7 +17,7 @@ declare module "next-auth" {
   interface User {
     id: string;
     name: string;
-    image: string;
+    image?: string | null;
     _id: string;
     email: string;
     provider?: string;

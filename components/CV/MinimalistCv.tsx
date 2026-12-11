@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import { CvData } from '../../types/CvData';
+import { contactItems } from '@/lib/cv/format';
 
 /**
  * Minimalist CV — pure single-column, no icons, generous whitespace.
@@ -16,11 +17,8 @@ const MinimalistCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
   ({ cvData }, ref) => {
     const data = cvData;
     const p = data?.profile;
-    const c = data?.contact;
 
-    const contactItems = [c?.phone, c?.email, c?.address, c?.linkedin].filter(
-      Boolean,
-    );
+    const contactList = contactItems(data, ['phone', 'email', 'address', 'linkedin', 'github', 'portfolio', 'website']);
 
     return (
       <div
@@ -37,9 +35,9 @@ const MinimalistCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
             <p className="mt-2.5 text-[14px] uppercase tracking-[0.08em] text-gray-500">
               {p?.jobTitle}
             </p>
-            {contactItems.length > 0 && (
+            {contactList.length > 0 && (
               <p className="mt-4 text-[11.5px] text-gray-600">
-                {contactItems.join('   ·   ')}
+                {contactList.join('   ·   ')}
               </p>
             )}
           </header>

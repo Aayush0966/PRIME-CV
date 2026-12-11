@@ -26,7 +26,7 @@ const SubmitButton = ({
       disabled={isDisabled}
       className={`
         relative w-full flex items-center justify-center
-        px-4 py-3 text-sm font-semibold text-white
+        px-4 py-3 text-sm font-semibold text-primary-foreground
         bg-primary hover:bg-primary/90 
         rounded-lg transition-all duration-300
         disabled:opacity-50 disabled:cursor-not-allowed

@@ -36,6 +36,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             id: user._id.toString(),
             email: user.email,
             name: user.name,
+            image: user.image ?? undefined,
             _id: user._id.toString()
           };
         } catch (error) {

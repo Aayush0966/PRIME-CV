@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import { CvData } from '../../types/CvData';
+import { contactItems } from '@/lib/cv/format';
 
 /**
  * Creative CV — bold gradient banner with a refined two-column body.
@@ -24,7 +25,6 @@ const CreativeCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
   ({ cvData }, ref) => {
     const data = cvData;
     const p = data?.profile;
-    const c = data?.contact;
     const initials = `${p?.firstName?.[0] ?? ''}${p?.lastName?.[0] ?? ''}`;
 
     return (
@@ -48,10 +48,9 @@ const CreativeCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
             </div>
           </div>
 
-          {(c?.phone || c?.email || c?.address || c?.linkedin) && (
+          {contactItems(data).length > 0 && (
             <p className="mt-5 text-[11.5px] text-white/90 flex flex-wrap gap-x-2 gap-y-1">
-              {[c?.phone, c?.email, c?.address, c?.linkedin]
-                .filter(Boolean)
+              {contactItems(data, ['phone', 'email', 'address', 'linkedin', 'github', 'portfolio', 'website'])
                 .map((item, i) => (
                   <span key={i} className="inline-flex items-center gap-2">
                     {i > 0 && <span className="text-white/40">|</span>}

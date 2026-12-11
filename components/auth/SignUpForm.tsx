@@ -35,7 +35,7 @@ const SignUpForm = () => {
         return;
       }
 
-      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/signup`;
+      const url = "/api/auth/signup";
       const res = await fetch(url, {
         method: 'POST',
         headers: {
@@ -60,7 +60,7 @@ const SignUpForm = () => {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center p-8 bg-gray-50 dark:bg-gray-900">
+    <div className="flex-1 flex items-center justify-center p-8 bg-muted">
       <div className="w-full max-w-md space-y-8">
         <motion.div 
           className="lg:hidden text-center mb-8"
@@ -70,21 +70,21 @@ const SignUpForm = () => {
         >
           <div className="flex items-center justify-center space-x-2 mb-4">
             <FileText className="w-8 h-8 text-primary" />
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">PRIME CV</h1>
+            <h1 className="text-3xl font-bold text-foreground">PRIME CV</h1>
           </div>
-          <p className="text-gray-600 dark:text-gray-400">Building tomorrow&apos;s careers, today</p>
+          <p className="text-muted-foreground">Building tomorrow&apos;s careers, today</p>
         </motion.div>
 
         <motion.div 
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 space-y-8"
+          className="bg-surface rounded-xl shadow-md p-8 space-y-8"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3 }}
         >
           <div className="space-y-2">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Create Account</h2>
+            <h2 className="text-3xl font-bold text-foreground">Create Account</h2>
             <motion.p 
-              className="text-gray-600 dark:text-gray-400"
+              className="text-muted-foreground"
               initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
@@ -136,6 +136,7 @@ const SignUpForm = () => {
                   label="Password"
                   type="password"
                   name="password"
+                  autoComplete="new-password"
                   placeholder="••••••••"
                   icon={Lock}
                   required
@@ -145,6 +146,7 @@ const SignUpForm = () => {
                   label="Confirm Password"
                   type="password"
                   name="confirmPassword"
+                  autoComplete="new-password"
                   placeholder="••••••••"
                   icon={Lock}
                   required
@@ -158,11 +160,11 @@ const SignUpForm = () => {
                       id="terms"
                       name="terms"
                       type="checkbox"
-                      className="h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary transition-colors duration-300"
+                      className="h-4 w-4 text-primary border-input rounded accent-primary focus:ring-primary transition-colors duration-300"
                     />
                   </div>
                   <div className="ml-3">
-                    <label htmlFor="terms" className="text-sm text-gray-600 dark:text-gray-400">
+                    <label htmlFor="terms" className="text-sm text-muted-foreground">
                       I agree to the{' '}
                       <Link href="/terms" className="text-primary hover:text-primary/80 hover:underline">
                         Terms and Conditions
@@ -183,7 +185,7 @@ const SignUpForm = () => {
               />
 
               <motion.p
-                className="text-center text-sm text-gray-600 dark:text-gray-400"
+                className="text-center text-sm text-muted-foreground"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
