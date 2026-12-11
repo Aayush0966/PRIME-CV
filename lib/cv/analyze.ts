@@ -24,7 +24,7 @@ export interface Analysis {
   checks: Check[];
 }
 
-const STRONG_VERBS = new Set(
+export const STRONG_VERBS = new Set(
   ('achieved accelerated added administered analysed analyzed architected automated built championed cut delivered designed developed directed drove ' +
     'established executed expanded founded generated grew implemented improved increased introduced launched led managed mentored migrated negotiated ' +
     'optimised optimized orchestrated owned partnered pioneered planned produced raised rebuilt redesigned reduced replaced resolved scaled secured shipped ' +

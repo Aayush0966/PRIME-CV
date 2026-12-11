@@ -2,6 +2,7 @@ import type { CvData } from '@/types/CvData';
 import { parseCv } from './schema';
 import { contactItems, fileSafeName, fullName, prettyUrl } from './format';
 import { saveCv } from './storage';
+import { coverToText, greeting, signoff } from './cover';
 
 export function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -31,6 +32,20 @@ export async function exportPdf(templateId: number, cv: CvData, layout: PdfLayou
     throw new Error(msg || 'Could not generate the PDF.');
   }
   downloadBlob(await res.blob(), `${fileSafeName(cv)}_cv.pdf`);
+}
+
+/** Server-rendered cover letter PDF. */
+export async function exportCoverPdf(cv: CvData) {
+  const res = await fetch('/api/pdf', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ kind: 'cover', cvData: cv }),
+  });
+  if (!res.ok) {
+    const msg = await res.json().then((j) => j?.error).catch(() => null);
+    throw new Error(msg || 'Could not generate the PDF.');
+  }
+  downloadBlob(await res.blob(), `${fileSafeName(cv)}_cover_letter.pdf`);
 }
 
 /** Opens the browser's own print dialog on the print view ("Save as PDF" works offline-ish). */
@@ -270,4 +285,47 @@ export async function photoToDataUrl(file: File, max = 480, quality = 0.84): Pro
   ctx.drawImage(bitmap, sx, sy, side, side, 0, 0, size, size);
   bitmap.close?.();
   return canvas.toDataURL('image/jpeg', quality);
+}
+
+// ---------------------------------------------------------------------------
+// Cover letter (text and Word)
+
+export function exportCoverText(cv: CvData) {
+  downloadBlob(new Blob([coverToText(cv)], { type: 'text/plain;charset=utf-8' }), `${fileSafeName(cv)}_cover_letter.txt`);
+}
+
+export async function exportCoverDocx(cv: CvData) {
+  const { Document, Packer, Paragraph, TextRun, BorderStyle } = await import('docx');
+  const FONT = 'Calibri';
+  const items = contactItems(cv, ['email', 'phone', 'address', 'linkedin', 'portfolio', 'website']);
+  const paras = (cv.coverLetter?.body ?? '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  const t = cv.target;
+
+  const doc = new Document({
+    creator: fullName(cv) || 'Prime CV',
+    title: `Cover letter, ${fullName(cv)}`,
+    sections: [
+      {
+        properties: { page: { margin: { top: 1134, bottom: 1134, left: 1304, right: 1304 } } },
+        children: [
+          new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: fullName(cv) || 'Your Name', bold: true, size: 40, font: FONT })] }),
+          ...(cv.profile.jobTitle ? [new Paragraph({ children: [new TextRun({ text: cv.profile.jobTitle, size: 24, color: '595959', font: FONT })] })] : []),
+          new Paragraph({
+            spacing: { before: 60, after: 240 },
+            border: { bottom: { color: '1F1F1F', space: 6, style: BorderStyle.SINGLE, size: 12 } },
+            children: [new TextRun({ text: items.join('  ·  '), size: 19, color: '595959', font: FONT })],
+          }),
+          new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), size: 21, color: '595959', font: FONT })] }),
+          ...[cv.coverLetter?.recipient, t?.company, t?.role ? `Re: ${t.role}` : ''].filter(Boolean).map(
+            (line) => new Paragraph({ children: [new TextRun({ text: String(line), size: 22, font: FONT })] }),
+          ),
+          new Paragraph({ spacing: { before: 240, after: 160 }, children: [new TextRun({ text: greeting(cv), bold: true, size: 22, font: FONT })] }),
+          ...paras.map((p) => new Paragraph({ spacing: { after: 160, line: 300 }, children: [new TextRun({ text: p, size: 22, font: FONT })] })),
+          new Paragraph({ spacing: { before: 240 }, children: [new TextRun({ text: signoff(cv), size: 22, font: FONT })] }),
+          new Paragraph({ spacing: { before: 360 }, children: [new TextRun({ text: fullName(cv), bold: true, size: 22, font: FONT })] }),
+        ],
+      },
+    ],
+  });
+  downloadBlob(await Packer.toBlob(doc), `${fileSafeName(cv)}_cover_letter.docx`);
 }

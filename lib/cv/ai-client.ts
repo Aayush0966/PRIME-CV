@@ -32,3 +32,36 @@ export const aiBullets = (p: { jobTitle: string; company?: string; skills: strin
 
 export const aiImprove = (text: string, kind: 'summary' | 'bullet' | 'project' = 'bullet') =>
   call<{ text: string }>({ task: 'improve', text, kind }).then((r) => r.text);
+
+export interface TailorResult {
+  summary: string;
+  skills: string[];
+  experience: Array<{ bullets: string[] }>;
+  notes: string[];
+}
+
+export const aiTailor = (p: {
+  description: string;
+  company?: string;
+  role?: string;
+  jobTitle: string;
+  summary: string;
+  skills: string[];
+  experience: Array<{ title: string; company: string; bullets: string[] }>;
+}) => call<TailorResult>({ task: 'tailor', ...p });
+
+export const aiCover = (p: {
+  tone: 'professional' | 'warm' | 'direct';
+  name: string;
+  jobTitle: string;
+  company?: string;
+  role?: string;
+  recipient?: string;
+  description?: string;
+  summary: string;
+  skills: string[];
+  experience: Array<{ title: string; company: string; bullets: string[] }>;
+}) => call<{ text: string }>({ task: 'cover', ...p }).then((r) => r.text);
+
+/** Turns raw CV text into structured data. Only used when the user opts in. */
+export const aiStructure = (text: string) => call<{ cv: unknown }>({ task: 'structure', text }).then((r) => r.cv);

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { signOut, useSession } from 'next-auth/react';
-import { Check, CloudOff, Download, Eye, LogIn, LogOut, Redo2, Settings, Undo2 } from 'lucide-react';
+import { Check, CloudOff, Download, Eye, FileUp, LogIn, LogOut, Redo2, Settings, Undo2 } from 'lucide-react';
 import { useCv } from '@/context/CvContext';
 import { Button } from '@/components/ui/button';
 import ModeToggle from '@/components/ui/mode-toggle';
@@ -26,7 +26,7 @@ function SaveStatus() {
   );
 }
 
-export default function TopBar({ onExport, onPreview }: { onExport: () => void; onPreview: () => void }) {
+export default function TopBar({ onExport, onPreview, onImport }: { onExport: () => void; onPreview: () => void; onImport: () => void }) {
   const { data: session } = useSession();
   const { undo, redo, canUndo, canRedo, hasContent } = useCv();
   const user = session?.user;
@@ -46,6 +46,8 @@ export default function TopBar({ onExport, onPreview }: { onExport: () => void; 
           <Button variant="ghost" size="icon-sm" onClick={undo} disabled={!canUndo} aria-label="Undo (Ctrl+Z)"><Undo2 /></Button>
           <Button variant="ghost" size="icon-sm" onClick={redo} disabled={!canRedo} aria-label="Redo (Ctrl+Shift+Z)"><Redo2 /></Button>
         </div>
+        <Button variant="ghost" size="sm" onClick={onImport} aria-label="Import a CV" className="hidden sm:inline-flex"><FileUp /> Import</Button>
+        <Button variant="ghost" size="icon-sm" onClick={onImport} aria-label="Import a CV" className="sm:hidden"><FileUp /></Button>
         <ModeToggle />
 
         {user ? (

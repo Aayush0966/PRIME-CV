@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
 import cvTemplates from '@/components/CV/CV';
 import type { CvData } from '@/types/CvData';
 import { cn } from '@/lib/utils/utils';
@@ -20,14 +20,16 @@ interface CvPaperProps {
   className?: string;
   /** Fixed scale instead of fit-to-width (used for thumbnails). */
   interactive?: boolean;
+  /** Render something other than a CV template (e.g. the cover letter). */
+  Component?: ComponentType<{ cvData: CvData }>;
 }
 
 /**
  * Renders the real template, scaled to the width of its container. The box
  * height tracks the scaled content, so short CVs stay short.
  */
-export default function CvPaper({ templateId, cv, pageGuides, onPages, className }: CvPaperProps) {
-  const Template = cvTemplates[templateId];
+export default function CvPaper({ templateId, cv, pageGuides, onPages, className, Component }: CvPaperProps) {
+  const Template = Component ?? cvTemplates[templateId];
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
