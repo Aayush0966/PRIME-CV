@@ -35,8 +35,7 @@ const SignUpForm = () => {
         return;
       }
 
-      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/signup`;
-      const res = await fetch(url, {
+      const res = await fetch('/api/auth/signup', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
