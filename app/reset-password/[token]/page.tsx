@@ -6,9 +6,9 @@ export default async function Page({ params }: { params: Promise<{ token: string
   const user = await getUserByToken(token)
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="min-h-screen flex items-center justify-center prime-ambient px-4">
       {user === null ? (
-        <div className="p-8 rounded-lg bg-card text-card-foreground shadow-card border border-border">
+        <div className="p-8 prime-panel text-card-foreground">
           <h2 className="text-2xl font-bold text-primary dark:text-primary text-center">
             Invalid or Expired Link
           </h2>

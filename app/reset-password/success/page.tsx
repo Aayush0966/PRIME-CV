@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 
 export default function ResetPasswordSuccess() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="min-h-screen flex items-center justify-center prime-ambient px-4">
 
-      <Card className="w-full max-w-md bg-card shadow-card border border-border mx-4">
+      <Card className="w-full max-w-md prime-panel mx-4">
         <CardHeader className="space-y-1">
           <div className="mx-auto rounded-full bg-success/12 p-3 w-14 h-14 flex items-center justify-center mb-4">
             <Check className="h-7 w-7 text-success" />
           </div>
-          <h2 className="text-2xl font-bold text-center text-foreground">
+          <h2 className="text-2xl font-semibold tracking-tight text-center text-foreground">
             Password Reset Successful
           </h2>
           <p className="text-sm text-center text-muted-foreground">
@@ -36,3 +36,4 @@ export default function ResetPasswordSuccess() {
     </div>
   )
 }
+

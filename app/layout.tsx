@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     'Pick your role, start from tailored content, edit live and export a clean PDF. Developer, designer, product, data and more. Works without signing in.',
   applicationName: 'PRIME CV',
-  icons: { icon: '/image.png', apple: '/logo192x192.png' },
+  icons: { icon: '/prime.svg' },
   openGraph: {
     title: 'PRIME CV',
     description: 'Role-aware CV builder with ATS-friendly PDF export. No account needed.',
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f9f6f1' },
-    { media: '(prefers-color-scheme: dark)', color: '#161412' },
+    { media: '(prefers-color-scheme: light)', color: '#fffdf9' },
+    { media: '(prefers-color-scheme: dark)', color: '#171513' },
   ],
   width: 'device-width',
   initialScale: 1,
