@@ -1,3 +1,4 @@
+import MobileLogo from '../ui/MobileLogo'
 import React from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -20,10 +21,10 @@ function ResetBox() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-background font-sans">
+    <div className="min-h-screen flex-1 flex items-center justify-center p-4 prime-ambient font-sans">
 
-      <Card className="w-full max-w-md bg-card shadow-card border border-border">
-        <CardHeader className="space-y-1">
+      <Card className="prime-panel w-full max-w-md">
+        <CardHeader className="space-y-1"><MobileLogo/>
           <div className="mx-auto rounded-full bg-primary/10 dark:bg-primary/20 p-3 w-14 h-14 flex items-center justify-center mb-4">
             <Mail className="h-7 w-7 text-primary dark:text-primary" />
           </div>

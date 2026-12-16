@@ -27,15 +27,15 @@ const SettingsLayout = ({ userData }: { userData: User }) => {
   }, [successMessage])
 
   return (
-    <div className="min-h-dvh bg-background">
+    <div className="min-h-dvh prime-ambient">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
         <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-[14px] text-muted-foreground transition-colors hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> Back to editor
         </Link>
-        <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight">Account settings</h1>
+        <h1 className="prime-title mt-8">Account <em className="prime-accent">settings</em></h1>
         <p className="mt-1 text-muted-foreground">Your CV works without an account. These settings only apply if you sign in.</p>
 
-        <div className="mt-8 grid gap-8 md:grid-cols-[200px_1fr]">
+        <div className="mt-8 grid gap-8 md:grid-cols-[200px_minmax(0,1fr)]">
           <nav aria-label="Settings sections" className="flex gap-1 overflow-x-auto md:flex-col">
             {menuItems.map((item) => (
               <button
@@ -50,7 +50,7 @@ const SettingsLayout = ({ userData }: { userData: User }) => {
             ))}
           </nav>
 
-          <section className="rounded-xl border border-border bg-surface p-5 shadow-xs sm:p-8">
+          <section className="prime-panel min-w-0 p-5 sm:p-8">
             {activeSection === 'profile' && <ProfileSettings userData={userData} />}
             {activeSection === 'theme' && <ThemeSettings />}
             {activeSection === 'account' && userData?.provider === 'credentials' && <AccountSettings userData={userData} />}

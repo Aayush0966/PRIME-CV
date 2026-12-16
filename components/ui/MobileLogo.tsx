@@ -1,13 +1,13 @@
-import { FileText } from 'lucide-react';
-
-const MobileLogo = () => (
-  <div className="lg:hidden text-center mb-8">
-    <div className="flex items-center justify-center space-x-2 mb-4">
-      <FileText className="w-8 h-8 text-primary" />
-      <h1 className="text-3xl font-bold text-foreground">PRIME CV</h1>
+import Brand from './Brand';
+import Link from 'next/link';
+import ModeToggle from './mode-toggle';
+export default function MobileLogo() {
+  return (
+    <div className="mb-8 flex items-center justify-between lg:hidden">
+      <Link href="/" className="text-2xl" aria-label="PrimeCV home">
+        <Brand />
+      </Link>
+      <ModeToggle />
     </div>
-    <p className="text-muted-foreground">Building tomorrow&apos;s careers, today</p>
-  </div>
-);
-
-export default MobileLogo; 
+  );
+}

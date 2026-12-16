@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import FormField from '../ui/FormFields';
 import SubmitButton from '../ui/SubmitButton';
-import { FileText, Mail, User, Lock } from 'lucide-react';
+import MobileLogo from '../ui/MobileLogo';
+import { Mail, User, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { signUpSchema } from '@/lib/validations/auth';
 import { useRouter } from 'next/navigation';
@@ -59,29 +60,18 @@ const SignUpForm = () => {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center p-8 bg-muted">
+    <div className="flex-1 flex items-center justify-center p-4 sm:p-8 prime-ambient">
       <div className="w-full max-w-md space-y-8">
-        <motion.div 
-          className="lg:hidden text-center mb-8"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="flex items-center justify-center space-x-2 mb-4">
-            <FileText className="w-8 h-8 text-primary" />
-            <h1 className="text-3xl font-bold text-foreground">PRIME CV</h1>
-          </div>
-          <p className="text-muted-foreground">Building tomorrow&apos;s careers, today</p>
-        </motion.div>
+        <MobileLogo/>
 
         <motion.div 
-          className="bg-surface rounded-xl shadow-md p-8 space-y-8"
+          className="prime-panel p-6 sm:p-9 space-y-8"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3 }}
         >
           <div className="space-y-2">
-            <h2 className="text-3xl font-bold text-foreground">Create Account</h2>
+            <h1 className="text-4xl font-semibold tracking-tighter">Create <em className="prime-accent">account</em></h1>
             <motion.p 
               className="text-muted-foreground"
               initial={{ opacity: 0, y: 5 }}
