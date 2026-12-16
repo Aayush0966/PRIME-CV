@@ -1,43 +1,19 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 
-export function middleware(req: Request) {
-  const cookies = req.headers.get('cookie');
-  const isLoggedIn = cookies?.includes('authjs.session-token');
-  
-  // Get the pathname from the URL
-  const { pathname } = new URL(req.url);
-
-  // Define protected and auth-only routes
-  const protectedRoutes = ['/dashboard', '/settings'];
-  const authOnlyRoutes = ['/', '/signin', '/signup'];
-
-  // Check if current path is a protected route or starts with /dashboard
-  const isProtectedRoute = protectedRoutes.some(route => pathname === route || pathname.startsWith('/dashboard'));
-  const isAuthOnlyRoute = authOnlyRoutes.includes(pathname);
-
-  if (isLoggedIn) {
-    // Logged in users shouldn't access auth-only routes
-    if (isAuthOnlyRoute) {
-      return NextResponse.redirect(new URL('/dashboard', req.url));
-    }
-    return NextResponse.next();
-  } else {
-    // Non-logged in users can't access protected routes
-    if (isProtectedRoute) {
-      return NextResponse.redirect(new URL('/signin', req.url));
-    }
-    return NextResponse.next();
+/**
+ * Only account pages require a session. The CV editor, templates and PDF
+ * export work for everyone, signed in or not.
+ */
+export function middleware(req: NextRequest) {
+  const hasSession = /(^|;\s*)(__Secure-)?authjs\.session-token(\.\d+)?=/.test(req.headers.get('cookie') ?? '');
+  if (!hasSession) {
+    const url = new URL('/signin', req.url);
+    url.searchParams.set('callbackUrl', req.nextUrl.pathname);
+    return NextResponse.redirect(url);
   }
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    '/',
-    '/signin',
-    '/signup',
-    '/dashboard/:path*',
-    '/dashboard',
-    '/settings',
-    '/_next/data/:path*/dashboard/:path*.json'
-  ]
+  matcher: ['/settings/:path*'],
 };

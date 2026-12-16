@@ -1,29 +1,33 @@
 import type { CvData } from '@/types/CvData';
 import { launchBrowser } from './chromium';
 
+export type PdfLayout = 'a4' | 'single';
+
 export interface GenerateCvPdfArgs {
   /** Absolute origin of the running app, e.g. https://app.example.com */
   origin: string;
-  /** Template id (matches the index used by components/CV/CV.ts) */
+  /** Template id (see lib/cv/templates.ts). Ignored for the cover letter. */
   template: number;
-  /** The CV data to render. Injected into the print page before any script runs. */
+  /** What to print: the CV (default) or the cover letter. */
+  kind?: 'cv' | 'cover';
   cvData: CvData;
+  layout?: PdfLayout;
 }
 
 /**
- * Renders the dedicated print route in headless Chromium and exports it as a
- * real, vector PDF using Chromium's native print engine.
+ * Renders the dedicated print route in headless Chromium and prints it with
+ * Chromium's native engine: real vector text (selectable, searchable, ATS
+ * friendly), embedded fonts and preserved colours.
  *
- * The resulting PDF has:
- *  - selectable / searchable (ATS-friendly) text
- *  - embedded fonts
- *  - preserved background colors & gradients (printBackground + color-adjust)
- *  - a single continuous page (A4 width, height fits all content — no breaks)
+ * - `a4`:     standard A4 pages with entries kept together across page breaks.
+ * - `single`: one continuous page that fits all content (nice for screens).
  */
 export async function generateCvPdf({
   origin,
   template,
   cvData,
+  layout = 'a4',
+  kind = 'cv',
 }: GenerateCvPdfArgs): Promise<Buffer> {
   const browser = await launchBrowser();
 
@@ -31,44 +35,36 @@ export async function generateCvPdf({
     const context = await browser.newContext();
     const page = await context.newPage();
 
-    // Inject the CV data BEFORE any page script runs so the print route can
-    // render synchronously from window.__CV_DATA__ (no auth/cookie round-trip
-    // is needed inside the headless browser).
+    // Inject data before any page script runs; the print route reads it
+    // synchronously, so no cookies or auth are needed inside the headless browser.
     await page.addInitScript((data) => {
       (window as unknown as { __CV_DATA__?: CvData }).__CV_DATA__ = data as CvData;
     }, cvData);
 
-    const url = `${origin}/print/${template}`;
-    await page.goto(url, { waitUntil: 'networkidle', timeout: 30_000 });
-
-    // The print page flips this flag once data is mounted and all fonts/images
-    // have finished loading.
+    const path = kind === 'cover' ? '/print/cover' : `/print/${template}`;
+    await page.goto(`${origin}${path}?layout=${layout}`, { waitUntil: 'networkidle', timeout: 30_000 });
     await page.waitForSelector('[data-print-ready="true"]', { timeout: 30_000 });
-
-    // Use the print stylesheet (color-adjust, backgrounds).
     await page.emulateMedia({ media: 'print' });
 
-    // Measure the rendered CV so we can emit ONE continuous page instead of
-    // paginated A4 sheets. Width stays at A4 (210mm); height grows to fit all
-    // content, producing a single long page with no page breaks.
-    const contentHeightPx = await page.evaluate(() => {
-      const root = document.querySelector('.print-root') as HTMLElement | null;
-      const el = root ?? document.documentElement;
-      return Math.ceil(el.getBoundingClientRect().height);
-    });
+    if (layout === 'single') {
+      const contentHeightPx = await page.evaluate(() => {
+        const root = document.querySelector('.print-root') as HTMLElement | null;
+        return Math.ceil((root ?? document.documentElement).getBoundingClientRect().height);
+      });
+      return await page.pdf({
+        width: '210mm',
+        height: `${contentHeightPx + 1}px`,
+        printBackground: true,
+        margin: { top: '0', right: '0', bottom: '0', left: '0' },
+        pageRanges: '1',
+      });
+    }
 
-    const pdf = await page.pdf({
-      width: '210mm',
-      // px maps 1:1 to the rendered layout (96px/in); +1px guards against a
-      // sub-pixel rounding overflow creating a stray blank page.
-      height: `${contentHeightPx + 1}px`,
+    return await page.pdf({
+      format: 'A4',
       printBackground: true,
-      preferCSSPageSize: false,
-      margin: { top: '0', right: '0', bottom: '0', left: '0' },
-      pageRanges: '1',
+      margin: { top: '9mm', right: '0', bottom: '9mm', left: '0' },
     });
-
-    return pdf;
   } finally {
     await browser.close();
   }

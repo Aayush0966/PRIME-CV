@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import { CvData } from '../../types/CvData';
+import { contactItems } from '@/lib/cv/format';
 
 /**
  * Creative CV — bold gradient banner with a refined two-column body.
@@ -24,7 +25,6 @@ const CreativeCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
   ({ cvData }, ref) => {
     const data = cvData;
     const p = data?.profile;
-    const c = data?.contact;
     const initials = `${p?.firstName?.[0] ?? ''}${p?.lastName?.[0] ?? ''}`;
 
     return (
@@ -33,7 +33,7 @@ const CreativeCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
         className="w-[210mm] bg-white mx-auto shadow-lg font-sans text-gray-800"
       >
         {/* Gradient banner */}
-        <header className="bg-gradient-to-r from-indigo-700 via-purple-700 to-fuchsia-600 text-white px-12 py-10">
+        <header className="bg-linear-to-r from-indigo-700 via-purple-700 to-fuchsia-600 text-white px-12 py-10">
           <div className="flex items-center gap-6">
             <div className="w-[78px] h-[78px] rounded-full bg-white/15 ring-2 ring-white/40 flex items-center justify-center text-[28px] font-bold tracking-wide shrink-0">
               {initials || '·'}
@@ -48,10 +48,9 @@ const CreativeCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
             </div>
           </div>
 
-          {(c?.phone || c?.email || c?.address || c?.linkedin) && (
+          {contactItems(data).length > 0 && (
             <p className="mt-5 text-[11.5px] text-white/90 flex flex-wrap gap-x-2 gap-y-1">
-              {[c?.phone, c?.email, c?.address, c?.linkedin]
-                .filter(Boolean)
+              {contactItems(data, ['phone', 'email', 'address', 'linkedin', 'github', 'portfolio', 'website'])
                 .map((item, i) => (
                   <span key={i} className="inline-flex items-center gap-2">
                     {i > 0 && <span className="text-white/40">|</span>}

@@ -4,12 +4,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'PRIME CV',
     short_name: 'PRIME CV',
-    description: 'Build your CV with ease',
+    description: 'Build a role-specific CV, edit it live and download a clean PDF. No account needed.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#000000',
-    orientation: 'portrait',
+    background_color: '#f8f6f2',
+    theme_color: '#c24100',
     scope: '/',
     prefer_related_applications: false,
     icons: [

@@ -1,152 +1,67 @@
-# PrimeCV - Professional Resume Builder 🚀
+# Prime CV
 
-<div align="center">
+Build a role-specific CV, edit it with a live A4 preview, and download a clean PDF. **No account needed.**
 
-![PrimeCV Logo](public/primecv-logo.png)
+## What it does
 
-[![Next.js](https://img.shields.io/badge/Next.js-15.0.2-black)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.1-38B2AC)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+- **26 roles in 7 categories.** Developer has 10 specialisations (frontend, backend, full-stack, mobile, DevOps, data engineering, ML/AI, QA, security, game). Designer, Product & Project, Data & Analytics, Marketing & Content, Business & Operations and Student & Fresher are also covered. Each role loads starter content, suggested skills, bullet ideas and the best-fitting templates.
+- **8 templates**, all real text in a logical order so applicant tracking systems can read them: Stack, Developer, Studio, Creative, Executive, Modern, Minimalist, Formal CV. Switch at any time without retyping.
+- **Editor.** In-place editing, reordering, undo and redo (Ctrl/Cmd+Z), and delete-with-undo. The preview is the real template with dashed A4 page-break guides.
+- **Export.** PDF (A4 pages or one long page), Word (.docx), plain text, Markdown, JSON backup and import, and the browser print dialog.
+- **CV check.** Flags placeholders, weak bullets and missing numbers. 
+- **Import a CV.** From a text-based PDF, a LinkedIn data export (ZIP or CSV) or a JSON backup. Files are read in the browser and are not uploaded. A review screen shows what was found before anything replaces your CV. LinkedIn profile URLs cannot be imported, because LinkedIn blocks it; use the data export or the profile's "Save to PDF". Scanned PDFs are not supported.
+- **Tailor to a job.** Paste a posting to see which of its terms your CV covers. Optional AI suggests a rewritten summary and bullets with a before/after view; you apply each change yourself. Skills are only reordered, never invented, and new figures are flagged.
+- **Cover letter.** A no-AI draft built only from facts in your CV, or an AI-written one when a key is set. Export as PDF, Word or text.
+- **Optional AI drafting** for summaries and bullets, when an AI key is configured on the server.
+- **Guest first.** Your CV is saved in the browser. Signing in is optional and only adds cloud sync across devices. When you sign in, the newest copy wins and the other stays one Undo away.
 
-[Demo](https://primecv.vercel.app) • [Documentation](docs/README.md) • [Contributing](CONTRIBUTING.md) • [Report Bug](https://github.com/yourusername/primecv/issues)
+Deep links: `/dashboard?role=developer:frontend&template=6`.
 
-</div>
+## Stack
 
-## ✨ Features That Stand Out
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, Radix UI, next-auth 5 (JWT sessions), MongoDB/Mongoose, zod, Playwright/Chromium for PDF rendering, docx.
 
-- **AI-Powered Resume Building** 🤖
-  - Smart content suggestions
-  - Keyword optimization
-  - Real-time feedback
-  - ATS-friendly formatting
+## Getting started
 
-- **Professional Templates** 📄
-  - Developer-focused designs
-  - Modern corporate layouts
-  - Creative portfolios
-  - Minimalist options
-
-- **Smart Customization** 🎨
-  - Drag-and-drop sections
-  - Real-time preview
-  - Custom color themes
-  - Font combinations
-
-- **Advanced Tools** ⚡
-  - Multi-format export (PDF, DOCX)
-  - Version control
-  - Cloud backup
-  - Analytics dashboard
-
-## 🛠️ Built With
-
-### Core Technologies
-- [Next.js 15.0.2](https://nextjs.org/) - React framework
-- [TypeScript](https://www.typescriptlang.org/) - Type safety
-- [Tailwind CSS](https://tailwindcss.com/) - Styling
-- [MongoDB](https://www.mongodb.com/) - Database
-
-### Key Dependencies
-- [next-auth](https://next-auth.js.org/) - Authentication
-- [Shadcn UI](https://ui.shadcn.com/) - UI components
-- [React-PDF](https://react-pdf.org/) - PDF generation
-- [Framer Motion](https://www.framer.com/motion/) - Animations
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18.x or later
-- npm or yarn
-- MongoDB database
-- Cloudinary account (for image storage)
-
-### Installation
-
-1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/primecv.git
-cd primecv
-```
-
-2. Install dependencies
-```bash
-npm install
-# or
-yarn install
-```
-
-3. Set up environment variables
-```bash
+pnpm install
 cp .env.example .env.local
+pnpm dev
 ```
 
-4. Start the development server
-```bash
-npm run dev
-# or
-yarn dev
-```
+The editor, templates and PDF export work with almost no configuration (PDF export needs a Chromium, see `PDF_CHROMIUM_PATH`). A database is only needed for accounts and sync. See `.env.example` for every variable:
 
-5. Open [http://localhost:3000](http://localhost:3000)
+| Variable | Needed for |
+| --- | --- |
+| `AUTH_SECRET`, `MONGO_URI` | Accounts and cloud sync |
+| `NEXT_PUBLIC_BASE_URL` | Absolute URLs (reset emails, metadata) |
+| `PDF_CHROMIUM_PATH` | Local Chromium for PDF export. On serverless, `@sparticuz/chromium` is used |
+| `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` | Optional AI drafting, tailoring and cover letters (`ANTHROPIC_MODEL` / `GEMINI_MODEL` override the model) |
+| `AI_ANTHROPIC_URL` | Override the Anthropic endpoint (used for local test mocks) |
+| `RESEND_API_KEY` | Password reset emails |
+| `CLOUDINARY_*` | Profile photo upload in Settings |
+| `AUTH_GOOGLE_*`, `AUTH_GITHUB_*` | Social sign-in |
 
-## 📁 Project Structure
-```
-primecv/
-├── app/                # Next.js app router
-├── components/         # React components
-│   ├── CV/            # Resume templates
-│   ├── dashboard/     # Dashboard UI
-│   └── ui/            # Shared UI components
-├── lib/               # Utilities & helpers
-├── public/            # Static assets
-└── styles/            # Global styles
-```
+## Scripts
 
-## 🤝 Contributing
+| Command | Does |
+| --- | --- |
+| `pnpm dev` | Dev server |
+| `pnpm build` / `pnpm start` | Production build and server. Type errors and lint errors fail the build |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm lint` | ESLint |
+| `pnpm e2e` | Playwright smoke test against a running app (`BASE_URL`, optional `CHROMIUM_PATH`) |
 
-We love your input! Check out our [Contributing Guide](CONTRIBUTING.md) for ways to get started. Please also take a moment to review our [Code of Conduct](CODE_OF_CONDUCT.md).
+## Privacy and limits
 
-### Development Process
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+- Without an account, nothing is stored on the server. PDF rendering sends your CV to the server and returns the file without saving it.
+- `/api/pdf`, `/api/ai` and `/api/cvData` validate their input and are rate limited per IP. The limiter is in memory, so use a shared store (for example Redis) if you run several instances.
+- The AI route builds its prompts on the server, so it cannot be used as a general-purpose proxy.
 
-## 📜 License
+## Design
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+"Paper and ink": warm paper surfaces, near-black ink and one orange accent, with light and dark themes from the same tokens (`styles/globals.css`, `tailwind.config.ts`). Fonts: Bricolage Grotesque (display), Geist (UI), Geist Mono (data), Newsreader (serif).
 
-## 🙌 Acknowledgments
+## License
 
-- [Vercel](https://vercel.com) for hosting
-- [Shadcn UI](https://ui.shadcn.com/) for beautiful components
-- [MongoDB](https://www.mongodb.com/) for database services
-- [Cloudinary](https://cloudinary.com/) for image hosting
-
-## 📞 Support & Contact
-
-Having trouble? We'd love to help!
-
-- Check out the [documentation](docs/README.md)
-- [Report a bug](https://github.com/yourusername/primecv/issues)
-- Join our [Discord community](https://discord.gg/primecv)
-
-<div align="center">
-
-[![Twitter Follow](https://img.shields.io/twitter/follow/yourusername?style=social)](https://twitter.com/yourusername)
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/yourusername?style=social)](https://github.com/sponsors/yourusername)
-
-Made with ❤️ by [Your Name](https://github.com/yourusername)
-
-</div>
-
----
-
-<div align="center">
-
-⭐️ Star us on GitHub — it motivates us a lot!
-
-</div>
+MIT

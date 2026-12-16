@@ -3,14 +3,10 @@ import type { Browser } from 'playwright-core';
 /**
  * Cross-environment Chromium launcher.
  *
- * - Local / self-hosted (development): uses the full `playwright` package, which
- *   ships a managed Chromium build (`npx playwright install chromium`).
- * - Serverless (Vercel / AWS Lambda): uses `playwright-core` together with
- *   `@sparticuz/chromium`, a Chromium build trimmed to fit inside the lambda
- *   bundle size limits.
- *
- * The environment is detected at runtime so the same codebase works in both
- * places without conditional builds.
+ * - Serverless (Vercel / AWS Lambda): `playwright-core` + `@sparticuz/chromium`,
+ *   a Chromium build trimmed to fit lambda size limits.
+ * - Local / self-hosted: the full `playwright` package. Set PDF_CHROMIUM_PATH to
+ *   point at an existing Chrome/Chromium binary instead of downloading one.
  */
 
 const isServerless =
@@ -20,7 +16,6 @@ const isServerless =
 
 export async function launchBrowser(): Promise<Browser> {
   if (isServerless) {
-    // Lazily import so the heavy serverless deps are never pulled in locally.
     const playwright = await import('playwright-core');
     const chromium = (await import('@sparticuz/chromium')).default;
 
@@ -31,7 +26,10 @@ export async function launchBrowser(): Promise<Browser> {
     });
   }
 
-  // Local development / self-hosted Node server.
   const { chromium } = await import('playwright');
-  return chromium.launch({ headless: true });
+  return chromium.launch({
+    headless: true,
+    executablePath: process.env.PDF_CHROMIUM_PATH || undefined,
+    args: ['--font-render-hinting=none'],
+  });
 }

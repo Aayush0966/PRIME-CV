@@ -16,7 +16,7 @@ const SocialAuth = () => {
         type="button"
         disabled={!!isLoading}
         aria-label="Sign in with Google"
-        className="group inline-flex justify-center items-center px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="group inline-flex justify-center items-center px-4 py-3 border border-input rounded-xl hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isLoading === 'google' ? (
           <div className="h-5 w-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
@@ -35,7 +35,7 @@ const SocialAuth = () => {
         type="button"
         disabled={!!isLoading}
         aria-label="Sign in with GitHub"
-        className="group inline-flex justify-center items-center px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="group inline-flex justify-center items-center px-4 py-3 border border-input rounded-xl hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isLoading === 'github' ? (
           <div className="h-5 w-5 border-2 border-gray-900 dark:border-white border-t-transparent rounded-full animate-spin" />

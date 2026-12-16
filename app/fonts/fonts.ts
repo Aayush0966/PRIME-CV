@@ -1,34 +1,33 @@
-import { Poppins, Roboto, Kurale } from 'next/font/google'
+import { Bricolage_Grotesque, Newsreader } from 'next/font/google'
 import localFont from 'next/font/local'
 
+/** UI + body face. Self-hosted variable font. */
 export const geist = localFont({
   src: './GeistVF.woff',
   variable: '--font-geist',
   display: 'swap',
-  preload: false,
 })
 
-export const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-poppins',
-  display: 'swap',
-  preload: false,
-
-})
-
-export const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-roboto',
+/** Data, code and tabular figures. */
+export const geistMono = localFont({
+  src: './GeistMonoVF.woff',
+  variable: '--font-geist-mono',
   display: 'swap',
   preload: false,
 })
 
-export const kurale = Kurale({
+/** Display face for headings on marketing surfaces and the Studio template. */
+export const display = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-kurale',
+  variable: '--font-display',
   display: 'swap',
-  preload: false,
-}) 
+  axes: ['opsz'],
+})
+
+/** Serif for the Executive template and editorial accents. */
+export const serif = Newsreader({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  style: ['normal', 'italic'],
+  display: 'swap',
+})

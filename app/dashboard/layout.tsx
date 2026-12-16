@@ -1,31 +1,11 @@
-import React from 'react';
-import { Metadata } from 'next';
-import { UserProvider } from '@/context/UserContext';
-import { CvDataProvider } from '@/context/CvDataContext';
-import { SessionProvider } from 'next-auth/react';
-import { SidebarProvider } from '@/components/ui/sidebar';
+import type { Metadata } from 'next';
+import { CvProvider } from '@/context/CvContext';
 
 export const metadata: Metadata = {
-  title: 'Dashboard | PRIME CV',
-  description: 'Dashboard layout for PRIME CV',
+  title: 'CV editor',
+  description: 'Build and export your CV. No account needed.',
 };
 
-interface DashboardLayoutProps {
-  children: React.ReactNode;
-}
-
-export default function DashboardLayout({ children }: DashboardLayoutProps) {
-  return (
-    <div className="font-poppins">
-      <CvDataProvider>
-        <SidebarProvider>
-          <SessionProvider>
-            <UserProvider>
-              {children}
-            </UserProvider>
-          </SessionProvider>
-        </SidebarProvider>
-      </CvDataProvider>
-    </div>
-  );
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  return <CvProvider>{children}</CvProvider>;
 }

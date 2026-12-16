@@ -51,7 +51,7 @@ const ModernCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
             {/* Contact */}
             <section className="mb-8">
               <SidebarTitle>Contact</SidebarTitle>
-              <ul className="space-y-2.5 text-[11.5px] text-white/85 break-words">
+              <ul className="space-y-2.5 text-[11.5px] text-white/85 wrap-break-word">
                 {c?.phone && (
                   <li className="flex items-start gap-2.5">
                     <Phone size={13} className="mt-0.5 shrink-0 text-white/60" />
