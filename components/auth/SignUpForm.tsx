@@ -31,7 +31,7 @@ const SignUpForm = () => {
       const validationResult = signUpSchema.safeParse(signUpData);
 
       if (!validationResult.success) {
-        setError(validationResult.error.errors[0].message);
+        setError(validationResult.error.issues[0].message);
         return;
       }
 

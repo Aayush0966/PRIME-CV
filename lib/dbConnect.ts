@@ -1,4 +1,4 @@
-import User from "@/models/userModel";
+import User, { type IUser } from "@/models/userModel";
 import mongoose from "mongoose";
 
 const connectDB = async () => {
@@ -31,7 +31,7 @@ const getUserFromDb = async (email: string) => {
     return user;
 }
 
-const createUserInDb = async (user: typeof User) => {
+const createUserInDb = async (user: Partial<IUser> & Pick<IUser, 'name' | 'email'>) => {
     await connectDB();
     const newUser = await User.create(user);
     return newUser;
@@ -41,7 +41,7 @@ const createFeedbackInDb = async (id: string, feedback: string, rating: number) 
     try {
         await connectDB();
         const updatedUser = await User.findOneAndUpdate(
-            { uuid: id }, // Use uuid field instead of _id since id is a UUID string
+            { _id: id },
             { feedback, rating },
             { new: true }
         );
@@ -52,7 +52,7 @@ const createFeedbackInDb = async (id: string, feedback: string, rating: number) 
     }
 }
 
-const updateUserInDb = async (id: string, updates: Partial<typeof User>) => {
+const updateUserInDb = async (id: string, updates: Partial<IUser>) => {
     await connectDB();
     const updatedUser = await User.findByIdAndUpdate(
         id, 
