@@ -18,11 +18,11 @@ export default function TemplateShowcase() {
   const pick = (fits: string[]) => (fits[0] === 'designer' || fits[0] === 'marketing' ? cvs.designer : fits[0] === 'developer' || fits[0] === 'data' ? cvs.developer : cvs.business);
 
   return (
-    <section id="templates" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+    <section id="templates" className="scroll-mt-16 mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Eight templates, all readable by software</h2>
-          <p className="mt-4 text-lg text-muted-foreground">Real text, standard headings and a logical reading order, so applicant tracking systems parse them correctly. Switch between them at any time without retyping.</p>
+          <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Find your layout</h2>
+          <p className="mt-4 text-lg text-muted-foreground">Explore eight templates with selectable text and standard headings. Choose a single column for simpler parsing by hiring software.</p>
         </div>
       </div>
       <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-4">

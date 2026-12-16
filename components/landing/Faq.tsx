@@ -8,7 +8,7 @@ const QA = [
 
 export default function Faq() {
   return (
-    <section id="faq" className="mx-auto max-w-3xl px-5 py-20 sm:px-8 lg:py-28">
+    <section id="faq" className="scroll-mt-16 mx-auto max-w-3xl px-5 py-20 sm:px-8 lg:py-28">
       <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Questions</h2>
       <div className="mt-10 divide-y divide-border border-y border-border">
         {QA.map(([q, a]) => (

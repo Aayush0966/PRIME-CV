@@ -14,22 +14,22 @@ export default function Roles() {
   const total = ROLE_CATEGORIES.reduce((n, c) => n + c.specializations.length, 0);
 
   return (
-    <section id="roles" className="border-y border-border bg-surface">
+    <section id="roles" className="scroll-mt-16 border-y border-border bg-surface">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="max-w-2xl">
           <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{total} roles, each with its own starting point</h2>
-          <p className="mt-4 text-lg text-muted-foreground">A frontend CV and a graphic designer’s CV should not begin from the same blank page. Choose yours and get role-specific summary, skills, bullet ideas and the templates that suit it.</p>
+          <p className="mt-4 text-lg text-muted-foreground">Choose a field to explore job titles, starter skills and recommended templates.</p>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[260px_1fr]">
-          <div role="tablist" aria-label="Role categories" className="flex gap-1 overflow-x-auto lg:flex-col">
+        <div className="mt-12 grid min-w-0 gap-10 lg:grid-cols-[260px_1fr]">
+          <div role="tablist" aria-label="Role categories" className="flex min-w-0 gap-1 overflow-x-auto lg:flex-col">
             {ROLE_CATEGORIES.map((c) => (
               <button
                 key={c.id}
                 role="tab"
                 aria-selected={c.id === id}
                 onClick={() => setId(c.id)}
-                className={cn('shrink-0 rounded-lg px-4 py-3 text-left transition-colors duration-150', c.id === id ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}
+                className={cn('shrink-0 rounded-lg px-4 py-3 text-left transition-colors duration-150', c.id === id ? 'bg-secondary text-secondary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}
               >
                 <span className="block text-[15px] font-semibold">{c.label}</span>
                 <span className="hidden text-[13px] opacity-80 lg:block">{c.specializations.length} specialisations</span>
