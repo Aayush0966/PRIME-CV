@@ -17,12 +17,12 @@ export default function Roles() {
     <section id="roles" className="border-y border-border bg-surface">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="max-w-2xl">
-          <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{total} roles, each with its own starting point</h2>
-          <p className="mt-4 text-lg text-muted-foreground">A frontend CV and a graphic designer’s CV should not begin from the same blank page. Choose yours and get role-specific summary, skills, bullet ideas and the templates that suit it.</p>
+          <h2 className="prime-title">{total} roles. <em className="prime-accent">Find yours.</em></h2>
+          <p className="mt-4 text-lg text-muted-foreground">Choose a field to explore starter skills, bullet ideas and templates for your role.</p>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[260px_1fr]">
-          <div role="tablist" aria-label="Role categories" className="flex gap-1 overflow-x-auto lg:flex-col">
+        <div className="mt-12 grid min-w-0 gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
+          <div role="tablist" aria-label="Role categories" className="flex min-w-0 gap-1 overflow-x-auto lg:flex-col">
             {ROLE_CATEGORIES.map((c) => (
               <button
                 key={c.id}
@@ -42,7 +42,7 @@ export default function Roles() {
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
               {cat.specializations.map((s) => (
                 <li key={s.id}>
-                  <Link href={`/dashboard?role=${cat.id}:${s.id}`} className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-background px-4 py-3.5 transition-[border-color,background-color] duration-150 hover:border-primary/60 hover:bg-accent/50">
+                  <Link href={`/dashboard?role=${cat.id}:${s.id}`} className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3.5 transition-[border-color,background-color] duration-150 hover:border-primary/60 hover:bg-accent/50">
                     <span>
                       <span className="block text-[15px] font-semibold">{s.label}</span>
                       <span className="block text-[13px] text-muted-foreground">{s.skills.slice(0, 3).join(' · ')}</span>
@@ -61,3 +61,4 @@ export default function Roles() {
     </section>
   );
 }
+
