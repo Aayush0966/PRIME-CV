@@ -27,8 +27,8 @@ const SubmitButton = ({
       className={`
         relative w-full flex items-center justify-center
         px-4 py-3 text-sm font-semibold text-primary-foreground
-        bg-primary hover:bg-primary/90 
-        rounded-lg transition-all duration-300
+        prime-action bg-primary hover:bg-primary/90 
+        rounded-full transition-all duration-300
         disabled:opacity-50 disabled:cursor-not-allowed
         focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-primary
         dark:focus:ring-offset-gray-800

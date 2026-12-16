@@ -103,12 +103,12 @@ export default function Editor() {
   })();
 
   return (
-    <div className="flex h-dvh flex-col bg-background">
+    <div className="prime-editor flex h-dvh flex-col bg-surface">
       <TopBar onExport={() => setExporting(true)} onPreview={() => setPreviewing(true)} onImport={() => setImporting(true)} />
 
       <div className="flex min-h-0 flex-1">
         {/* Step rail (desktop) */}
-        <nav aria-label="CV sections" className="hidden w-56 shrink-0 flex-col gap-0.5 border-r border-border bg-surface px-3 py-4 lg:flex">
+        <nav aria-label="CV sections" className="hidden w-56 shrink-0 flex-col gap-0.5 border-r border-border bg-background px-3 py-5 lg:flex">
           {STEPS.map((s) => {
             const active = s.id === step;
             const Icon = s.icon;
@@ -156,14 +156,14 @@ export default function Editor() {
         </main>
 
         {/* Live preview (wide screens) */}
-        <aside aria-label="CV preview" className="hidden w-[44%] max-w-[700px] shrink-0 border-l border-border bg-muted/70 xl:flex xl:flex-col">
+        <aside aria-label="CV preview" className="hidden w-[44%] max-w-[700px] shrink-0 border-l border-border prime-paper-grid xl:flex xl:flex-col">
           <PreviewPanel className="h-full" mode={step === 'cover' ? 'cover' : 'cv'} />
         </aside>
       </div>
 
       {/* Preview for narrower screens */}
       <Dialog open={previewing} onOpenChange={setPreviewing}>
-        <DialogContent size="lg" className="h-[92dvh] bg-muted">
+        <DialogContent size="lg" className="prime-paper-grid h-[92dvh]">
           <DialogHeader className="bg-surface">
             <DialogTitle>Preview</DialogTitle>
             <DialogDescription>Exactly what the PDF will look like.</DialogDescription>
