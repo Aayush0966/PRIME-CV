@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Brand from '@/components/ui/Brand';
 import Link from 'next/link';
 import { signOut, useSession } from 'next-auth/react';
 import { Check, CloudOff, Download, Eye, FileUp, LogIn, LogOut, Redo2, Settings, Undo2 } from 'lucide-react';
@@ -8,7 +8,7 @@ import { useCv } from '@/context/CvContext';
 import { Button } from '@/components/ui/button';
 import ModeToggle from '@/components/ui/mode-toggle';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import logo from '@/public/image.png';
+
 
 function SaveStatus() {
   const { saveState, signedIn, hasContent } = useCv();
@@ -32,10 +32,9 @@ export default function TopBar({ onExport, onPreview, onImport }: { onExport: ()
   const user = session?.user;
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface px-3 sm:px-5">
-      <Link href="/" className="flex items-center gap-2.5 rounded-md" aria-label="PRIME CV home">
-        <Image src={logo} alt="" width={28} height={28} className="rounded-full" />
-        <span className="hidden font-display text-[17px] font-semibold tracking-tight sm:inline">PRIME CV</span>
+    <header className="flex h-16 shrink-0 items-center gap-3 border-b border-border bg-surface px-3 sm:px-5">
+      <Link href="/" className="flex items-center rounded-md text-xl" aria-label="PRIME CV home">
+        <Brand compact/>
       </Link>
 
       <div className="mx-1 hidden h-5 w-px bg-border sm:block" />
