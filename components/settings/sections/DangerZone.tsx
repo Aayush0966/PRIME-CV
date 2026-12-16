@@ -1,13 +1,13 @@
+'use client'
+
 import { deleteAccount } from "@/app/actions/profile";
-import { signOut } from "@/auth";
-import { redirect } from "next/navigation";
+import { signOut } from "next-auth/react";
 
 export function DangerZone({ userId }: { userId: string }) {
 
     async function handleDeleteAccount() {
         await deleteAccount(userId);
-        await signOut();
-        redirect('/signin');
+        await signOut({ callbackUrl: '/signin' });
       }
 
   return (
@@ -31,4 +31,4 @@ export function DangerZone({ userId }: { userId: string }) {
       </div>
     </div>
   );
-} 
+}

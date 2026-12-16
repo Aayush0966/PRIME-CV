@@ -26,7 +26,7 @@ const SignInFormContent = () => {
       });
     } catch (error) {
       if (error instanceof z.ZodError) {
-        setError(error.errors[0].message || 'Invalid form data');
+        setError(error.issues[0].message || 'Invalid form data');
       } else {
         setError('An unexpected error occurred');
       }

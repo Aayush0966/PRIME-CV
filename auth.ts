@@ -4,7 +4,6 @@ import GithubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
 import { createUserInDb, getUserFromDb, getUserFromDbWithPassword, updateUserInDb } from "./lib/dbConnect";
 import { comparePasswords } from "@/lib/utils/password";
-import IUser from "./models/userModel";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
@@ -73,9 +72,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (!existingUser) {
         try {
           const newUser = await createUserInDb({
-            ...user,
+            name: user.name ?? '',
+            email: user.email ?? '',
+            image: user.image ?? undefined,
             provider: account?.provider || 'credentials'
-          } as unknown as typeof IUser);
+          });
           user._id = newUser._id;
           return true;
         } catch (error) {
@@ -85,9 +86,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       } else {
         if (!existingUser.provider) {
           try {
-            await updateUserInDb(existingUser._id, {
+            await updateUserInDb(existingUser._id.toString(), {
               provider: account?.provider || 'credentials'
-            } as Partial<typeof IUser>);
+            });
           } catch (error) {
             console.error('Error updating user provider:', error);
           }

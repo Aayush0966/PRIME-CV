@@ -27,7 +27,7 @@ export const cvSchema = z.object({
       passportIssueDate: z.string().max(40).optional(),
       passportExpiryDate: z.string().max(40).optional(),
     })
-    .default({}),
+    .prefault({}),
   contact: z
     .object({
       phone: str(60),
@@ -38,7 +38,7 @@ export const cvSchema = z.object({
       portfolio: z.string().max(300).optional(),
       website: z.string().max(300).optional(),
     })
-    .default({}),
+    .prefault({}),
   hardSkills: strList(),
   softSkills: strList(),
   awards: z
