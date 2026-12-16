@@ -7,15 +7,14 @@ export function createStudio(host: HTMLElement, ready: (visible: boolean) => voi
   if (!context) return;
   const renderer = new T.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
   const world = new T.Scene();
   const camera = new T.PerspectiveCamera(32, 1, 0.1, 30);
   const key = new T.DirectionalLight(0xfff6e8, 1.85);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 3;
   Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.1, far: 16 });
-  key.shadow.normalBias = 0.005;
+  key.shadow.normalBias = 0.011;
   key.shadow.bias = -0.00025;
   const fill = new T.HemisphereLight(0xfffaff, 0xffebdc, 1.63);
   const rim = new T.DirectionalLight(0xbfefff, 0.55);
