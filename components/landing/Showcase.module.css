@@ -33,6 +33,7 @@
   margin: auto;
 }
 .host canvas {
+  max-width: 100%;
   display: block;
   position: absolute;
   inset: 0;
@@ -201,7 +202,7 @@
   margin-top: 6px;
   width: 100%;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (min-height: 581px), (max-width: 559px) {
   .story {
     --scene: max(630px, calc(100svh - 64px));
     --art: calc(var(--scene) * 0.44);
@@ -270,23 +271,57 @@
     display: none;
   }
 }
-@media (max-height: 580px) and (max-width: 760px) {
+/* Keep the live sample in view on small phones and in landscape. */
+@media (max-height: 580px) {
   .story {
-    display: block;
-    --art: 230px;
+    --scene: max(340px, calc(100svh - 64px));
+    --art: min(34svh, 175px);
   }
+  .copy :is(h1, h2) {
+    font-size: clamp(32px, 9svh, 46px);
+    margin: 10px 0;
+  }
+  .copy p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .actions {
+    margin-top: 14px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .options button {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  .primary {
+    padding: 12px;
+  }
+  .scroll {
+    display: none;
+  }
+}
+@media (max-height: 580px) and (min-width: 560px) {
   .stage {
-    position: relative;
-    top: 0;
+    height: calc(100svh - 64px);
   }
-  .copy article :is(input, a, button) {
-    scroll-margin-top: 76px;
+  .copy {
+    width: 94%;
   }
   .copy article {
-    min-height: 0;
-    padding: 42px 0;
+    width: 52%;
+    padding: 18px 0;
   }
-  .copy article:nth-child(1) {
-    padding-top: 10px;
+  .copy label {
+    width: 100%;
+    max-width: 20rem;
+  }
+  .host {
+    left: 53%;
+  }
+}
+@media (max-height: 580px) and (max-width: 559px) {
+  .story {
+    --scene: max(500px, calc(100svh - 64px));
   }
 }

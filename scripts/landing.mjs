@@ -5,8 +5,13 @@ import { chromium } from 'playwright';
 const url = process.env.BASE_URL || 'http://localhost:3100';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 try {
-  for (const width of [390, 1360]) {
-    const page = await browser.newPage({ viewport: { width, height: 820 } });
+  for (const [width, height] of [
+    [320, 568],
+    [667, 375],
+    [390, 820],
+    [1360, 820],
+  ]) {
+    const page = await browser.newPage({ viewport: { width, height } });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(url, { waitUntil: 'networkidle' });
@@ -21,6 +26,11 @@ try {
     await page.getByRole('button', { name: 'Operations', exact: true }).first().click();
     await chapter(3);
     await page.getByLabel('Sample name').fill('Sam Lee');
+    const preview = await page.locator('main [aria-hidden="true"]').first().boundingBox();
+    assert.ok(
+      preview && preview.y >= 63 && preview.y + preview.height <= height + 1,
+      'Live CV should remain in view while editing',
+    );
     await chapter(5);
     assert.equal(
       await page.locator('#chapter-5 a').getAttribute('href'),
