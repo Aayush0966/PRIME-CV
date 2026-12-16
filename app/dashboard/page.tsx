@@ -1,23 +1,10 @@
-export const dynamic = 'force-dynamic';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import Dashboard from '@/components/dashboard/Dashboard'; 
-import CvBox from '@/components/dashboard/CvBox'; 
+import { Suspense } from 'react';
+import Editor from '@/components/editor/Editor';
 
-async function Page() {
-
+export default function Page() {
   return (
-    <>
-      <div className="flex overflow-hidden flex-col h-screen bg-background dark:bg-darkBackground">
-        <DashboardHeader />
-        <div className="flex flex-1 overflow-hidden">
-          <Dashboard />
-          <div className="flex-1 h-full w-full hidden xl:block">
-            <CvBox />
-          </div>
-        </div>
-      </div>
-    </>
+    <Suspense fallback={null}>
+      <Editor />
+    </Suspense>
   );
 }
-
-export default Page;

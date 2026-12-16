@@ -6,10 +6,10 @@ export default function AccountSettings({userData}: {userData: User}) {
   return (
     <div className="max-w-4xl mx-auto space-y-10 p-4 sm:p-6">
       <div className="space-y-3">
-        <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent dark:from-white dark:to-primary-300">
+        <h2 className="text-2xl sm:text-3xl font-bold font-display tracking-tight">
           Account Settings
         </h2>
-        <p className="text-secondaryText dark:text-gray-400 text-base sm:text-lg">
+        <p className="text-muted-foreground text-base sm:text-lg">
           Manage your account preferences and security
         </p>
       </div>

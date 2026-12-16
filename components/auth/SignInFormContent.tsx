@@ -26,7 +26,7 @@ const SignInFormContent = () => {
       });
     } catch (error) {
       if (error instanceof z.ZodError) {
-        setError(error.errors[0].message || 'Invalid form data');
+        setError(error.issues[0].message || 'Invalid form data');
       } else {
         setError('An unexpected error occurred');
       }
@@ -81,6 +81,7 @@ const SignInFormContent = () => {
           label="Password"
           type="password"
           name="password"
+          autoComplete="current-password"
           required={true}
           placeholder="••••••••"
           icon={Lock}
@@ -97,7 +98,7 @@ const SignInFormContent = () => {
             type="checkbox"
             className="h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary transition-colors duration-300"
           />
-          <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+          <label htmlFor="remember-me" className="ml-2 block text-sm text-foreground">
             Remember me
           </label>
         </div>
@@ -119,7 +120,7 @@ const SignInFormContent = () => {
         />
 
         <motion.p
-          className="text-center text-sm text-gray-600 dark:text-gray-400"
+          className="text-center text-sm text-muted-foreground"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}

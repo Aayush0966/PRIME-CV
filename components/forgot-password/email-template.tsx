@@ -1,12 +1,12 @@
 import * as React from 'react';
 
 interface EmailTemplateProps {
-  email: string;
+  email?: string;
   token: string;
 }
 
 export const EmailTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
-  email,token
+  token
 }) => (
   <div style={{
     backgroundColor: '#f7f7f7',
@@ -66,7 +66,7 @@ export const EmailTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
         margin: '0',
         textAlign: 'center'
       }}>
-        If you didn't request this password reset, you can safely ignore this email.
+        If you didn&apos;t request this password reset, you can safely ignore this email.
         <br />
         This link will expire in 1 hour.
       </p>

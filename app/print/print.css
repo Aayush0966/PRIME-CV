@@ -1,11 +1,13 @@
 /*
- * Print stylesheet for the dedicated /print route.
- *
- * This route is rendered exclusively inside headless Chromium for PDF export,
- * so it is free of app chrome (sidebars, toasts, theme switching). The PDF is
- * emitted as a SINGLE continuous page (A4 width, height fits all content), so
- * there are intentionally no @page size or page-break rules here.
+ * Print stylesheet for /print/[template].
+ * Rendered in headless Chromium for PDF export, or opened by a person who
+ * wants the browser's own print dialog. No app chrome here.
  */
+
+@page {
+  size: A4;
+  margin: 0;
+}
 
 html,
 body {
@@ -14,21 +16,52 @@ body {
   background: #ffffff;
 }
 
-/* Preserve every background color / gradient in the exported PDF. */
+/* Preserve every background colour in the exported PDF. */
 * {
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
 
-/* The print page is always light, regardless of the user's app theme. */
 html.dark {
   color-scheme: light;
 }
 
-/* Center the CV and pin it to the A4 content width. Templates already declare
- * w-[210mm]; this guarantees it even if a template relies on a flex parent. */
 .print-root {
   width: 210mm;
   margin: 0 auto;
-  background: #ffffff;
+  background: transparent;
+}
+
+/* Templates add a screen drop-shadow; drop it on paper. */
+.print-root * {
+  box-shadow: none !important;
+}
+
+/* Keep an entry (job, project, school) together instead of splitting it. */
+.print-paged [data-entry],
+.print-paged li {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Never leave a heading stranded at the bottom of a page. */
+.print-paged h1,
+.print-paged h2,
+.print-paged h3,
+.print-paged h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* Older templates have no data-entry markers: protect their repeated blocks. */
+.print-paged section > div > div {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+  }
 }
