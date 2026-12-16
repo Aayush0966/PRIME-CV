@@ -1,39 +1,47 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { auth } from '@/auth';
-import { Button } from '@/components/ui/button';
+import Brand from '@/components/ui/Brand';
 import ModeToggle from '@/components/ui/mode-toggle';
-import logo from '@/public/image.png';
-
-async function getUser() {
-  try {
-    return (await auth())?.user ?? null;
-  } catch {
-    return null;
-  }
-}
+import MobileNav from './MobileNav';
 
 export default async function Header() {
-  const user = await getUser();
+  let signedIn = false;
+  try {
+    signedIn = Boolean((await auth())?.user);
+  } catch {
+    // Guest access remains available without authentication.
+  }
+  const sections = [
+    ['How it works', '#how'],
+    ['Templates', '#templates'],
+    ['Roles', '#roles'],
+    ['FAQ', '#faq'],
+  ];
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="PRIME CV home">
-          <Image src={logo} alt="" width={32} height={32} className="rounded-full" priority />
-          <span className="font-display text-xl font-semibold tracking-tight">PRIME CV</span>
+    <header className="row">
+      <Link href="/" className="brand" aria-label="PrimeCV home">
+        <Brand />
+      </Link>
+      <nav className="navlinks" aria-label="Primary">
+        {sections.map(([label, href]) => (
+          <a key={href} href={href}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <div className="tools">
+        <ModeToggle />
+        {!signedIn && (
+          <Link className="signin" href="/signin">
+            Sign in
+          </Link>
+        )}
+        <Link className="btn" href="/dashboard">
+          {signedIn ? 'Open editor' : 'Create my CV'}
+          <ArrowRight className="ico" />
         </Link>
-        <nav aria-label="Primary" className="ml-6 hidden items-center gap-1 md:flex">
-          {[['Roles', '#roles'], ['Templates', '#templates'], ['Features', '#features'], ['FAQ', '#faq']].map(([l, h]) => (
-            <a key={h} href={h} className="rounded-md px-3 py-2 text-[15px] text-muted-foreground transition-colors hover:text-foreground">{l}</a>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <ModeToggle />
-          {!user && (
-            <Button asChild variant="ghost" className="hidden sm:inline-flex"><Link href="/signin">Sign in</Link></Button>
-          )}
-          <Button asChild><Link href="/dashboard">{user ? 'Open editor' : 'Start your CV'}</Link></Button>
-        </div>
+        <MobileNav links={signedIn ? sections : [...sections, ['Sign in', '/signin']]} />
       </div>
     </header>
   );
