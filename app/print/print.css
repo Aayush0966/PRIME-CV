@@ -5,7 +5,9 @@
  */
 
 @page {
-  size: A4;
+  /* No size here: the PDF service sets the page size (A4, or trimmed to
+     content height for a one-page export). A CSS size would fight it and
+     scale the content down. Browser print dialogs default to A4 anyway. */
   margin: 0;
 }
 
@@ -68,10 +70,11 @@ html.dark {
 
 /*
  * Full-page background layers for sidebar/paper templates.
- * Flex `items-stretch` only stretches a sidebar to content height, so on a
- * paged A4 export shorter than one page the colour stopped mid-page with
- * white below. A fixed layer repeats on every printed page and extends
- * into the 9mm top/bottom PDF margins, so the colour runs edge to edge.
+ * Flex `items-stretch` only stretches a sidebar to content height. The PDF
+ * service trims a one-page export to end where the content ends; a fixed
+ * layer fills that trimmed page (and repeats on every page of a longer,
+ * paginated export), extending into the 9mm top/bottom PDF margins so the
+ * colour runs edge to edge with no white strip.
  * Hidden on screen and in single-page layout (page height = content
  * height there, so the flex stretch already fills it).
  */
