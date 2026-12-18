@@ -3,16 +3,11 @@ import mongoose from "mongoose";
 
 const connectDB = async () => {
     // Check if we already have a connection
-    if (mongoose.connections[0].readyState) {
-        console.log("Using existing MongoDB connection");
-        return;
-    }
+    if (mongoose.connections[0].readyState) return;
 
     try {
-        const db = await mongoose.connect(process.env.MONGO_URI as string);
+        await mongoose.connect(process.env.MONGO_URI as string);
         mongoose.connection.setMaxListeners(10);
-        console.log(`MongoDB connected: ${db.connection.host}`);
-        return;
     } catch (error) {
         console.error('Error connecting to MongoDB:', error);
         throw error;
@@ -35,21 +30,6 @@ const createUserInDb = async (user: Partial<IUser> & Pick<IUser, 'name' | 'email
     await connectDB();
     const newUser = await User.create(user);
     return newUser;
-}
-
-const createFeedbackInDb = async (id: string, feedback: string, rating: number) => {
-    try {
-        await connectDB();
-        const updatedUser = await User.findOneAndUpdate(
-            { _id: id },
-            { feedback, rating },
-            { new: true }
-        );
-        return updatedUser;
-    } catch (error) {
-        console.error('Error creating feedback:', error);
-        throw error;
-    }
 }
 
 const updateUserInDb = async (id: string, updates: Partial<IUser>) => {
@@ -79,4 +59,4 @@ const getUserByToken = async (token: string) => {
     return user;
 }
 
-export { connectDB, createResetToken, getUserFromDb, getUserFromDbWithPassword, createUserInDb, updateUserInDb, getUserByToken, createFeedbackInDb };
+export { connectDB, createResetToken, getUserFromDb, getUserFromDbWithPassword, createUserInDb, updateUserInDb, getUserByToken };
