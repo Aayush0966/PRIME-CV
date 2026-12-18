@@ -5,12 +5,6 @@ export const prettyUrl = (url?: string) =>
   (url ?? '').trim().replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
 
 /** Ensure a clickable href. */
-export const toHref = (url?: string) => {
-  const u = (url ?? '').trim();
-  if (!u) return '';
-  return /^(https?:|mailto:|tel:)/i.test(u) ? u : `https://${u}`;
-};
-
 export const fullName = (cv: CvData) =>
   `${cv.profile?.firstName ?? ''} ${cv.profile?.lastName ?? ''}`.trim();
 

@@ -1,6 +1,6 @@
 'use server';
 
-import { signIn, signOut } from '@/auth';
+import { signIn } from '@/auth';
 import { AuthError } from 'next-auth';
 
 
@@ -22,8 +22,4 @@ export async function authenticate(formData: FormData) {
     }
     throw error;
   }
-}
-
-export async function logOut() {
-  await signOut();
 }

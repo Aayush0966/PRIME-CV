@@ -1,6 +1,14 @@
+<div align="center">
+  <img src="public/prime.svg" alt="Prime CV" width="72" />
+
 # Prime CV
 
-Build a role-specific CV, edit it with a live A4 preview, and download a clean PDF. **No account needed.**
+Build a role-specific CV, edit it with a live A4 preview, and download a clean PDF.<br />
+**No account needed.**
+
+**[Open Prime CV →](https://primecv.vercel.app)**
+
+</div>
 
 ## What it does
 
@@ -23,7 +31,11 @@ Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, Radix UI, next-au
 
 ## Getting started
 
+Requires Node.js 20 or newer and [pnpm](https://pnpm.io).
+
 ```bash
+git clone https://github.com/Aayush0966/PRIME-CV.git
+cd PRIME-CV
 pnpm install
 cp .env.example .env.local
 pnpm dev
@@ -58,10 +70,23 @@ The editor, templates and PDF export work with almost no configuration (PDF expo
 - `/api/pdf`, `/api/ai` and `/api/cvData` validate their input and are rate limited per IP. The limiter is in memory, so use a shared store (for example Redis) if you run several instances.
 - The AI route builds its prompts on the server, so it cannot be used as a general-purpose proxy.
 
+## Project structure
+
+```
+app/          Routes, API handlers and server actions (Next.js App Router)
+components/   Editor, CV templates, landing page and UI primitives
+context/      CV editor state
+lib/cv/       CV schema, roles, templates, import, export and analysis
+lib/pdf/      Server-side PDF rendering with Chromium
+lib/server/   AI, email and rate limiting
+models/       Mongoose models for accounts and synced CVs
+scripts/      Playwright smoke test and the MongoDB keep-alive ping
+```
+
 ## Design
 
 "Paper and ink": warm paper surfaces, near-black ink and one orange accent, with light and dark themes from the same tokens (`styles/globals.css`, `tailwind.config.ts`). Fonts: Bricolage Grotesque (display), Geist (UI), Geist Mono (data), Newsreader (serif).
 
 ## License
 
-MIT
+[MIT](LICENSE) © Aayush Budhathoki
