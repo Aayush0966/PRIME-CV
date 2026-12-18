@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   // Keep Playwright + Chromium as external server-only modules so webpack never
   // tries to bundle their native binaries.
   serverExternalPackages: ['playwright', 'playwright-core', '@sparticuz/chromium'],
+  // The Chromium binary ships as data files (bin/*.br); file tracing does not
+  // follow them automatically, so include them in the PDF function bundle.
+  outputFileTracingIncludes: {
+    '/api/pdf': ['./node_modules/@sparticuz/chromium/bin/**'],
+  },
   reactStrictMode: true,
   poweredByHeader: false,
   compiler: {
