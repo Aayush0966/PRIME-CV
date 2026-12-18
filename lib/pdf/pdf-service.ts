@@ -19,7 +19,10 @@ export interface GenerateCvPdfArgs {
  * Chromium's native engine: real vector text (selectable, searchable, ATS
  * friendly), embedded fonts and preserved colours.
  *
- * - `a4`:     standard A4 pages with entries kept together across page breaks.
+ * - `a4`:     A4 width, entries kept together across page breaks. When the
+ *             content fits on one A4 page the page is trimmed to end where
+ *             the content ends (no empty white below); longer CVs paginate
+ *             on standard A4 pages.
  * - `single`: one continuous page that fits all content (nice for screens).
  */
 export async function generateCvPdf({
@@ -46,16 +49,35 @@ export async function generateCvPdf({
     await page.waitForSelector('[data-print-ready="true"]', { timeout: 30_000 });
     await page.emulateMedia({ media: 'print' });
 
+    const contentHeightPx = await page.evaluate(() => {
+      const root = document.querySelector('.print-root') as HTMLElement | null;
+      return Math.ceil((root ?? document.documentElement).getBoundingClientRect().height);
+    });
+
     if (layout === 'single') {
-      const contentHeightPx = await page.evaluate(() => {
-        const root = document.querySelector('.print-root') as HTMLElement | null;
-        return Math.ceil((root ?? document.documentElement).getBoundingClientRect().height);
-      });
       return await page.pdf({
         width: '210mm',
         height: `${contentHeightPx + 1}px`,
         printBackground: true,
         margin: { top: '0', right: '0', bottom: '0', left: '0' },
+        pageRanges: '1',
+      });
+    }
+
+    // A4 with 9mm top/bottom margins: 279mm of printable height.
+    // If the content fits on one page, trim the page to end where the
+    // content ends instead of leaving empty space below it. The fixed
+    // sidebar background layers (print.css) fill the trimmed page exactly,
+    // margins included. Longer content keeps normal A4 pagination.
+    const PX_PER_MM = 96 / 25.4;
+    const printableHeightPx = 279 * PX_PER_MM;
+    if (contentHeightPx <= printableHeightPx) {
+      const pageHeightMm = contentHeightPx / PX_PER_MM + 18 + 0.5;
+      return await page.pdf({
+        width: '210mm',
+        height: `${pageHeightMm.toFixed(2)}mm`,
+        printBackground: true,
+        margin: { top: '9mm', right: '0', bottom: '9mm', left: '0' },
         pageRanges: '1',
       });
     }
