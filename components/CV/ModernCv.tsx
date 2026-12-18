@@ -33,7 +33,8 @@ const ModernCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
         ref={ref}
         className="w-[210mm] bg-white mx-auto shadow-lg font-sans text-slate-800"
       >
-        <div className="flex items-stretch">
+        <div aria-hidden className="cv-page-bg cv-page-bg-modern" />
+        <div className="cv-above-bg flex items-stretch">
           {/* Sidebar */}
           <aside className="w-[33%] bg-slate-800 text-white px-7 py-9">
             {p?.imageUrl && (

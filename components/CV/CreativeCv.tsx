@@ -32,8 +32,9 @@ const CreativeCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
         ref={ref}
         className="w-[210mm] bg-white mx-auto shadow-lg font-sans text-gray-800"
       >
+        <div aria-hidden className="cv-page-bg cv-page-bg-creative" />
         {/* Gradient banner */}
-        <header className="bg-linear-to-r from-indigo-700 via-purple-700 to-fuchsia-600 text-white px-12 py-10">
+        <header className="cv-above-bg bg-linear-to-r from-indigo-700 via-purple-700 to-fuchsia-600 text-white px-12 py-10">
           <div className="flex items-center gap-6">
             <div className="w-[78px] h-[78px] rounded-full bg-white/15 ring-2 ring-white/40 flex items-center justify-center text-[28px] font-bold tracking-wide shrink-0">
               {initials || '·'}
@@ -62,7 +63,7 @@ const CreativeCv = forwardRef<HTMLDivElement, { cvData: CvData }>(
         </header>
 
         {/* Body */}
-        <div className="flex items-stretch">
+        <div className="cv-above-bg flex items-stretch">
           {/* Main */}
           <main className="flex-1 px-10 py-9 space-y-7">
             {p?.about && (

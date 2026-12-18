@@ -65,3 +65,48 @@ html.dark {
     width: 210mm;
   }
 }
+
+/*
+ * Full-page background layers for sidebar/paper templates.
+ * Flex `items-stretch` only stretches a sidebar to content height, so on a
+ * paged A4 export shorter than one page the colour stopped mid-page with
+ * white below. A fixed layer repeats on every printed page and extends
+ * into the 9mm top/bottom PDF margins, so the colour runs edge to edge.
+ * Hidden on screen and in single-page layout (page height = content
+ * height there, so the flex stretch already fills it).
+ */
+.cv-page-bg {
+  display: none;
+}
+
+.print-paged .cv-page-bg {
+  display: block;
+  position: fixed;
+  top: -9mm;
+  bottom: -9mm;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.print-paged .cv-page-bg-modern {
+  left: 0;
+  width: 33%;
+  background: #1e293b; /* slate-800, matches Modern sidebar */
+}
+
+.print-paged .cv-page-bg-creative {
+  right: 0;
+  width: 35%;
+  background: #faf5ff; /* purple-50, matches Creative sidebar */
+}
+
+.print-paged .cv-page-bg-studio {
+  left: 0;
+  right: 0;
+  background: #fbf7f1; /* Studio paper */
+}
+
+.print-paged .cv-above-bg {
+  position: relative;
+  z-index: 1;
+}

@@ -29,7 +29,8 @@ const StudioCv = forwardRef<HTMLDivElement, { cvData: CvData }>(({ cvData }, ref
 
   return (
     <div ref={ref} className={`mx-auto w-[210mm] ${PAPER} font-sans ${INK}`}>
-      <header className="flex items-end justify-between gap-8 px-12 pb-7 pt-11">
+      <div aria-hidden className="cv-page-bg cv-page-bg-studio" />
+      <header className="cv-above-bg flex items-end justify-between gap-8 px-12 pb-7 pt-11">
         <div>
           <h1 className="font-display text-[46px] font-bold leading-[0.95] tracking-[-0.035em]">
             {p?.firstName}
@@ -44,7 +45,7 @@ const StudioCv = forwardRef<HTMLDivElement, { cvData: CvData }>(({ cvData }, ref
         )}
       </header>
 
-      <div className="flex gap-9 px-12 pb-12">
+      <div className="cv-above-bg flex gap-9 px-12 pb-12">
         <main className="min-w-0 flex-1 space-y-7">
           {p?.about && <p className="text-[12.5px] leading-[1.75] text-[#44403c]">{p.about}</p>}
 
