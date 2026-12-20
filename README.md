@@ -8,6 +8,11 @@ Build a role-specific CV, edit it with a live A4 preview, and download a clean P
 
 **[Open Prime CV →](https://primecv.vercel.app)**
 
+[![CI](https://github.com/Aayush0966/PRIME-CV/actions/workflows/ci.yml/badge.svg)](https://github.com/Aayush0966/PRIME-CV/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+![Prime CV landing page](docs/screenshot.jpg)
+
 </div>
 
 ## What it does
@@ -85,7 +90,11 @@ scripts/      Playwright smoke test and the MongoDB keep-alive ping
 
 ## Design
 
-"Paper and ink": warm paper surfaces, near-black ink and one orange accent, with light and dark themes from the same tokens (`styles/globals.css`, `tailwind.config.ts`). Fonts: Bricolage Grotesque (display), Geist (UI), Geist Mono (data), Newsreader (serif).
+"Paper and ink": warm paper surfaces, near-black ink and one orange accent, with light and dark themes from the same tokens (`styles/globals.css`). Fonts: Bricolage Grotesque (display), Geist (UI), Geist Mono (data), Newsreader (serif).
+
+## Contributing
+
+Anyone can contribute. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the checks CI runs.
 
 ## License
 
