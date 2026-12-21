@@ -6,7 +6,7 @@
 Build a role-specific CV, edit it with a live A4 preview, and download a clean PDF.<br />
 **No account needed.**
 
-**[Open Prime CV →](https://primecv.vercel.app)**
+**[Open Prime CV →](https://primecv.lowkeybuilds.dev)**
 
 [![CI](https://github.com/Aayush0966/PRIME-CV/actions/workflows/ci.yml/badge.svg)](https://github.com/Aayush0966/PRIME-CV/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
