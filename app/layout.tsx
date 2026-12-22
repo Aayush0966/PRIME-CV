@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "@/styles/globals.css";
 import { Toaster } from 'sonner';
 import { ThemeProvider } from 'next-themes'
@@ -55,6 +56,7 @@ export default function RootLayout({
           </SessionProvider>
         </ThemeProvider>
         <Toaster position="bottom-right" closeButton toastOptions={{ classNames: { toast: 'font-sans' } }} />
+        <Script src="https://apogee.lowkeybuilds.dev/tracker.js" data-site="f590165bc24a8f1cb612cc61d" strategy="afterInteractive" />
       </body>
     </html>
   );
