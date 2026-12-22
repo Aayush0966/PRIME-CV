@@ -56,7 +56,7 @@ export default function RootLayout({
           </SessionProvider>
         </ThemeProvider>
         <Toaster position="bottom-right" closeButton toastOptions={{ classNames: { toast: 'font-sans' } }} />
-        <Script src="https://apogee.lowkeybuilds.dev/tracker.js" data-site="f590165bc24a8f1cb612cc61d" strategy="afterInteractive" />
+        <Script src="https://apogee.lowkeybuilds.dev/tracker.js" data-site="c5awx71vbci8evctl0e6n7g5q" strategy="afterInteractive" />
       </body>
     </html>
   );
